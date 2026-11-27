@@ -236,6 +236,8 @@ tmux list-sessions
 sleep 0.5
 
 check_content "${title}"
+# loadavg: 2.41 2.56 2.13
+check_content '[-+]?[0-9]+\.[0-9]{2} [-+]?[0-9]+\.[0-9]{2} [-+]?[0-9]+\.[0-9]{2}'
 check_content "${ylabel}"
 if [[ $(is_line) ]]; then
 	check_content "${legend0}"

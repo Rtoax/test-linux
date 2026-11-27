@@ -4,3 +4,5 @@
 #include "line.h"
 
 extern struct lgroup lg_loadavg;
+
+int get_loads(double avg[3]);

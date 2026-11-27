@@ -18,6 +18,7 @@
 #include "color.h"
 #include "log.h"
 #include "stdin.h"
+#include "loadavg.h"
 
 static const char *verstring = GIT_REPO " " MY_VERSION;
 
@@ -168,6 +169,8 @@ void set_stacked_line_chart(struct plot *p, bool t)
 
 static void __draw_title(const struct plot *p)
 {
+	double loads[3];
+	char loads_str[64];
 	char buf[sizeof(p->title) + 128];
 	int col = p->vertical_plotting ? plot_height(p) : plot_width(p);
 
@@ -188,6 +191,7 @@ static void __draw_title(const struct plot *p)
 		strncat(buf, "[stacked]", sizeof(buf) - strlen(buf) - 1);
 	}
 
+	/* plot title */
 	wattron(p->win, getflavor(C_BLUE) | A_BOLD);
 	mvaddstr(0, (col - strlen(buf)) / 2, buf);
 	wattroff(p->win, getflavor(C_BLUE) | A_BOLD);
@@ -197,6 +201,13 @@ static void __draw_title(const struct plot *p)
 		snprintf(buf2, sizeof(buf2), "<pid:%d>", getpid());
 		mvaddstr(1, (col - strlen(buf2)) / 2, buf2);
 	}
+
+	/* plot loadavg */
+	get_loads(loads);
+	snprintf(loads_str, sizeof(loads_str), "%.2f %.2f %.2f", loads[0],
+		 loads[1], loads[2]);
+	mvwprintw(p->win, 0, p->horizontal - strlen(loads_str), "%s",
+		  loads_str);
 }
 
 const char *get_plot_xlabel(const struct plot *p)

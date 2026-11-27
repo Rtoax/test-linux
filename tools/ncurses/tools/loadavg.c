@@ -24,13 +24,18 @@ done:
 	return n;
 }
 
+int get_loads(double avg[3])
+{
+	/* or use sysinfo(2) */
+	return getloadavg(avg, 3);
+}
+
 static void loadavg_update_lines(struct lgroup *lg, void *arg)
 {
 	double avg[3];
 	int i = 0;
 
-	/* or use sysinfo(2) */
-	getloadavg(avg, 3);
+	get_loads(avg);
 
 	for_each_line(lg, line)
 	{
