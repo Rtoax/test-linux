@@ -29,6 +29,13 @@ struct __value {
 struct ln_value {
 	struct __value y_v;
 	struct ln_x_value x_v;
+	/**
+	 * TODO: If the line contains a lot of values, then this will
+	 * undoubtedly waste a lot of computing power. Maybe we should replace
+	 * the singly linked list with an array or an index table.
+	 *
+	 * see also __paint_line()'s for_each_value() loop.
+	 */
 	struct ln_value *next;
 };
 

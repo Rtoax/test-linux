@@ -373,7 +373,8 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 
 	/**
 	 * TODO: If the line contains a lot of values, then this will
-	 * undoubtedly waste a lot of computing power.
+	 * undoubtedly waste a lot of computing power. Maybe we should replace
+	 * the singly linked list with an array or an index table.
 	 */
 	for_each_value(ln, v)
 	{
