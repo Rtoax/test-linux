@@ -1,5 +1,10 @@
 #!/bin/env bpftrace
 
+struct stdin_arg {
+	int nline;
+	char *line_buff;
+};
+
 uretprobe:./plotcake:new_timerfd
 {
 	printf("%-16ld %-8d %-16s %s\n", nsecs, retval, "new_timerfd()",
@@ -25,6 +30,12 @@ uretprobe:./plotcake:sig_rd_handler,
 uretprobe:./plotcake:handle_id
 {
 	printf("%s %s %d\n", probe, comm, retval);
+}
+
+uprobe:./plotcake:__stdin_update_lines
+{
+	$arg = (struct stdin_arg *)arg1;
+	printf("%s %s '%s'\n", probe, comm, str($arg->line_buff));
 }
 
 tracepoint:syscalls:sys_enter_close
