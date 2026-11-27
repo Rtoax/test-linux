@@ -370,6 +370,11 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 			p->__line.ln_x_scale;
 
 	iv = -1;
+
+	/**
+	 * TODO: If the line contains a lot of values, then this will
+	 * undoubtedly waste a lot of computing power.
+	 */
 	for_each_value(ln, v)
 	{
 		iv++;
@@ -378,18 +383,18 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		 * size of the plotting area, so it is necessary to first skip
 		 * the data points that exceed the plotting area.
 		 *
-		 * line: |------------------------| line count
+		 * line: |------------------------|
 		 *
 		 *                      <--shift--> x_shift_left * ln_x_scale
 		 *
 		 *       |--------------|           @ln_shift_count
-		 *
-		 * plot:        |=======|           plotwidth * ln_x_scale
-		 *
-		 *              ^ start
-		 *                      ^ start + len
-		 *
-		 *     ^^^^^ skip
+		 *       |      |
+		 * plot: |      |=======|           plotwidth * ln_x_scale
+		 *       |      |
+		 *       |      ^ start
+		 *       |              ^ start + len
+		 *       |
+		 *       ^^^^^^^ skip
 		 *
 		 * see also paint_lgroup().
 		 */
