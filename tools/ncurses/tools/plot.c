@@ -297,7 +297,7 @@ static void __draw_footer(const struct plot *p)
 		} else {
 			/* TODO: scatter debug info */
 		}
-		mvprintw(h - 2, 0, footer);
+		mvprintw(h - 2, 0, "%s", footer);
 		mvprintw(h - 1, 0, KEYBOARD_INF0_FMT, KEYBOARD_INF0_ARG(p->kb));
 	}
 }
