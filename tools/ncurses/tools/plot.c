@@ -1078,6 +1078,8 @@ unsigned long plot_mem_size(const struct plot *p)
 			{
 				bytes += sizeof(struct line);
 				bytes += ln->count * sizeof(struct ln_value);
+				bytes += ln->values_arr_cap *
+					 sizeof(struct ln_value *);
 			}
 		}
 	} else if (p->plot_type == PLOT_TYPE_SCATTER) {

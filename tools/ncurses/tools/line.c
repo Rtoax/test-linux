@@ -21,46 +21,6 @@ struct lgroup *plot_lgroup(const struct line_plotting *p, int idx)
 	return NULL;
 }
 
-static int dequeue_value_from_head(struct line *l)
-{
-	if (!l || !l->head)
-		return -EINVAL;
-
-	/* update max */
-	if (l->max && l->max == l->head) {
-		struct ln_value *tmp = l->max = l->head->next;
-		while (tmp) {
-			if (tmp->y_v.v > l->max->y_v.v)
-				l->max = tmp;
-			tmp = tmp->next;
-		}
-	}
-	/* update min */
-	if (l->min && l->min == l->head) {
-		struct ln_value *tmp = l->min = l->head->next;
-		while (tmp) {
-			if (tmp->y_v.v < l->min->y_v.v)
-				l->min = tmp;
-			tmp = tmp->next;
-		}
-	}
-	l->count--;
-	struct ln_value *head = l->head;
-	l->head = head->next;
-
-	/* refresh x axis start time value */
-	if (l->head) {
-		l->x_range.start.tv = l->head->x_v.tv;
-		l->x_range.start.idx = l->head->x_v.idx;
-	} else {
-		memset(&l->x_range.start.tv, 0, sizeof(struct timeval));
-		l->x_range.start.idx = 0;
-	}
-
-	free(head);
-	return 0;
-}
-
 static int enqueue_value_to_tail(struct line *l, double v, struct ln_x_value *x)
 {
 	struct ln_value *new = malloc(sizeof(struct ln_value));
@@ -96,9 +56,21 @@ static int enqueue_value_to_tail(struct line *l, double v, struct ln_x_value *x)
 	if (!l->head) {
 		l->head = new;
 		l->count = 1;
+		l->values_arr_cap = 1;
+		l->values_arr = malloc(sizeof(struct ln_value *));
 	} else {
 		l->tail->next = new;
 		l->count++;
+		if (l->count > l->values_arr_cap) {
+			long new_cap = l->values_arr_cap * 4 / 3;
+			if (new_cap < 1024) {
+				new_cap = 1024;
+			}
+			l->values_arr =
+				realloc(l->values_arr,
+					sizeof(struct ln_value *) * new_cap);
+			l->values_arr_cap = new_cap;
+		}
 	}
 
 	if (!l->max) {
@@ -114,6 +86,7 @@ static int enqueue_value_to_tail(struct line *l, double v, struct ln_x_value *x)
 			l->min = new;
 	}
 
+	l->values_arr[l->count - 1] = new;
 	l->tail = new;
 	return 0;
 }
@@ -147,7 +120,6 @@ enum range_op {
 static double __line_range_rslt(struct line *l, int start, int interval,
 				int len, enum range_op op)
 {
-	int i = 0;
 	double rslt;
 
 	switch (op) {
@@ -161,52 +133,37 @@ static double __line_range_rslt(struct line *l, int start, int interval,
 		break;
 	}
 
-	struct ln_value *v = l->head;
-
 	if (start < 0)
 		start = 0;
 
-	while (v) {
-		if (i >= start && i < start + len) {
-			double delta = ln_delta_y(v);
-			switch (op) {
-			case RANGE_OP_MAX:
-				if (rslt < v->y_v.v)
-					rslt = v->y_v.v;
-				break;
-			case RANGE_OP_MIN:
-				if (rslt > v->y_v.v)
-					rslt = v->y_v.v;
-				break;
-			case RANGE_OP_DELTA_MAX:
-				if (isnan(delta)) {
-					break;
-				}
-				if (rslt < delta)
-					rslt = delta;
-				break;
-			case RANGE_OP_DELTA_MIN:
-				if (isnan(delta)) {
-					break;
-				}
-				if (rslt > delta)
-					rslt = delta;
+	fast_for_each_value(l, v, start, start + len, interval)
+	{
+		double delta = ln_delta_y(v);
+		switch (op) {
+		case RANGE_OP_MAX:
+			if (rslt < v->y_v.v)
+				rslt = v->y_v.v;
+			break;
+		case RANGE_OP_MIN:
+			if (rslt > v->y_v.v)
+				rslt = v->y_v.v;
+			break;
+		case RANGE_OP_DELTA_MAX:
+			if (isnan(delta)) {
 				break;
 			}
-		}
-		if (i < start) {
-			i++;
-			v = v->next;
-		} else {
-			for (int j = 0; j < interval; j++) {
-				v = v->next;
-				if (!v)
-					goto end_loop;
+			if (rslt < delta)
+				rslt = delta;
+			break;
+		case RANGE_OP_DELTA_MIN:
+			if (isnan(delta)) {
+				break;
 			}
-			i += interval;
+			if (rslt > delta)
+				rslt = delta;
+			break;
 		}
 	}
-end_loop:
 	return rslt;
 }
 
@@ -230,22 +187,9 @@ double line_range_delta_min(struct line *l, int start, int interval, int len)
 	return __line_range_rslt(l, start, interval, len, RANGE_OP_DELTA_MIN);
 }
 
-/**
- * @limit: max length of line (number of values), if < 0, means no limit.
- */
-void line_add_value(struct line *l, double v, long limit, struct ln_x_value *x)
+void line_add_value(struct line *l, double v, struct ln_x_value *x)
 {
 	enqueue_value_to_tail(l, v, x);
-
-	/**
-	 * Due to the limited width of the screen or size of memory, we
-	 * removed unnecessary history records and keep the old values as
-	 * much as possible.
-	 */
-	if (limit < 0)
-		return;
-	for (long i = limit; i < l->count; i++)
-		dequeue_value_from_head(l);
 }
 
 static struct line *__create_line(const char *name, int color)
@@ -369,14 +313,9 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 	const int nvs = (ln_shift_count + p->__line.ln_x_scale - 1) /
 			p->__line.ln_x_scale;
 
-	iv = -1;
-
-	/**
-	 * TODO: If the line contains a lot of values, then this will
-	 * undoubtedly waste a lot of computing power. Maybe we should replace
-	 * the singly linked list with an array or an index table.
-	 */
-	for_each_value(ln, v)
+	int _start = start < 0 ? 0 : start;
+	iv = _start - 1;
+	fast_for_each_value(ln, v, _start, _start + len, p->__line.ln_x_scale)
 	{
 		iv++;
 		/**
@@ -399,13 +338,6 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		 *
 		 * see also paint_lgroup().
 		 */
-		if (iv <= start || iv >= start + len) {
-			continue;
-		}
-
-		if (iv % p->__line.ln_x_scale != 0) {
-			continue;
-		}
 
 		/**
 		 * If plot MATH_TRANS_DELTA, the last value will be skipped,
@@ -559,7 +491,7 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 
 		attron(color);
 		if (p->vertical_plotting) {
-			if (is_last_v) {
+			if (is_last_v || iv % (nc + 2) == 0) {
 				/**
 				 * TODO: Printing should be better here, right
 				 * now, we just print last value, however.

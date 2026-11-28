@@ -145,9 +145,9 @@ static void __add_dataset(struct lgroup *lg, struct stdin_arg *a, char *buf)
 		 * above it.
 		 */
 		if (i < nval) {
-			line_add_value(line, values[i], -1, NULL);
+			line_add_value(line, values[i], NULL);
 		} else {
-			line_add_value(line, line->tail->y_v.v, -1, NULL);
+			line_add_value(line, line->tail->y_v.v, NULL);
 		}
 		i++;
 	}

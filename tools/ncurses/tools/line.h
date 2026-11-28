@@ -22,7 +22,14 @@ struct line {
 	int id;
 	int color; /* C_RED, ... */
 	struct ln_value *head, *tail, *max, *min;
+	/**
+	 * If the line contains a lot of values, then for_each_value() will
+	 * undoubtedly waste a lot of computing power. We just use a array
+	 * to store all ln_value pointer to support fast search.
+	 */
+	struct ln_value **values_arr;
 	long count; /* number of value */
+	long values_arr_cap; /* capability of *values_arr[] */
 	struct line *next; /* maybe line in group */
 	struct lgroup *lg; /* belongs to */
 	const struct draw_operations *ops;
@@ -91,13 +98,19 @@ struct line_plotting {
 	for (struct ln_value *iter = ((struct line *)(l))->head; iter; \
 	     iter = iter->next)
 
+#define fast_for_each_value(l, iter, start, end, interval)                    \
+	for (int ___i = start, ___e = end;                                    \
+	     ___i >= 0 && ___i < ___e && ___i < l->count; ___i += interval)   \
+		for (struct ln_value *v = l->values_arr[___i], **_once_ = &v; \
+		     _once_; _once_ = NULL)
+
 #define for_each_lgroup(lplt, iter)                                          \
 	for (struct lgroup *iter = ((struct line_plotting *)(lplt))->lghead; \
 	     iter; iter = iter->next)
 
 struct lgroup *plot_lgroup(const struct line_plotting *p, int idx);
 
-void line_add_value(struct line *l, double v, long limit, struct ln_x_value *x);
+void line_add_value(struct line *l, double v, struct ln_x_value *x);
 double line_range_avg(struct line *l, int start, int len);
 double line_range_max(struct line *l, int start, int interval, int len);
 double line_range_min(struct line *l, int start, int interval, int len);

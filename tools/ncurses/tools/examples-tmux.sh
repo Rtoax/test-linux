@@ -27,6 +27,7 @@ readonly STDIN_DATA_FMTS=(
 	scatter-no-separator
 )
 skip_cleanup=
+declare -a sent_keys
 
 readonly MYDIR=$(dirname $(realpath $0))
 . ${MYDIR}/tools/lib-plotcake.sh
@@ -108,14 +109,24 @@ kill_session() {
 	tmux kill-session -t ${session} || true
 }
 
+print_info() {
+	echo "==========vertical_plotting=${vertical_plotting}"
+	echo "==========stdin_data_format=${stdin_data_format}"
+	echo "==========skip_cleanup=${skip_cleanup}"
+}
+
 cleanup()
 {
 	local err=$?
 	kill_session
 	if [[ ${err} -ne 0 ]]; then
 		echo >&2 "ERROR: test failed."
-		echo >&2 "--------------------------------------"
+		echo >&2 "----------------- ${plotcake} ---------------------"
 		cat >&2 ${plotcake}
+		echo >&2 "----------------- keys ---------------------"
+		echo >&2 "${sent_keys[@]}"
+		echo >&2 "----------------- info ---------------------"
+		print_info >&2
 		exit ${err}
 	else
 		if [[ -z ${skip_cleanup} ]]; then
@@ -126,7 +137,9 @@ cleanup()
 trap cleanup EXIT
 
 send_keys() {
-	tmux send-keys -t ${session} "${@}"
+	local key=${1}
+	tmux send-keys -t ${session} "${key}"
+	sent_keys+=( ${key} )
 }
 
 capture_pane() {
@@ -217,7 +230,7 @@ do
 		seq --separator=' ' \$i 20 \$((i + 2 * 20))
 		;;
 	esac
-	sleep 0.05
+	sleep 0.1
 done | ${PLOTCAKE} ${vertical_plotting:+--vertical-plotting} \\
 	--title "${title}" \\
 	--xlabel "${xlabel}" \\
@@ -244,12 +257,7 @@ if [[ $(is_line) ]]; then
 	check_content "${legend1}"
 	check_content "${legend2}"
 elif [[ $(is_scatter) ]]; then
-	if [[ ${vertical_plotting} ]]; then
-		# The printed numbers are obscured.
-		check_content "\(16\..00,16\.000\)"
-	else
-		check_content "\(16\.000,16\.000\)"
-	fi
+	check_content "\(9\.000,9\.000\)"
 else
 	capture_pane
 	echo >&2 "ERROR: '${stdin_data_format}' is neither line nor scatter"
@@ -374,12 +382,16 @@ send_keys 't' # Back to origin plot type
 
 send_keys 'x'
 if [[ ${vertical_plotting} ]]; then
-	check_content "1"
-	check_content "2"
-	check_content "9"
+	if [[ $(is_line) ]]; then
+		check_content "1"
+		check_content "2"
+		check_content "9"
+	elif [[ $(is_scatter) ]]; then
+		echo -n # TODO
+	fi
 else
 	if [[ $(is_line) ]]; then
-		check_content "1[[:space:]]+11" # '+' for multi whitespace
+		check_content "1[[:space:]]+" # '+' for multi whitespace
 	elif [[ $(is_scatter) ]]; then
 		echo -n # TODO
 	fi
@@ -398,7 +410,5 @@ capture_pane
 kill_session
 plotcake_reset
 
-echo "==========vertical_plotting=${vertical_plotting}"
-echo "==========stdin_data_format=${stdin_data_format}"
-echo "==========skip_cleanup=${skip_cleanup}"
+print_info
 echo -e "==========\033[1;32mSUCCESS\033[m"

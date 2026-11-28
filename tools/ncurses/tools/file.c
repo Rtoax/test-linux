@@ -325,7 +325,7 @@ static int load_txt(struct plot *p, const char *file)
 
 			xv.tv.tv_usec = strtoul(start, NULL, 10);
 
-			line_add_value(line, v, -1, &xv);
+			line_add_value(line, v, &xv);
 		} else {
 			err = -EINVAL;
 			break;
@@ -699,7 +699,7 @@ static int load_json(struct plot *p, const char *file)
 				}
 
 				/* insert value to line */
-				line_add_value(line, v_d, -1, &xv);
+				line_add_value(line, v_d, &xv);
 			}
 		}
 	}

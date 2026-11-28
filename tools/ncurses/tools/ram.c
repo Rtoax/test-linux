@@ -60,7 +60,7 @@ static void ram_update_lines(struct lgroup *lg, void *arg)
 	for_each_line(lg, line)
 	{
 		/* Bytes to GiB */
-		line_add_value(line, mem[i] * 1.0 / GiB, -1, NULL);
+		line_add_value(line, mem[i] * 1.0 / GiB, NULL);
 		i++;
 	}
 }

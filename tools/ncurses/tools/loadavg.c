@@ -39,7 +39,7 @@ static void loadavg_update_lines(struct lgroup *lg, void *arg)
 
 	for_each_line(lg, line)
 	{
-		line_add_value(line, avg[i], -1, NULL);
+		line_add_value(line, avg[i], NULL);
 		i++;
 	}
 }
