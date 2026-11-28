@@ -140,8 +140,8 @@ double line_range_avg(struct line *l, int start, int len)
 enum range_op {
 	RANGE_OP_MAX,
 	RANGE_OP_MIN,
-	RANGE_OP_DELTA_MAX, /* see delta_v() */
-	RANGE_OP_DELTA_MIN, /* see delta_v() */
+	RANGE_OP_DELTA_MAX, /* see ln_delta_y() */
+	RANGE_OP_DELTA_MIN, /* see ln_delta_y() */
 };
 
 static double __line_range_rslt(struct line *l, int start, int interval,
@@ -168,7 +168,7 @@ static double __line_range_rslt(struct line *l, int start, int interval,
 
 	while (v) {
 		if (i >= start && i < start + len) {
-			double delta = delta_v(v);
+			double delta = ln_delta_y(v);
 			switch (op) {
 			case RANGE_OP_MAX:
 				if (rslt < v->y_v.v)
@@ -416,12 +416,12 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		}
 
 		double real_v =
-			get_trans_value(v, p->__line.enable_stacked_line_chart ?
-						   MATH_TRANS_NONE :
-						   p->math_trans);
+			get_ln_y_value(v, p->__line.enable_stacked_line_chart ?
+						  MATH_TRANS_NONE :
+						  p->math_trans);
 
 		/**
-		 * 1. the last value of line may be NaN, see delta_v()
+		 * 1. the last value of line may be NaN, see ln_delta_y()
 		 */
 		if (isnan(real_v)) {
 			iv = ln_shift_count;
@@ -541,8 +541,8 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		} else if (p->math_trans == MATH_TRANS_DELTA &&
 			   !p->__line.enable_stacked_line_chart) {
 			nc = snprintf(sv, sz,
-				      __DELTA_V(v->next->y_v.v, v->y_v.v,
-						real_v));
+				      __PR_LN_DELTA_V(v->next->y_v.v, v->y_v.v,
+						      real_v));
 		} else {
 			nc = snprintf(sv, sz, "%.3f", real_v);
 		}

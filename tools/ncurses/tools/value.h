@@ -42,9 +42,10 @@ struct ln_value {
 /**
  * if value don't have next value, NaN returned, use isnan() check.
  */
-static inline double delta_v(const struct ln_value *v)
+static inline double ln_delta_y(const struct ln_value *v)
 {
-#define __DELTA_V(next_v, v, real_v) "delta(%.3f-%.3f)=%.3f", next_v, v, real_v
+#define __PR_LN_DELTA_V(next_v, v, real_v) \
+	"delta(%.3f-%.3f)=%.3f", next_v, v, real_v
 	if (v->next)
 		return v->next->y_v.v - v->y_v.v;
 	else
@@ -78,4 +79,5 @@ static inline double signed_log10_trans(double x)
 }
 
 void set___value(struct __value *v, double x);
-double get_trans_value(const struct ln_value *v, enum math_trans_enum trans);
+double get___value(const struct __value *v, enum math_trans_enum trans);
+double get_ln_y_value(const struct ln_value *v, enum math_trans_enum trans);
