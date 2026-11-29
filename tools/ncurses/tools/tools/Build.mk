@@ -4,6 +4,7 @@ prog-y += blkio.sh
 prog-y += cake.sh
 prog-y += cpu.sh
 prog-y += file.sh
+prog-y += heart.sh
 prog-${HAVE_LINGSPEED_GPU} += lingspeed-mem.sh
 prog-y += loadavg.sh
 prog-y += memory.sh

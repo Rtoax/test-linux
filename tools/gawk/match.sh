@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 readelf --syms --wide /usr/bin/ls \
 	| awk '
