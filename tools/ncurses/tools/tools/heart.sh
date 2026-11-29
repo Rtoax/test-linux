@@ -19,5 +19,6 @@ do
 			printf "(%.6f, %.6f)\n", x, y;
 		}'
 	sleep 0.01
-done | ${PLOTCAKE} --title "Heart" --draw unicode-heart --color red \
+done | ${PLOTCAKE} --title "I love you!!" \
+	--draw unicode-heart --color red --legend 'Heart 1' \
 	-o heart --x-index "${@}"
