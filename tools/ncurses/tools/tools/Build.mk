@@ -23,6 +23,7 @@ PROG_ARGS_blkio.sh := --tmout 2s
 PROG_ARGS_cake.sh := --tmout 2s
 PROG_ARGS_cpu.sh := -- --tmout 2s
 PROG_ARGS_file.sh := --tmout 2s
+PROG_ARGS_heart.sh := --tmout 2s
 PROG_ARGS_lingspeed-mem.sh := --tmout 2s
 PROG_ARGS_loadavg.sh := -- --tmout 2s
 PROG_ARGS_memory.sh := -- --tmout 2s
