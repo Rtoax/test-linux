@@ -171,12 +171,15 @@ rm -f ${LOG}
 ################################################################################
 # Test non-stdin
 run -? --help
+run -V --version
 run --usage
 run --colors
 run --draws
-run -V --version
 run -M --ram
-run --title TITLE --xlabel XLABEL --ylabel YLABEL -C red -C red
+run -T "\'Title Short\'" --title "\'Title Long\'" --xlabel XLABEL --ylabel YLABEL \
+	-C red -C red
+run -l "'Load 1'" -l "'Load 5'" -l "'Load 15'"
+run --legend "'Load 1'" --legend "'Load 5'" --legend "'Load 15'"
 
 output="multi-words-label"
 title="Multiple Words Title"
