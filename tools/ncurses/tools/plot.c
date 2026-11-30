@@ -694,7 +694,7 @@ static int __paint_legends_win(struct plot *p, bool init)
 	int ret = 0, i, nline = 0, h, w;
 	int max_name_len = 0;
 	WINDOW *win = p->legends.win;
-	int n = 6;
+	int ndraw = 6;
 
 	/**
 	 * If no initialization flag is specified and the window is null, the
@@ -716,7 +716,7 @@ static int __paint_legends_win(struct plot *p, bool init)
 					max_name_len = len;
 			}
 		}
-		n = 6;
+		ndraw = 6;
 		if (max_name_len < sizeof(TITLE_LINES) + 2) {
 			max_name_len = sizeof(TITLE_LINES) + 2;
 		}
@@ -728,7 +728,7 @@ static int __paint_legends_win(struct plot *p, bool init)
 			if (len > max_name_len)
 				max_name_len = len;
 		}
-		n = 1;
+		ndraw = 1;
 		if (max_name_len < sizeof(TITLE_SCATTER) + 4) {
 			max_name_len = sizeof(TITLE_SCATTER) + 4;
 		}
@@ -738,16 +738,20 @@ static int __paint_legends_win(struct plot *p, bool init)
 
 	if (p->vertical_plotting) {
 		h = p->plotwidth / 2 + p->bnd.left - (nline / 2) - 1;
-		w = p->plotheight / 2 + p->bnd.bottom - (max_name_len + n) / 2;
+		w = p->plotheight / 2 + p->bnd.bottom -
+		    (max_name_len + ndraw) / 2;
 	} else {
 		h = p->plotheight / 2 + p->bnd.top - (nline / 2) - 1;
-		w = p->plotwidth / 2 + p->bnd.left - (max_name_len + n) / 2;
+		w = p->plotwidth / 2 + p->bnd.left - (max_name_len + ndraw) / 2;
 	}
 
 	if (init && win) {
 		ret = 2;
 	} else if (init && !win) {
-		win = newwin(nline + 2, max_name_len + n, h, w);
+		/**
+		 * 3: 2 window border and 1 space between draw and name.
+		 */
+		win = newwin(nline + 2, max_name_len + ndraw + 3, h, w);
 		new_dialog(&p->legends, win);
 		ret = 1;
 	}
@@ -759,8 +763,9 @@ static int __paint_legends_win(struct plot *p, bool init)
 			for_each_line(lg, ln)
 			{
 				wattron(win, getflavor(ln->color) | A_BOLD);
-				ln->ops->horizon(p, win, i + 1, 1, n);
-				mvwprintw(win, i + 1, n + 1, " %s", ln->name);
+				ln->ops->horizon(p, win, i + 1, 1, ndraw);
+				mvwprintw(win, i + 1, ndraw + 1, " %s",
+					  ln->name);
 				wattroff(win, getflavor(ln->color) | A_BOLD);
 				i++;
 			}
@@ -771,7 +776,7 @@ static int __paint_legends_win(struct plot *p, bool init)
 		{
 			wattron(win, getflavor(s->color) | A_BOLD);
 			s->ops->point(p, win, i + 1, 1);
-			mvwprintw(win, i + 1, n + 1, " %s", s->name);
+			mvwprintw(win, i + 1, ndraw + 1, " %s", s->name);
 			wattroff(win, getflavor(s->color) | A_BOLD);
 			i++;
 		}
