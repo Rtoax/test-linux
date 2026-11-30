@@ -343,7 +343,7 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		 * If plot MATH_TRANS_DELTA, the last value will be skipped,
 		 * then we need '>=' instead of '>'.
 		 */
-		if (iv >= start + len - p->__line.ln_x_scale - 1) {
+		if (iv >= _start + len - p->__line.ln_x_scale - 1) {
 			is_last_v = true;
 		}
 
@@ -397,11 +397,30 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 			attron(color);
 			if (prev_h > h) {
 				if (p->vertical_plotting) {
+					/**
+					 * +---------->
+					 * |
+					 * |     |
+					 * |   +-+
+					 * |   |
+					 * |
+					 * `
+					 */
 					ln->ops->lrcorner(p, p->win, w, prev_h);
 					ln->ops->ulcorner(p, p->win, w, h);
 					ln->ops->horizon(p, p->win, w, h + 1,
 							 prev_h - h - 1);
 				} else {
+					/**
+					 * ^
+					 * |  -+
+					 * |   |
+					 * |   +-
+					 * |
+					 * +--------->
+					 *
+					 * FIXME: why lrcorner and ulcorner?
+					 */
 					ln->ops->lrcorner(p, p->win, prev_h, w);
 					ln->ops->ulcorner(p, p->win, h, w);
 					ln->ops->vertical(p, p->win, h + 1, w,
@@ -409,12 +428,31 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 				}
 			} else if (h > prev_h) {
 				if (p->vertical_plotting) {
+					/**
+					 * +---------->
+					 * |
+					 * |   |
+					 * |   +-+
+					 * |     |
+					 * |
+					 * `
+					 */
 					ln->ops->llcorner(p, p->win, w, prev_h);
 					ln->ops->urcorner(p, p->win, w, h);
 					ln->ops->horizon(p, p->win, w,
 							 prev_h + 1,
 							 h - prev_h - 1);
 				} else {
+					/**
+					 * ^
+					 * |    +-
+					 * |    |
+					 * |   -+
+					 * |
+					 * +--------->
+					 *
+					 * FIXME: why urcorner and llcorner?
+					 */
 					ln->ops->urcorner(p, p->win, prev_h, w);
 					ln->ops->llcorner(p, p->win, h, w);
 					ln->ops->vertical(p, p->win, prev_h + 1,
