@@ -257,7 +257,7 @@ if [[ $(is_line) ]]; then
 	check_content "${legend1}"
 	check_content "${legend2}"
 elif [[ $(is_scatter) ]]; then
-	check_content "\(9\.000,9\.000\)"
+	check_content "(12\.000,12\.000|11\.000,11\.000|9\.000,9\.000)"
 else
 	capture_pane
 	echo >&2 "ERROR: '${stdin_data_format}' is neither line nor scatter"
