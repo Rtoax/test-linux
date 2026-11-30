@@ -61,32 +61,56 @@ static int save_txt(const struct plot *p, const char *filename)
 	fprintf(fp, "# File: %s\n", path);
 	fprintf(fp, "# Version: %s\n", MY_VERSION);
 	fprintf(fp, "#\n");
-	fprintf(fp, "#    nlgroup title xlabel ylabel x-type\n");
-	fprintf(fp, "plot %d \"%s\" \"%s\" \"%s\" %s\n", p->__line.lgcount,
-		p->title, p->label_x, p->label_y,
-		ln_x_type_str(p->__line.x_type));
 
-	for_each_lgroup(&p->__line, lg)
-	{
-		fprintf(fp, "#      name idx nline\n");
-		fprintf(fp, "lgroup %s %d %d\n", lg->name, lg->id, lg->count);
+	if (p->plot_type == PLOT_TYPE_LINE) {
+		fprintf(fp, "#    nlgroup title xlabel ylabel x-type\n");
+		fprintf(fp, "plot %d \"%s\" \"%s\" \"%s\" %s\n",
+			p->__line.lgcount, p->title, p->label_x, p->label_y,
+			ln_x_type_str(p->__line.x_type));
 
-		for_each_line(lg, ln)
+		for_each_lgroup(&p->__line, lg)
 		{
-			fprintf(fp,
-				"#    lgidx lnidx lname nvals color type\n");
-			fprintf(fp, "line %d %d \"%s\" %ld %s %s\n", lg->id,
-				ln->id, ln->name, ln->count,
-				color_name(ln->color), ln->ops->name);
+			fprintf(fp, "#      name idx nline\n");
+			fprintf(fp, "lgroup \"%s\" %d %d\n", lg->name, lg->id,
+				lg->count);
 
-			fprintf(fp,
-				"#     lgidx lnidx value index timeval{ sec usec }\n");
-
-			for_each_value(ln, v)
+			for_each_line(lg, ln)
 			{
-				fprintf(fp, "value %d %d %lf %ld %ld %ld\n",
-					lg->id, ln->id, v->y_v.v, v->x_v.idx,
-					v->x_v.tv.tv_sec, v->x_v.tv.tv_usec);
+				fprintf(fp,
+					"#    lgidx lnidx lname nvals color type\n");
+				fprintf(fp, "line %d %d \"%s\" %ld %s %s\n",
+					lg->id, ln->id, ln->name, ln->count,
+					color_name(ln->color), ln->ops->name);
+
+				fprintf(fp,
+					"#     lgidx lnidx value index timeval{ sec usec }\n");
+
+				for_each_value(ln, v)
+				{
+					fprintf(fp,
+						"value %d %d %lf %ld %ld %ld\n",
+						lg->id, ln->id, v->y_v.v,
+						v->x_v.idx, v->x_v.tv.tv_sec,
+						v->x_v.tv.tv_usec);
+				}
+			}
+		}
+	} else if (p->plot_type == PLOT_TYPE_SCATTER) {
+		fprintf(fp, "#    nscatter title xlabel ylabel\n");
+		fprintf(fp, "plot %d \"%s\" \"%s\" \"%s\"\n",
+			p->__scatter.sccount, p->title, p->label_x, p->label_y);
+
+		fprintf(fp, "#       name idx npoints\n");
+		for_each_scatter(&p->__scatter, sc)
+		{
+			fprintf(fp, "scatter \"%s\" %d %ld\n", sc->name, sc->id,
+				sc->count);
+
+			fprintf(fp, "#     scatter-id (x, y)\n");
+			for_each_point(sc, p)
+			{
+				fprintf(fp, "point %d %lf %lf\n", sc->id,
+					p->x.v, p->y.v);
 			}
 		}
 	}
