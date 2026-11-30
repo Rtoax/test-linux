@@ -14,13 +14,18 @@ do
 		BEGIN {
 			pi = atan2(0, -1);
 			t = 2 * pi * i / 360;
-			x = 16 * sin(t)^3;
-			y = 13*cos(t) - 5*cos(2*t) - 2*cos(3*t) - cos(4*t);
-			printf "(%.6f, %.6f)\n", x, y;
+
+			x1 = 16 * sin(t)^3;
+			y1 = 13*cos(t) - 5*cos(2*t) - 2*cos(3*t) - cos(4*t);
+
+			x2 = x1 / 5 * 4 + 20;
+			y2 = y1 / 5 * 4 - 4;
+
+			printf "(%.6f, %.6f) (%.6f, %.6f)\n", x1, y1, x2, y2;
 		}'
 	sleep 0.01
 done | ${PLOTCAKE} --title "I love you!!" \
-	--draw unicode-heart-dot --color red \
+	--draw unicode-heart-dot --color red --legend 'Rong Tao' \
+	--draw unicode-heart-dot --color red --legend 'Xue Yuehua' \
 	--axis-curve-type empty \
-	--legend 'Heart 1' \
 	-o heart --x-index "${@}"
