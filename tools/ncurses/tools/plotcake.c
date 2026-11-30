@@ -191,7 +191,7 @@ static bool enable_stacked_line_chart = false;
 static bool vertical_plotting = false;
 static bool black_background = false;
 static enum ln_x_type x_type = X_TIMEVAL;
-static enum draw_ops_type_enum axis_curve_type = DRAW_OPS_THIN_UNICODE;
+static enum draw_ops_type_enum axis_curve_type = DRAW_OPS_UNICODE_THIN_LINE;
 static enum win_border_type win_border_type = WIN_BORDER_TYPE_DEFAULT;
 
 static struct plot plot = { 0 };

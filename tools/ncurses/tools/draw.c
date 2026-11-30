@@ -14,39 +14,39 @@
 		___wch;                                      \
 	})
 
-#define DRAW_TMPL_UNICODE(Name, utf8, utf16)                                   \
-	static void unicode_##Name(const struct plot *p, WINDOW *win, int y,   \
-				   int x)                                      \
-	{                                                                      \
-		mvwprintw(win, y, x, utf8);                                    \
-	}                                                                      \
-                                                                               \
-	static void unicode_##Name##_vertical(                                 \
-		const struct plot *p, WINDOW *win, int y, int x, int n)        \
-	{                                                                      \
-		cchar_t wch_vline = WCH(utf16);                                \
-		mvwvline_set(win, y, x, &wch_vline, n);                        \
-	}                                                                      \
-                                                                               \
-	static void unicode_##Name##_horizon(const struct plot *p,             \
-					     WINDOW *win, int y, int x, int n) \
-	{                                                                      \
-		for (int i = 0; i < n; i++)                                    \
-			mvwprintw(win, y, x + i, utf8);                        \
-	}                                                                      \
-                                                                               \
-	static const struct draw_operations unicode_##Name##_draw_ops = {      \
-		.name = "unicode-" #Name,                                      \
-		.horizon = unicode_##Name##_horizon,                           \
-		.vertical = unicode_##Name##_vertical,                         \
-		.ulcorner = unicode_##Name,                                    \
-		.llcorner = unicode_##Name,                                    \
-		.urcorner = unicode_##Name,                                    \
-		.lrcorner = unicode_##Name,                                    \
-		.uarrow = unicode_##Name,                                      \
-		.darrow = unicode_##Name,                                      \
-		.rarrow = unicode_##Name,                                      \
-		.point = unicode_##Name,                                       \
+#define DRAW_DOT_TMPL_UNICODE(Name, utf8, utf16)                              \
+	static void unicode_##Name##_dot(const struct plot *p, WINDOW *win,   \
+					 int y, int x)                        \
+	{                                                                     \
+		mvwprintw(win, y, x, utf8);                                   \
+	}                                                                     \
+                                                                              \
+	static void unicode_##Name##_dot_vertical(                            \
+		const struct plot *p, WINDOW *win, int y, int x, int n)       \
+	{                                                                     \
+		cchar_t wch_vline = WCH(utf16);                               \
+		mvwvline_set(win, y, x, &wch_vline, n);                       \
+	}                                                                     \
+                                                                              \
+	static void unicode_##Name##_dot_horizon(                             \
+		const struct plot *p, WINDOW *win, int y, int x, int n)       \
+	{                                                                     \
+		for (int i = 0; i < n; i++)                                   \
+			mvwprintw(win, y, x + i, utf8);                       \
+	}                                                                     \
+                                                                              \
+	static const struct draw_operations unicode_##Name##_dot_draw_ops = { \
+		.name = "unicode-" #Name,                                     \
+		.horizon = unicode_##Name##_dot_horizon,                      \
+		.vertical = unicode_##Name##_dot_vertical,                    \
+		.ulcorner = unicode_##Name##_dot,                             \
+		.llcorner = unicode_##Name##_dot,                             \
+		.urcorner = unicode_##Name##_dot,                             \
+		.lrcorner = unicode_##Name##_dot,                             \
+		.uarrow = unicode_##Name##_dot,                               \
+		.darrow = unicode_##Name##_dot,                               \
+		.rarrow = unicode_##Name##_dot,                               \
+		.point = unicode_##Name##_dot,                                \
 	}
 
 static enum draw_ops_type_enum *draws = NULL;
@@ -323,7 +323,7 @@ static void utf8_point(const struct plot *p, WINDOW *win, int y, int x)
  * Line operations
  */
 
-static const struct draw_operations unicode_boldbold_draw_ops = {
+static const struct draw_operations unicode_boldbold_line_draw_ops = {
 	.name = "unicode-boldbold",
 	.horizon = unicode_boldbold_horizon,
 	.vertical = unicode_boldbold_vertical,
@@ -337,7 +337,7 @@ static const struct draw_operations unicode_boldbold_draw_ops = {
 	.point = unicode_bold_point,
 };
 
-static const struct draw_operations unicode_bold_draw_ops = {
+static const struct draw_operations unicode_bold_line_draw_ops = {
 	.name = "unicode-bold",
 	.horizon = unicode_bold_horizon,
 	.vertical = unicode_bold_vertical,
@@ -365,7 +365,7 @@ static const struct draw_operations unicode_bold_dashed_draw_ops = {
 	.point = unicode_bold_point,
 };
 
-static const struct draw_operations unicode_draw_ops = {
+static const struct draw_operations unicode_thin_line_draw_ops = {
 	.name = "unicode",
 	.horizon = unicode_horizon,
 	.vertical = unicode_vertical,
@@ -379,7 +379,7 @@ static const struct draw_operations unicode_draw_ops = {
 	.point = unicode_point,
 };
 
-static const struct draw_operations unicode_dashed_draw_ops = {
+static const struct draw_operations unicode_line_dashed_draw_ops = {
 	.name = "unicode-dashed",
 	.horizon = unicode_horizon_dashed_line,
 	.vertical = unicode_vertical_dashed_line,
@@ -407,7 +407,7 @@ static const struct draw_operations unicode_area_chart_ops = {
 	.point = unicode_point,
 };
 
-static const struct draw_operations utf8_draw_ops = {
+static const struct draw_operations utf8_line_draw_ops = {
 	.name = "utf8",
 	.horizon = utf8_horizon,
 	.vertical = utf8_vertical,
@@ -435,19 +435,19 @@ static const struct draw_operations utf8_dot_draw_ops = {
 	.point = utf8_point,
 };
 
-DRAW_TMPL_UNICODE(heart, U2665_A, U2665_AW);
-DRAW_TMPL_UNICODE(square, U25A0_A, U25A0_AW);
+DRAW_DOT_TMPL_UNICODE(heart, U2665_A, U2665_AW);
+DRAW_DOT_TMPL_UNICODE(square, U25A0_A, U25A0_AW);
 
 static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
-	[DRAW_OPS_BOLD_UNICODE] = &unicode_bold_draw_ops,
-	[DRAW_OPS_BOLD_UNICODE_DASHED] = &unicode_bold_dashed_draw_ops,
-	[DRAW_OPS_BOLDBOLD_UNICODE] = &unicode_boldbold_draw_ops,
-	[DRAW_OPS_THIN_UNICODE] = &unicode_draw_ops,
-	[DRAW_OPS_THIN_UNICODE_DASHED] = &unicode_dashed_draw_ops,
-	[DRAW_OPS_AREA_CHART_UNICODE] = &unicode_area_chart_ops,
-	[DRAW_OPS_HEART_UNICODE] = &unicode_heart_draw_ops,
-	[DRAW_OPS_SQUARE_UNICODE] = &unicode_square_draw_ops,
-	[DRAW_OPS_UTF8] = &utf8_draw_ops,
+	[DRAW_OPS_UNICODE_BOLD_LINE] = &unicode_bold_line_draw_ops,
+	[DRAW_OPS_UNICODE_BOLD_LINE_DASHED] = &unicode_bold_dashed_draw_ops,
+	[DRAW_OPS_UNICODE_BOLDBOLD_LINE] = &unicode_boldbold_line_draw_ops,
+	[DRAW_OPS_UNICODE_THIN_LINE] = &unicode_thin_line_draw_ops,
+	[DRAW_OPS_UNICODE_THIN_LINE_DASHED] = &unicode_line_dashed_draw_ops,
+	[DRAW_OPS_UNICODE_AREA_CHART] = &unicode_area_chart_ops,
+	[DRAW_OPS_UNICODE_HEART_DOT] = &unicode_heart_dot_draw_ops,
+	[DRAW_OPS_UNICODE_SQUARE_DOT] = &unicode_square_dot_draw_ops,
+	[DRAW_OPS_UTF8_LINE] = &utf8_line_draw_ops,
 	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,
 };
 
