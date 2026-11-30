@@ -261,16 +261,40 @@ static void unicode_area_chart_horizon(const struct plot *p, WINDOW *win, int y,
 /**
  * UTF-8
  */
-static void utf8_horizon(const struct plot *p, WINDOW *win, int y, int x, int n)
+static void __utf8_horizon(const struct plot *p, WINDOW *win, int y, int x,
+			   int n, char *s)
 {
 	for (int i = 0; i < n; i++)
-		mvwprintw(win, y, x + i, "-");
+		mvwprintw(win, y, x + i, s);
+}
+
+static void utf8_horizon(const struct plot *p, WINDOW *win, int y, int x, int n)
+{
+	__utf8_horizon(p, win, y, x, n, "-");
+}
+
+static void utf8_horizon_dot(const struct plot *p, WINDOW *win, int y, int x,
+			     int n)
+{
+	__utf8_horizon(p, win, y, x, n, ".");
+}
+
+static void __utf8_vertical(const struct plot *p, WINDOW *win, int y, int x,
+			    int n, char ch)
+{
+	mvwvline(win, y, x, ch, n);
 }
 
 static void utf8_vertical(const struct plot *p, WINDOW *win, int y, int x,
 			  int n)
 {
-	mvwvline(win, y, x, '|', n);
+	__utf8_vertical(p, win, y, x, n, '|');
+}
+
+static void utf8_vertical_dot(const struct plot *p, WINDOW *win, int y, int x,
+			      int n)
+{
+	__utf8_vertical(p, win, y, x, n, '.');
 }
 
 static void utf8_cross(const struct plot *p, WINDOW *win, int y, int x)
@@ -400,6 +424,20 @@ static const struct draw_operations utf8_draw_ops = {
 	.point = utf8_point,
 };
 
+static const struct draw_operations utf8_dot_draw_ops = {
+	.name = "utf8-dot",
+	.horizon = utf8_horizon_dot,
+	.vertical = utf8_vertical_dot,
+	.ulcorner = utf8_point,
+	.llcorner = utf8_point,
+	.urcorner = utf8_point,
+	.lrcorner = utf8_point,
+	.uarrow = utf8_point,
+	.darrow = utf8_point,
+	.rarrow = utf8_point,
+	.point = utf8_point,
+};
+
 DRAW_TMPL_UNICODE(heart, U2665);
 
 static const struct draw_operations *draw_ops[LINE_TYPE_MAX] = {
@@ -409,8 +447,9 @@ static const struct draw_operations *draw_ops[LINE_TYPE_MAX] = {
 	[LINE_TYPE_THIN_UNICODE] = &unicode_draw_ops,
 	[LINE_TYPE_THIN_UNICODE_DASHED] = &unicode_dashed_draw_ops,
 	[LINE_TYPE_AREA_CHART_UNICODE] = &unicode_area_chart_ops,
-	[LINE_TYPE_UTF8] = &utf8_draw_ops,
 	[LINE_TYPE_HEART_UNICODE] = &unicode_heart_draw_ops,
+	[LINE_TYPE_UTF8] = &utf8_draw_ops,
+	[LINE_TYPE_UTF8_DOT] = &utf8_dot_draw_ops,
 };
 
 int draw_ops_print_names(FILE *fp)

@@ -178,18 +178,18 @@ check_help_dialog() {
 check_legends_dialog() {
 	if [[ $(is_line) ]]; then
 		check_content "\[ LINES \]"
-		check_content "\+-\[ LINES \]------\+"
-		check_content "\|------ ${legend0} \|"
-		check_content "\|------ ${legend1} \|"
-		check_content "\|------ ${legend2} \|"
-		check_content "\+----------------\+"
+		check_content "\+-\[ LINES \]---------\+"
+		check_content "\|------ ${legend0}    \|"
+		check_content "\|------ ${legend1}    \|"
+		check_content "\|------ ${legend2}    \|"
+		check_content "\+-------------------\+"
 	elif [[ $(is_scatter) ]]; then
 		check_content "\[ SCATTER \]"
-		check_content "\+-\[ SCATTER \]---\+"
-		check_content "\|. ${legend0}     \|"
-		check_content "\|. ${legend1}     \|"
-		check_content "\|. ${legend2}     \|"
-		check_content "\+---------------\+"
+		check_content "\+-\[ SCATTER \]------\+"
+		check_content "\|. ${legend0}        \|"
+		check_content "\|. ${legend1}        \|"
+		check_content "\|. ${legend2}        \|"
+		check_content "\+------------------\+"
 	fi
 }
 
