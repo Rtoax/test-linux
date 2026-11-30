@@ -438,6 +438,8 @@ static const struct draw_operations utf8_dot_draw_ops = {
 // clang-format off
 DRAW_DOT_TMPL_UNICODE(heart, heart, U2665_A, U2665_AW);
 DRAW_DOT_TMPL_UNICODE(small-square, small_square, U25A0_A, U25A0_AW);
+DRAW_DOT_TMPL_UNICODE(white-small-square, white_small_square, U25AB_A,
+		      U25AB_AW);
 // clang-format on
 
 static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
@@ -450,6 +452,8 @@ static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
 	[DRAW_OPS_UNICODE_HEART_DOT] = &unicode_heart_dot_draw_ops,
 	[DRAW_OPS_UNICODE_SMALL_SQUARE_DOT] =
 		&unicode_small_square_dot_draw_ops,
+	[DRAW_OPS_UNICODE_WHITE_SMALL_SQUARE_DOT] =
+		&unicode_white_small_square_dot_draw_ops,
 	[DRAW_OPS_UTF8_LINE] = &utf8_line_draw_ops,
 	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,
 };

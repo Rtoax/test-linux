@@ -24,6 +24,7 @@ readonly DRAW_OPS_TYPES_CONST=(
 	unicode-area-chart
 	unicode-heart-dot
 	unicode-small-square-dot
+	unicode-white-small-square-dot
 	utf8-line
 	utf8-dot
 )
