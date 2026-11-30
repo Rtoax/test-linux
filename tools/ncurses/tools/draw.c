@@ -461,6 +461,11 @@ DRAW_DOT_TMPL_UNICODE(white-small-square, white_small_square, U25AB_A,
 		      U25AB_AW);
 DRAW_DOT_TMPL_UNICODE(square, square, U25A0_A, U25A0_AW);
 DRAW_DOT_TMPL_UNICODE(white-square, white_square, U25A1_A, U25A1_AW);
+DRAW_DOT_TMPL_UNICODE(triangle, triangle, U25B2_A, U25B2_AW);
+DRAW_DOT_TMPL_UNICODE(white-triangle, white_triangle, U25B3_A, U25B3_AW);
+DRAW_DOT_TMPL_UNICODE(small-triangle, small_triangle, U25B4_A, U25B4_AW);
+DRAW_DOT_TMPL_UNICODE(white-small-triangle, white_small_triangle, U25B5_A,
+		      U25B5_AW);
 // clang-format on
 
 static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
@@ -479,6 +484,14 @@ static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
 	[DRAW_OPS_UNICODE_SQUARE_DOT] = &unicode_square_dot_draw_ops,
 	[DRAW_OPS_UNICODE_WHITE_SQUARE_DOT] =
 		&unicode_white_square_dot_draw_ops,
+	[DRAW_OPS_UNICODE_TRANGLE_DOT] = &unicode_triangle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_WHITE_TRANGLE_DOT] =
+		&unicode_white_triangle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_SMALL_TRANGLE_DOT] =
+		&unicode_small_triangle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_WHITE_SMALL_TRANGLE_DOT] =
+		&unicode_white_small_triangle_dot_draw_ops,
+
 	[DRAW_OPS_UTF8_LINE] = &utf8_line_draw_ops,
 	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,
 	[DRAW_OPS_EMPTY] = &empty_draw_ops,

@@ -78,11 +78,6 @@ sigint() {
 }
 trap sigint INT
 
-error() {
-	echo >&2 "ERROR: ${@}"
-	exit 1
-}
-
 _eval() {
 	echo -e "[${USER}]\033[1;33m$ ${@}\033[m" | tee --append ${LOG}
 	eval "${@}"
@@ -138,14 +133,6 @@ stdin() {
 # __main__
 rm -f ${LOG}
 
-if [[ " ${DRAW_OPS_TYPES[@]} " != " ${DRAW_OPS_TYPES_CONST[@]} " ]]; then
-	error "line types not match!"
-fi
-
-if [[ " ${LINE_COLORS[@]} " != " ${LINE_COLORS_CONST[@]} " ]]; then
-	error "line color not match!"
-fi
-
 run -? --help
 run --usage
 run --colors
@@ -183,6 +170,10 @@ AXIS_CURVE_NOT_SUPPORT_TYPES=(
 		unicode-white-small-square-dot
 		unicode-square-dot
 		unicode-white-square-dot
+		unicode-triangle-dot
+		unicode-white-triangle-dot
+		unicode-small-triangle-dot
+		unicode-white-small-triangle-dot
 		utf8-dot
 )
 for axis in ${DRAW_OPS_TYPES[@]}

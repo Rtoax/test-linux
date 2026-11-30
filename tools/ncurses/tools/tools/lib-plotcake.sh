@@ -8,9 +8,13 @@ fi
 
 [[ -z ${PLOTCAKE} ]] && PLOTCAKE=$(which plotcake 2>/dev/null || true)
 
-if [[ ! -e ${PLOTCAKE} ]]; then
-	echo >&2 "ERROR: Not found plotcake, please compile and install it"
+error() {
+	echo >&2 "ERROR: ${@}"
 	exit 1
+}
+
+if [[ ! -e ${PLOTCAKE} ]]; then
+	error "Not found plotcake, please compile and install it"
 fi
 
 readonly DRAW_OPS_TYPES=( $(${PLOTCAKE} --draws 2>/dev/null || true) )
@@ -28,14 +32,26 @@ readonly DRAW_OPS_TYPES_CONST=(
 	unicode-white-small-square-dot
 	unicode-square-dot
 	unicode-white-square-dot
+	unicode-triangle-dot
+	unicode-white-triangle-dot
+	unicode-small-triangle-dot
+	unicode-white-small-triangle-dot
 	utf8-line
 	utf8-dot
 	empty
 )
 
+if [[ " ${DRAW_OPS_TYPES[@]} " != " ${DRAW_OPS_TYPES_CONST[@]} " ]]; then
+	error "line types not match!"
+fi
+
 readonly LINE_COLORS=( $(${PLOTCAKE} --colors 2>/dev/null || true) )
 readonly LINE_COLORS_ARGS=( $(for t in ${LINE_COLORS[@]}; do echo "-C ${t}"; done) )
 readonly LINE_COLORS_CONST=( green red cyan white magenta blue yellow )
+if [[ " ${LINE_COLORS[@]} " != " ${LINE_COLORS_CONST[@]} " ]]; then
+	error "line color not match!"
+fi
+
 readonly SUPPORT_JSON="$(${PLOTCAKE} --help | grep -wo json)"
 
 plotcake_reset()

@@ -67,8 +67,7 @@ while true; do
 	--stdin-data-format)
 		shift
 		if ! [[ " ${STDIN_DATA_FMTS[@]} " =~ " ${1} " ]]; then
-			echo >&2 "ERROR: bad --stdin-data-format '${1}'"
-			exit 1
+			error "bad --stdin-data-format '${1}'"
 		fi
 		stdin_data_format=${1}
 		shift
@@ -120,7 +119,7 @@ cleanup()
 	local err=$?
 	kill_session
 	if [[ ${err} -ne 0 ]]; then
-		echo >&2 "ERROR: test failed."
+		error "test failed."
 		echo >&2 "----------------- ${plotcake} ---------------------"
 		cat >&2 ${plotcake}
 		echo >&2 "----------------- keys ---------------------"
@@ -260,8 +259,7 @@ elif [[ $(is_scatter) ]]; then
 	check_content "(12\.000,12\.000|11\.000,11\.000|9\.000,9\.000)"
 else
 	capture_pane
-	echo >&2 "ERROR: '${stdin_data_format}' is neither line nor scatter"
-	exit 1
+	error "'${stdin_data_format}' is neither line nor scatter"
 fi
 if [[ ${vertical_plotting} ]]; then
 	check_content "\`"
