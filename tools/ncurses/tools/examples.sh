@@ -86,12 +86,16 @@ _eval() {
 
 # $1: type: none rand
 #     - none: 1 2 3 4 ...
-#     - rand: R1 R2 R3 R4 ...
+#     - rand: RANDOM1 RANDOM2 ...
+#     - point: (x1,y1) (x2,y2) ...
 # $2: num
-_seq() {
+# $3: x value, only for $1=point
+gen_seq() {
 	local TYPE=$1
 	shift
 	local NUM=$1
+	shift
+	local X=$1
 	shift
 	case $TYPE in
 	rand)
@@ -101,6 +105,16 @@ _seq() {
 			printf "$RANDOM "
 		done
 		echo
+		;;
+	point)
+		local y
+		local ys=( $(seq 1 1 ${NUM}) )
+		local output=""
+		for y in ${ys[@]}
+		do
+			output+="(${X},${y}) "
+		done
+		echo "${output}"
 		;;
 	none | *)
 		seq --separator=' ' 1 1 ${NUM}
@@ -115,13 +129,13 @@ run() {
 
 # Test stdin lines
 # $1: line number
-# $2: seq type, see _seq()'s type param
+# $2: seq type, see gen_seq()'s type param
 __stdin_ln() {
 	local NUM=$1
 	shift
 	local SEQ_TYPE=$1
 	shift
-	while _seq ${SEQ_TYPE} ${NUM}; do
+	while gen_seq ${SEQ_TYPE} ${NUM}; do
 		sleep ${Interval}
 	done | _eval ${PLOTCAKE} ${args[@]} -o stdin-ln "${@}"
 	plotcake_reset
@@ -131,9 +145,31 @@ stdin_ln() {
 	__stdin_ln ${#LINE_COLORS[@]} none "${@}"
 }
 
+# Test stdin scatters
+# $1: scatter line number
+# $2: seq type, see gen_seq()'s type param
+__stdin_scatter() {
+	local NUM=$1
+	shift
+	local SEQ_TYPE=$1
+	shift
+	local x=0
+	while gen_seq ${SEQ_TYPE} ${NUM} ${x}; do
+		x=$((x + 1))
+		sleep ${Interval}
+	done | _eval ${PLOTCAKE} ${args[@]} -o stdin-sc "${@}"
+	plotcake_reset
+}
+stdin_sc() {
+	__stdin_scatter ${#DRAW_OPS_TYPES[@]} point "${@}"
+	__stdin_scatter ${#LINE_COLORS[@]} point "${@}"
+}
+
 # __main__
 rm -f ${LOG}
 
+################################################################################
+# Test non-stdin
 run -? --help
 run --usage
 run --colors
@@ -208,6 +244,8 @@ run --enable-stacked-line-chart
 run --vertical-plotting
 run --black-background
 
+################################################################################
+# Test stdin line
 stdin_ln -V --version
 stdin_ln --usage
 stdin_ln -? --help
@@ -234,6 +272,14 @@ if [[ ${SUPPORT_JSON} ]]; then
 	run -f stdin_ln.json
 fi
 
+################################################################################
+# Test stdin scatter
+stdin_sc
+stdin_sc --stdin-buffer-size 1024
+stdin_sc --vertical-plotting
+
+################################################################################
+# Exiting
 echo "SUPPORT_JSON=${SUPPORT_JSON}"
 plotcake_reset
 echo "Byebye"
