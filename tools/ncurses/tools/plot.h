@@ -20,6 +20,7 @@
 enum plot_type_enum {
 	PLOT_TYPE_LINE,
 	PLOT_TYPE_SCATTER,
+	PLOT_TYPE_UNKNOWN,
 };
 
 struct plot {
@@ -247,3 +248,6 @@ int get_plot_value_heigh(const struct plot *p, double min, double max,
 
 bool enabled_stacked_line_chart(const struct plot *p);
 void set_stacked_line_chart(struct plot *p, bool t);
+
+const char *plot_type_name(enum plot_type_enum t);
+enum plot_type_enum plot_type_from_name(const char *name);

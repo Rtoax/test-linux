@@ -432,6 +432,9 @@ static int save_json(const struct plot *p, const char *filename)
 			       json_object_new_string(MY_VERSION));
 
 	json_object_object_add(root, "plot", plot);
+	json_object_object_add(
+		plot, "type",
+		json_object_new_string(plot_type_name(p->plot_type)));
 
 	json_object_object_add(plot, "title", json_object_new_string(p->title));
 	json_object_object_add(plot, "xlabel",
@@ -596,23 +599,6 @@ static int __save_line_to_json(const struct plot *p, json_object *root,
 	return 0;
 }
 
-static int load_json(struct plot *p, const char *file)
-{
-	int err;
-	char *json;
-
-	json_object *root, *info, *plot, *lgroups, *lines, *values;
-
-	err = alloc_buf_read_file(file, &json);
-	if (err < 0) {
-		fprintf(stderr, "ERROR: read json %s failed.\n", file);
-		return err;
-	}
-
-	root = json_tokener_parse(json);
-	json_object_object_get_ex(root, "plotcake", &info);
-	json_object_object_get_ex(root, "plot", &plot);
-
 #define J_STRING(name)     \
 	json_object *name; \
 	const char *name##_s
@@ -660,9 +646,34 @@ static int load_json(struct plot *p, const char *file)
 		fprintf(stderr, "%s %lf\n", #value, value##_d); \
 	}
 
+static int __load_line_from_json(struct plot *p, const char *file,
+				 json_object *plot);
+
+static int load_json(struct plot *p, const char *file)
+{
+	int err;
+	char *json;
+
+	json_object *root, *info, *plot;
+
+	err = alloc_buf_read_file(file, &json);
+	if (err < 0) {
+		fprintf(stderr, "ERROR: read json %s failed.\n", file);
+		return err;
+	}
+
+	root = json_tokener_parse(json);
+	json_object_object_get_ex(root, "plotcake", &info);
+	json_object_object_get_ex(root, "plot", &plot);
+
 	J_STRING(version);
 	J_GET_VALUE(info, "version", version);
 	J_GET_STRING(version);
+
+	J_STRING(type);
+	J_GET_VALUE(plot, "type", type);
+	J_GET_STRING(type);
+	p->plot_type = plot_type_from_name(type_s);
 
 	J_STRING(title);
 	J_GET_VALUE(plot, "title", title);
@@ -678,6 +689,24 @@ static int load_json(struct plot *p, const char *file)
 	J_GET_VALUE(plot, "ylabel", ylabel);
 	J_GET_STRING(ylabel);
 	set_plot_ylabel(p, ylabel_s);
+
+	if (p->plot_type == PLOT_TYPE_LINE) {
+		err = __load_line_from_json(p, file, plot);
+	} else if (p->plot_type == PLOT_TYPE_SCATTER) {
+		fprintf(stderr, "not support read scatter from json yet.\n");
+		err = -ENOTSUP;
+	}
+
+done:
+	free(json);
+	return err;
+}
+
+static int __load_line_from_json(struct plot *p, const char *file,
+				 json_object *plot)
+{
+	int err = 0;
+	json_object *lgroups, *lines, *values;
 
 	/* x axis type */
 	J_STRING(x_type);
@@ -839,16 +868,15 @@ static int load_json(struct plot *p, const char *file)
 		}
 	}
 
+done:
+	return err;
+}
+
 #undef J_STRING
 #undef J_INT
 #undef J_GET_VALUE
 #undef J_GET_STRING
 #undef J_GET_INT
-
-done:
-	free(json);
-	return err;
-}
 #endif
 
 static struct plot_file_operations pf_ops[] = {

@@ -1106,3 +1106,27 @@ unsigned long plot_mem_size(const struct plot *p)
 	}
 	return bytes;
 }
+
+const char *plot_type_name(enum plot_type_enum t)
+{
+	switch (t) {
+	case PLOT_TYPE_LINE:
+		return "line";
+	case PLOT_TYPE_SCATTER:
+		return "scatter";
+	case PLOT_TYPE_UNKNOWN:
+	default:
+		return "unknown";
+	}
+};
+
+enum plot_type_enum plot_type_from_name(const char *name)
+{
+	if (!strcmp(name, "line")) {
+		return PLOT_TYPE_LINE;
+	} else if (!strcmp(name, "scatter")) {
+		return PLOT_TYPE_SCATTER;
+	} else {
+		return PLOT_TYPE_UNKNOWN;
+	}
+};
