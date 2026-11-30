@@ -190,8 +190,9 @@ static int load_txt(struct plot *p, const char *file)
 			char *start = linebuf, *end;
 
 			start = strchr(start, ' ') + 1;
+			start = strchr(start, '"') + 1;
 			Check(start - 1, ' ');
-			end = strchr(start, ' ');
+			end = strpbrk(start, " \"");
 			Check(end, ' ');
 			*end = '\0';
 
@@ -362,6 +363,11 @@ static int load_txt(struct plot *p, const char *file)
 }
 
 #ifdef HAVE_JSON_C
+static int __save_line_to_json(const struct plot *p, json_object *root,
+			       json_object *info, json_object *plot);
+static int __save_scatter_to_json(const struct plot *p, json_object *root,
+				  json_object *info, json_object *plot);
+
 static int save_json(const struct plot *p, const char *filename)
 {
 	char path[256];
@@ -385,6 +391,67 @@ static int save_json(const struct plot *p, const char *filename)
 			       json_object_new_string(p->label_x));
 	json_object_object_add(plot, "ylabel",
 			       json_object_new_string(p->label_y));
+
+	if (p->plot_type == PLOT_TYPE_LINE) {
+		__save_line_to_json(p, root, info, plot);
+	} else if (p->plot_type == PLOT_TYPE_SCATTER) {
+		__save_scatter_to_json(p, root, info, plot);
+	}
+
+	json_object_to_file_ext(path, root, JSON_C_TO_STRING_PRETTY);
+	json_object_put(root);
+
+	return 0;
+}
+
+static int __save_scatter_to_json(const struct plot *p, json_object *root,
+				  json_object *info, json_object *plot)
+{
+	json_object_object_add(plot, "nscatter",
+			       json_object_new_int(p->__scatter.sccount));
+
+	json_object *scatters = json_object_new_object();
+	json_object_object_add(plot, "scatters", scatters);
+
+	for_each_scatter(&p->__scatter, sc)
+	{
+		char sidx_s[16];
+		snprintf(sidx_s, 16, "%d", sc->id);
+		json_object *scatter = json_object_new_object();
+		json_object_object_add(scatters, sidx_s, scatter);
+
+		json_object *points = json_object_new_object();
+
+		json_object_object_add(scatter, "name",
+				       json_object_new_string(sc->name));
+		json_object_object_add(scatter, "id",
+				       json_object_new_int(sc->id));
+		json_object_object_add(scatter, "count",
+				       json_object_new_int(sc->count));
+		json_object_object_add(scatter, "points", points);
+
+		int vidx = 0;
+		for_each_point(sc, p)
+		{
+			char vs[16];
+			snprintf(vs, 16, "%d", vidx);
+			json_object *value = json_object_new_object();
+			json_object_object_add(points, vs, value);
+
+			json_object_object_add(value, "x",
+					       json_object_new_double(p->x.v));
+			json_object_object_add(value, "y",
+					       json_object_new_double(p->y.v));
+
+			vidx++;
+		}
+	}
+	return 0;
+}
+
+static int __save_line_to_json(const struct plot *p, json_object *root,
+			       json_object *info, json_object *plot)
+{
 	json_object_object_add(plot, "lgcount",
 			       json_object_new_int(p->__line.lgcount));
 	json_object_object_add(
@@ -479,9 +546,6 @@ static int save_json(const struct plot *p, const char *filename)
 			}
 		}
 	}
-
-	json_object_to_file_ext(path, root, JSON_C_TO_STRING_PRETTY);
-	json_object_put(root);
 	return 0;
 }
 
