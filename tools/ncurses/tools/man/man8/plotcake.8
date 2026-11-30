@@ -177,9 +177,11 @@ $ tmux detach-client -s plotcake # Anther terminal
 
 .SH STDIN DATA FORMAT
 
+The delimiter is a semicolon (';') or a newline character ('\\n'); the basic format for a scatter plot is '(x,y)'.
+
 .TS
 allbox;
-lbx lb lb lb
+lb lb lb lb
 l l l l.
 Type	Format	Parsing	Example
 T{
@@ -193,15 +195,15 @@ T}	T{
 T}	T{
 .na
 .nh
-.BR "1 2 3"
+.RB "1st line: " "1 2 3"
 .br
 .na
 .nh
-.BR "1 2 3"
+.RB "2nd line: " "1 2 3"
 .br
 .na
 .nh
-.BR "1 2 3"
+.RB "3rd line: " "1 2 3"
 T}	T{
 .na
 .nh
@@ -218,15 +220,15 @@ T}	T{
 T}	T{
 .na
 .nh
-.BR "1 2 3"
+.RB "1st line: " "1 2 3"
 .br
 .na
 .nh
-.BR "1 2 3"
+.RB "2nd line: " "1 2 3"
 .br
 .na
 .nh
-.BR "1 2 3"
+.RB "3nd line: " "1 2 3"
 T}	T{
 .na
 .nh
@@ -243,19 +245,78 @@ T}	T{
 T}	T{
 .na
 .nh
-.BR "1 2 3"
+.RB "1st line: " "1 2 3"
 .br
 .na
 .nh
-.BR "1 2 3"
+.RB "2nd line: " "1 2 3"
 .br
 .na
 .nh
-.BR "1 2 3"
+.RB "3nd line: " "1 2 3"
 T}	T{
 .na
 .nh
 .BR "echo -e '1 2 3 ; 1 2 3 ; 1 2 3' | plotcake"
+T}
+T{
+.na
+.nh
+.BR "1 Scatter Line"
+T}	T{
+.na
+.nh
+.BR "(1,1) \en (2,2) \en (3,3)"
+T}	T{
+.na
+.nh
+.RB "1st point: " "(1,1)"
+.br
+.na
+.nh
+.RB "2nd point: " "(2,2)"
+.br
+.na
+.nh
+.RB "3rd point: " "(3,3)"
+T}	T{
+.na
+.nh
+.BR "echo -e '(1,1) \en (2,2) \en (3,3)' | plotcake"
+T}
+T{
+.na
+.nh
+.BR "3 Scatter Line"
+T}	T{
+.na
+.nh
+.BR "(1,1)(2,2)(3,3) \en (2,2)(3,3)(4,4) \en (3,3)(4,4)(5,5)"
+T}	T{
+.na
+.nh
+.RB "1st scatter point1: " "(1,1)"
+.br
+.RB "1st scatter point2: " "(2,2)"
+.br
+.RB "1st scatter point3: " "(3,3)"
+.br
+.RB "2st scatter point1: " "(2,2)"
+.br
+.RB "2st scatter point2: " "(3,3)"
+.br
+.RB "2st scatter point3: " "(4,4)"
+.br
+.RB "3st scatter point1: " "(3,3)"
+.br
+.RB "3st scatter point2: " "(4,4)"
+.br
+.RB "3st scatter point3: " "(5,5)"
+.br
+T}	T{
+.na
+.nh
+.BR "echo -e '(1,1)(2,2)(3,3) \en (2,2)(3,3)(4,4) \en (3,3)(4,4)(5,5)' | plotcake"
 T}
 .TE
 
