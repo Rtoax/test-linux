@@ -165,5 +165,8 @@
 #define U25C4_AW L"\u25C4" /* "◄" BLACK LEFT-POINTING POINTER */
 #define U25C4_A "\xE2\x97\x84"
 
+#define U2605_AW L"\u2605" /* "★" BLACK STAR */
+#define U2605_A "\xE2\x98\x85"
+
 #define U2665_AW L"\u2665" /* "♥" BLACK HEART SUIT */
 #define U2665_A "\xE2\x99\xA5"
