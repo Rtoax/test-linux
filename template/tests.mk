@@ -184,9 +184,11 @@ include unicode/arrow.mk
 include unicode/circle.mk
 include unicode/diamond.mk
 include unicode/face-emojis.mk
+include unicode/heart.mk
 include unicode/mahjong.mk
 include unicode/mark.mk
 include unicode.mk
+include unicode/poker.mk
 include unicode/runes.mk
 include unicode/square.mk
 include unicode/star.mk
