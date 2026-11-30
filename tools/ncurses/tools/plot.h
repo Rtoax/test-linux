@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
 #pragma once
+#include <errno.h>
 #include <curses.h>
 #include <ncurses.h>
 #include <ncursesw/panel.h>
@@ -196,6 +197,30 @@ static inline void set_plot_ylabel(struct plot *p, const char *label)
 	if (p->label_y[0] != '\0')
 		return;
 	snprintf(p->label_y, sizeof(p->label_y) - 1, "%s", label);
+}
+
+static inline int set_plot_axis_curve_type(struct plot *p,
+					   enum draw_ops_type_enum d)
+{
+	switch (d) {
+	case DRAW_OPS_UNICODE_BOLD_LINE:
+	case DRAW_OPS_UNICODE_BOLDBOLD_LINE:
+	case DRAW_OPS_UNICODE_THIN_LINE:
+	case DRAW_OPS_UTF8_LINE:
+	case DRAW_OPS_EMPTY:
+		p->axis_curve_type = d;
+		break;
+	default:
+		fprintf(stderr, "plot not support '%s'\n",
+			draw_ops_type2name(d));
+		return -EINVAL;
+	}
+	return 0;
+}
+
+static inline bool plot_axis_curve_type_empty(const struct plot *p)
+{
+	return p->axis_curve_type == DRAW_OPS_EMPTY;
 }
 
 int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,

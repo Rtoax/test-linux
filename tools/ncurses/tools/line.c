@@ -426,6 +426,10 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 
 		prev_h = h;
 
+		if (plot_axis_curve_type_empty(p)) {
+			goto print_llabel;
+		}
+
 		/* set x axis */
 		if ((ivs - 1) % (p->vertical_plotting ? 1 : 10) == 0) {
 			int y, x, n = 0;

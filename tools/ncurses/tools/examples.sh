@@ -172,8 +172,23 @@ if [[ ${SUPPORT_JSON} ]]; then
 fi
 
 run ${DRAW_OPS_TYPES_ARGS[@]} ${LINE_COLORS_ARGS[@]}
+
+AXIS_CURVE_NOT_SUPPORT_TYPES=(
+		unicode-bold-dashed
+		unicode-thin-dashed
+		unicode-area-chart
+		unicode-heart-dot
+		unicode-small-square-dot
+		unicode-white-small-square-dot
+		unicode-square-dot
+		unicode-white-square-dot
+		utf8-dot
+)
 for axis in ${DRAW_OPS_TYPES[@]}
 do
+	if [[ " ${AXIS_CURVE_NOT_SUPPORT_TYPES[@]} " =~ " ${axis} " ]]; then
+		continue
+	fi
 	run --axis-curve-type=${axis}
 done
 run --win-border utf8

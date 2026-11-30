@@ -235,11 +235,11 @@ done | ${PLOTCAKE} ${vertical_plotting:+--vertical-plotting} \\
 	--title "${title}" \\
 	--xlabel "${xlabel}" \\
 	--ylabel "${ylabel}" \\
-	--axis-curve-type utf8 \\
+	--axis-curve-type utf8-line \\
 	--win-border utf8 \\
-	-l "${legend0}" -D utf8 \\
-	-l "${legend1}" -D utf8 \\
-	-l "${legend2}" -D utf8
+	-l "${legend0}" -D utf8-line \\
+	-l "${legend1}" -D utf8-line \\
+	-l "${legend2}" -D utf8-line
 EOF
 chmod +x ${plotcake}
 

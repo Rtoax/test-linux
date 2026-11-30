@@ -238,13 +238,15 @@ static void __draw_axes(const struct plot *p)
 			    p->plotheight + p->bnd.bottom);
 		/* [0,0] corner */
 		ops->ulcorner(p, p->win, p->bnd.left, p->bnd.bottom);
-		/* y axis labels */
-		mvaddstr(p->bnd.left - 2,
-			 p->plotheight + p->bnd.bottom + p->bnd.top -
-				 strlen(p->label_y),
-			 p->label_y);
-		/* x axis labels */
-		mvaddstr(p->plotwidth + p->bnd.left + 1, 1, labelx);
+		if (!plot_axis_curve_type_empty(p)) {
+			/* y axis labels */
+			mvaddstr(p->bnd.left - 2,
+				 p->plotheight + p->bnd.bottom + p->bnd.top -
+					 strlen(p->label_y),
+				 p->label_y);
+			/* x axis labels */
+			mvaddstr(p->plotwidth + p->bnd.left + 1, 1, labelx);
+		}
 	} else {
 		/* x axis */
 		ops->horizon(p, p->win, p->plotheight + p->bnd.top, p->bnd.left,
@@ -259,14 +261,16 @@ static void __draw_axes(const struct plot *p)
 		ops->llcorner(p, p->win, p->plotheight + p->bnd.top,
 			      p->bnd.left);
 
-		/* x/y axis labels */
-		mvaddstr(p->bnd.top - 1, p->bnd.left, p->label_y);
-		/**
-		 * If an x-axis label is set, display it directly; otherwise,
-		 * adjust the x-axis label based on the type.
-		 */
-		mvaddstr(p->plotheight + p->bnd.top + 1,
-			 p->plotwidth + p->bnd.left, labelx);
+		if (!plot_axis_curve_type_empty(p)) {
+			/* x/y axis labels */
+			mvaddstr(p->bnd.top - 1, p->bnd.left, p->label_y);
+			/**
+			 * If an x-axis label is set, display it directly;
+			 * otherwise, adjust the x-axis label based on the type.
+			 */
+			mvaddstr(p->plotheight + p->bnd.top + 1,
+				 p->plotwidth + p->bnd.left, labelx);
+		}
 	}
 }
 
@@ -453,8 +457,10 @@ static void paint_scatter(struct plot *p, const struct scatter *s,
 	double max_y = arg->max.y;
 	int n = 0;
 
-	paint_x0_line(p, min_x, max_x);
-	paint_y0_line(p, min_y, max_y);
+	if (!plot_axis_curve_type_empty(p)) {
+		paint_x0_line(p, min_x, max_x);
+		paint_y0_line(p, min_y, max_y);
+	}
 
 	for_each_point(s, point)
 	{
@@ -1030,7 +1036,10 @@ int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
 
 	p->plot_type = PLOT_TYPE_LINE;
 	p->debug = debug;
-	p->axis_curve_type = axis;
+	err = set_plot_axis_curve_type(p, axis);
+	if (err) {
+		return err;
+	}
 	p->win_border_type = win_border;
 	p->kb = kb;
 	if (x_type < X_TIMEVAL || x_type > X_INDEX)
