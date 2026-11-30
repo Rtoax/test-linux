@@ -7,21 +7,11 @@
 #include "plot.h"
 #include "line.h"
 
-#define WCH_WIDE_(s) L##s
-#define WCH_WIDE(s) WCH_WIDE_(s)
-
-#define WCH(U)                                                     \
-	({                                                         \
-		cchar_t ___wch;                                    \
-		setcchar(&___wch, WCH_WIDE(U), A_NORMAL, 0, NULL); \
-		___wch;                                            \
-	})
-
-#define WCH2(U)                                          \
-	({                                               \
-		cchar_t ___wch;                          \
-		setcchar(&___wch, U, A_NORMAL, 0, NULL); \
-		___wch;                                  \
+#define WCH(utf16)                                           \
+	({                                                   \
+		cchar_t ___wch;                              \
+		setcchar(&___wch, utf16, A_NORMAL, 0, NULL); \
+		___wch;                                      \
 	})
 
 #define DRAW_TMPL_UNICODE(Name, utf8, utf16)                                   \
@@ -34,7 +24,7 @@
 	static void unicode_##Name##_vertical(                                 \
 		const struct plot *p, WINDOW *win, int y, int x, int n)        \
 	{                                                                      \
-		cchar_t wch_vline = WCH2(utf16);                               \
+		cchar_t wch_vline = WCH(utf16);                                \
 		mvwvline_set(win, y, x, &wch_vline, n);                        \
 	}                                                                      \
                                                                                \
@@ -75,34 +65,34 @@ static void unicode_bold_horizon(const struct plot *p, WINDOW *win, int y,
 				 int x, int n)
 {
 	for (int i = 0; i < n; i++)
-		mvwprintw(win, y, x + i, U2501);
+		mvwprintw(win, y, x + i, U2501_A);
 }
 
 static void unicode_bold_uarrow(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U25B2);
+	mvwprintw(win, y, x, U25B2_A);
 }
 
 static void unicode_bold_darrow(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U25BC);
+	mvwprintw(win, y, x, U25BC_A);
 }
 
 static void unicode_bold_rarrow(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U25BA);
+	mvwprintw(win, y, x, U25BA_A);
 }
 
 static void unicode_bold_point(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U25A0);
+	mvwprintw(win, y, x, U25A0_A);
 }
 
 static void unicode_horizon(const struct plot *p, WINDOW *win, int y, int x,
 			    int n)
 {
 	for (int i = 0; i < n; i++)
-		mvwprintw(win, y, x + i, U2500);
+		mvwprintw(win, y, x + i, U2500_A);
 }
 
 static void unicode_bold_horizon_dashed_line(const struct plot *p, WINDOW *win,
@@ -110,7 +100,7 @@ static void unicode_bold_horizon_dashed_line(const struct plot *p, WINDOW *win,
 {
 	for (int i = 0; i < n; i++) {
 		if ((x + i) % 2)
-			mvwprintw(win, y, x + i, U2501);
+			mvwprintw(win, y, x + i, U2501_A);
 	}
 }
 
@@ -119,48 +109,48 @@ static void unicode_horizon_dashed_line(const struct plot *p, WINDOW *win,
 {
 	for (int i = 0; i < n; i++) {
 		if ((x + i) % 2)
-			mvwprintw(win, y, x + i, U2500);
+			mvwprintw(win, y, x + i, U2500_A);
 	}
 }
 
 static void unicode_uarrow(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U2191);
+	mvwprintw(win, y, x, U2191_A);
 }
 
 static void unicode_darrow(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U2193);
+	mvwprintw(win, y, x, U2193_A);
 }
 
 static void unicode_rarrow(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U2192);
+	mvwprintw(win, y, x, U2192_A);
 }
 
 static void unicode_point(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U25AA);
+	mvwprintw(win, y, x, U25AA_A);
 }
 
 static void unicode_bold_vertical(const struct plot *p, WINDOW *win, int y,
 				  int x, int n)
 {
-	cchar_t wch_vline = WCH(U2503);
+	cchar_t wch_vline = WCH(U2503_AW);
 	mvwvline_set(win, y, x, &wch_vline, n);
 }
 
 static void unicode_vertical(const struct plot *p, WINDOW *win, int y, int x,
 			     int n)
 {
-	cchar_t wch_vline = WCH(U2502);
+	cchar_t wch_vline = WCH(U2502_AW);
 	mvwvline_set(win, y, x, &wch_vline, n);
 }
 
 static void unicode_bold_vertical_dashed_line(const struct plot *p, WINDOW *win,
 					      int y, int x, int n)
 {
-	cchar_t wch_vline = WCH(U2503);
+	cchar_t wch_vline = WCH(U2503_AW);
 	for (int i = 0; i < n; i += 2)
 		mvwvline_set(win, y + i, x, &wch_vline, 1);
 }
@@ -168,7 +158,7 @@ static void unicode_bold_vertical_dashed_line(const struct plot *p, WINDOW *win,
 static void unicode_vertical_dashed_line(const struct plot *p, WINDOW *win,
 					 int y, int x, int n)
 {
-	cchar_t wch_vline = WCH(U2502);
+	cchar_t wch_vline = WCH(U2502_AW);
 	for (int i = 0; i < n; i += 2)
 		mvwvline_set(win, y + i, x, &wch_vline, 1);
 }
@@ -176,78 +166,78 @@ static void unicode_vertical_dashed_line(const struct plot *p, WINDOW *win,
 static void unicode_bold_ulcorner(const struct plot *p, WINDOW *win, int y,
 				  int x)
 {
-	mvwprintw(win, y, x, U250F);
+	mvwprintw(win, y, x, U250F_A);
 }
 
 static void unicode_ulcorner(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U250C);
+	mvwprintw(win, y, x, U250C_A);
 }
 
 static void unicode_bold_llcorner(const struct plot *p, WINDOW *win, int y,
 				  int x)
 {
-	mvwprintw(win, y, x, U2517);
+	mvwprintw(win, y, x, U2517_A);
 }
 
 static void unicode_llcorner(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U2514);
+	mvwprintw(win, y, x, U2514_A);
 }
 
 static void unicode_bold_urcorner(const struct plot *p, WINDOW *win, int y,
 				  int x)
 {
-	mvwprintw(win, y, x, U2513);
+	mvwprintw(win, y, x, U2513_A);
 }
 
 static void unicode_urcorner(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U2510);
+	mvwprintw(win, y, x, U2510_A);
 }
 
 static void unicode_bold_lrcorner(const struct plot *p, WINDOW *win, int y,
 				  int x)
 {
-	mvwprintw(win, y, x, U251B);
+	mvwprintw(win, y, x, U251B_A);
 }
 
 static void unicode_lrcorner(const struct plot *p, WINDOW *win, int y, int x)
 {
-	mvwprintw(win, y, x, U2518);
+	mvwprintw(win, y, x, U2518_A);
 }
 
 static void unicode_boldbold_horizon(const struct plot *p, WINDOW *win, int y,
 				     int x, int n)
 {
 	for (int i = 0; i < n; i++)
-		mvwprintw(win, y, x + i, U2584);
+		mvwprintw(win, y, x + i, U2584_A);
 }
 
 static void unicode_boldbold_vertical(const struct plot *p, WINDOW *win, int y,
 				      int x, int n)
 {
-	cchar_t wch_vline = WCH(U2588);
+	cchar_t wch_vline = WCH(U2588_AW);
 	mvwvline_set(win, y, x, &wch_vline, n);
 }
 
 static void unicode_boldbold_corner1(const struct plot *p, WINDOW *win, int y,
 				     int x)
 {
-	mvwprintw(win, y, x, U2584);
+	mvwprintw(win, y, x, U2584_A);
 }
 
 static void unicode_boldbold_corner2(const struct plot *p, WINDOW *win, int y,
 				     int x)
 {
-	cchar_t wch_vline = WCH(U2588);
+	cchar_t wch_vline = WCH(U2588_AW);
 	mvwvline_set(win, y, x, &wch_vline, 1);
 }
 
 static void unicode_area_chart_horizon(const struct plot *p, WINDOW *win, int y,
 				       int x, int n)
 {
-	cchar_t wch_vline = WCH(U2588);
+	cchar_t wch_vline = WCH(U2588_AW);
 	int _nx, ny;
 
 	/**
@@ -445,7 +435,7 @@ static const struct draw_operations utf8_dot_draw_ops = {
 	.point = utf8_point,
 };
 
-DRAW_TMPL_UNICODE(heart, U2665A, U2665AW);
+DRAW_TMPL_UNICODE(heart, U2665_A, U2665_AW);
 
 static const struct draw_operations *draw_ops[LINE_TYPE_MAX] = {
 	[LINE_TYPE_BOLD_UNICODE] = &unicode_bold_draw_ops,
