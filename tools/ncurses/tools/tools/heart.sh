@@ -1,5 +1,5 @@
 #!/bin/bash
-# display the Trigonometric Functions
+# display the Hearts
 set -e
 
 readonly MYDIR=$(dirname $(realpath $0))
@@ -28,4 +28,4 @@ done | ${PLOTCAKE} --title "I love you!!" \
 	--draw unicode-heart-dot --color red --legend 'Rong Tao' \
 	--draw unicode-heart-dot --color red --legend 'Xue Yuehua' \
 	--axis-curve-type empty \
-	-o heart --x-index "${@}"
+	-o heart "${@}"

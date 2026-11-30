@@ -2,6 +2,7 @@ include cestc/lingspeed.mk
 
 prog-y += blkio.sh
 prog-y += cake.sh
+prog-y += circle.sh
 prog-y += cpu.sh
 prog-y += file.sh
 prog-y += heart.sh
@@ -21,6 +22,7 @@ prog-y += vfs.sh
 
 PROG_ARGS_blkio.sh := --tmout 2s
 PROG_ARGS_cake.sh := --tmout 2s
+PROG_ARGS_circle.sh := --tmout 2s
 PROG_ARGS_cpu.sh := -- --tmout 2s
 PROG_ARGS_file.sh := --tmout 2s
 PROG_ARGS_heart.sh := --tmout 2s
