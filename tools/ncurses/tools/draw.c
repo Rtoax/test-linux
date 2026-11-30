@@ -436,6 +436,7 @@ static const struct draw_operations utf8_dot_draw_ops = {
 };
 
 DRAW_TMPL_UNICODE(heart, U2665_A, U2665_AW);
+DRAW_TMPL_UNICODE(square, U25A0_A, U25A0_AW);
 
 static const struct draw_operations *draw_ops[LINE_TYPE_MAX] = {
 	[LINE_TYPE_BOLD_UNICODE] = &unicode_bold_draw_ops,
@@ -445,6 +446,7 @@ static const struct draw_operations *draw_ops[LINE_TYPE_MAX] = {
 	[LINE_TYPE_THIN_UNICODE_DASHED] = &unicode_dashed_draw_ops,
 	[LINE_TYPE_AREA_CHART_UNICODE] = &unicode_area_chart_ops,
 	[LINE_TYPE_HEART_UNICODE] = &unicode_heart_draw_ops,
+	[LINE_TYPE_SQUARE_UNICODE] = &unicode_square_draw_ops,
 	[LINE_TYPE_UTF8] = &utf8_draw_ops,
 	[LINE_TYPE_UTF8_DOT] = &utf8_dot_draw_ops,
 };
