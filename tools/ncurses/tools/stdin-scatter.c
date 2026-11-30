@@ -35,7 +35,7 @@ static int __add_scatter(struct scatter_plotting *sp, int i)
 		return new_scatter(sp, name, color) ? 0 : -EEXIST;
 	} else {
 		int idx = (i - get_nr_draw_ops()) / C_MAX;
-		idx %= LINE_TYPE_MAX;
+		idx %= DRAW_OPS_MAX;
 		return new_scatter_ops(sp, name, color,
 				       draw_ops_type2ops(idx)) ?
 			       0 :

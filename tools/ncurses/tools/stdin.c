@@ -77,7 +77,7 @@ static int __add_line(struct lgroup *lg, int i)
 		return new_line(lg, name, color) ? 0 : -EEXIST;
 	} else {
 		int idx = (i - get_nr_draw_ops()) / C_MAX;
-		idx %= LINE_TYPE_MAX;
+		idx %= DRAW_OPS_MAX;
 		return new_line_ops(lg, name, color, draw_ops_type2ops(idx)) ?
 			       0 :
 			       -EEXIST;

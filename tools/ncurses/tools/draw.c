@@ -438,22 +438,22 @@ static const struct draw_operations utf8_dot_draw_ops = {
 DRAW_TMPL_UNICODE(heart, U2665_A, U2665_AW);
 DRAW_TMPL_UNICODE(square, U25A0_A, U25A0_AW);
 
-static const struct draw_operations *draw_ops[LINE_TYPE_MAX] = {
-	[LINE_TYPE_BOLD_UNICODE] = &unicode_bold_draw_ops,
-	[LINE_TYPE_BOLD_UNICODE_DASHED] = &unicode_bold_dashed_draw_ops,
-	[LINE_TYPE_BOLDBOLD_UNICODE] = &unicode_boldbold_draw_ops,
-	[LINE_TYPE_THIN_UNICODE] = &unicode_draw_ops,
-	[LINE_TYPE_THIN_UNICODE_DASHED] = &unicode_dashed_draw_ops,
-	[LINE_TYPE_AREA_CHART_UNICODE] = &unicode_area_chart_ops,
-	[LINE_TYPE_HEART_UNICODE] = &unicode_heart_draw_ops,
-	[LINE_TYPE_SQUARE_UNICODE] = &unicode_square_draw_ops,
-	[LINE_TYPE_UTF8] = &utf8_draw_ops,
-	[LINE_TYPE_UTF8_DOT] = &utf8_dot_draw_ops,
+static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
+	[DRAW_OPS_BOLD_UNICODE] = &unicode_bold_draw_ops,
+	[DRAW_OPS_BOLD_UNICODE_DASHED] = &unicode_bold_dashed_draw_ops,
+	[DRAW_OPS_BOLDBOLD_UNICODE] = &unicode_boldbold_draw_ops,
+	[DRAW_OPS_THIN_UNICODE] = &unicode_draw_ops,
+	[DRAW_OPS_THIN_UNICODE_DASHED] = &unicode_dashed_draw_ops,
+	[DRAW_OPS_AREA_CHART_UNICODE] = &unicode_area_chart_ops,
+	[DRAW_OPS_HEART_UNICODE] = &unicode_heart_draw_ops,
+	[DRAW_OPS_SQUARE_UNICODE] = &unicode_square_draw_ops,
+	[DRAW_OPS_UTF8] = &utf8_draw_ops,
+	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,
 };
 
 int draw_ops_print_names(FILE *fp)
 {
-	for (int i = LINE_TYPE_DEFAULT; i < LINE_TYPE_MAX; i++) {
+	for (int i = DRAW_OPS_DEFAULT; i < DRAW_OPS_MAX; i++) {
 		fprintf(fp, "\t%s\n", draw_ops[i]->name);
 	}
 	return 0;
@@ -461,7 +461,7 @@ int draw_ops_print_names(FILE *fp)
 
 bool draw_ops_has_name(const char *name)
 {
-	for (int i = LINE_TYPE_DEFAULT; i < LINE_TYPE_MAX; i++)
+	for (int i = DRAW_OPS_DEFAULT; i < DRAW_OPS_MAX; i++)
 		if (!strcmp(draw_ops[i]->name, name))
 			return true;
 	/**
@@ -475,16 +475,16 @@ bool draw_ops_has_name(const char *name)
 
 enum draw_ops_type_enum draw_ops_name2type(const char *name)
 {
-	for (int i = LINE_TYPE_DEFAULT; i < LINE_TYPE_MAX; i++)
+	for (int i = DRAW_OPS_DEFAULT; i < DRAW_OPS_MAX; i++)
 		if (!strcmp(draw_ops[i]->name, name))
 			return i;
-	return LINE_TYPE_DEFAULT;
+	return DRAW_OPS_DEFAULT;
 }
 
 const struct draw_operations *draw_ops_type2ops(enum draw_ops_type_enum t)
 {
-	if (t < LINE_TYPE_DEFAULT || t >= LINE_TYPE_MAX)
-		t = LINE_TYPE_DEFAULT;
+	if (t < DRAW_OPS_DEFAULT || t >= DRAW_OPS_MAX)
+		t = DRAW_OPS_DEFAULT;
 	return draw_ops[t];
 }
 
@@ -500,7 +500,7 @@ const char *draw_ops_type2name(enum draw_ops_type_enum t)
 
 int enqueue_draw_ops(enum draw_ops_type_enum t)
 {
-	if (t >= LINE_TYPE_MAX || t < LINE_TYPE_DEFAULT)
+	if (t >= DRAW_OPS_MAX || t < DRAW_OPS_DEFAULT)
 		return -EINVAL;
 
 	nr_draws++;
@@ -518,7 +518,7 @@ int get_nr_draw_ops(void)
 enum draw_ops_type_enum dequeue_draw_ops(void)
 {
 	if (nr_draws <= 0 || idx_draw >= nr_draws)
-		return LINE_TYPE_DEFAULT;
+		return DRAW_OPS_DEFAULT;
 	return draws[++idx_draw];
 }
 
