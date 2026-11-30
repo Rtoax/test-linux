@@ -69,4 +69,6 @@
 #define U2584 "▄"
 #define U2588 "█"
 
-#define U2665 "♥"
+/* "♥" */
+#define U2665A "\xE2\x99\xA5"
+#define U2665AW L"\u2665"

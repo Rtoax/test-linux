@@ -17,17 +17,24 @@
 		___wch;                                            \
 	})
 
-#define DRAW_TMPL_UNICODE(Name, unicode)                                       \
+#define WCH2(U)                                          \
+	({                                               \
+		cchar_t ___wch;                          \
+		setcchar(&___wch, U, A_NORMAL, 0, NULL); \
+		___wch;                                  \
+	})
+
+#define DRAW_TMPL_UNICODE(Name, utf8, utf16)                                   \
 	static void unicode_##Name(const struct plot *p, WINDOW *win, int y,   \
 				   int x)                                      \
 	{                                                                      \
-		mvwprintw(win, y, x, unicode);                                 \
+		mvwprintw(win, y, x, utf8);                                    \
 	}                                                                      \
                                                                                \
 	static void unicode_##Name##_vertical(                                 \
 		const struct plot *p, WINDOW *win, int y, int x, int n)        \
 	{                                                                      \
-		cchar_t wch_vline = WCH(unicode);                              \
+		cchar_t wch_vline = WCH2(utf16);                               \
 		mvwvline_set(win, y, x, &wch_vline, n);                        \
 	}                                                                      \
                                                                                \
@@ -35,7 +42,7 @@
 					     WINDOW *win, int y, int x, int n) \
 	{                                                                      \
 		for (int i = 0; i < n; i++)                                    \
-			mvwprintw(win, y, x + i, unicode);                     \
+			mvwprintw(win, y, x + i, utf8);                        \
 	}                                                                      \
                                                                                \
 	static const struct draw_operations unicode_##Name##_draw_ops = {      \
@@ -438,7 +445,7 @@ static const struct draw_operations utf8_dot_draw_ops = {
 	.point = utf8_point,
 };
 
-DRAW_TMPL_UNICODE(heart, U2665);
+DRAW_TMPL_UNICODE(heart, U2665A, U2665AW);
 
 static const struct draw_operations *draw_ops[LINE_TYPE_MAX] = {
 	[LINE_TYPE_BOLD_UNICODE] = &unicode_bold_draw_ops,
