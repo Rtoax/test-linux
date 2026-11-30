@@ -64,7 +64,7 @@ static int save_txt(const struct plot *p, const char *filename)
 
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		fprintf(fp, "#    nlgroup title xlabel ylabel x-type\n");
-		fprintf(fp, "plot %d \"%s\" \"%s\" \"%s\" %s\n",
+		fprintf(fp, "plot lines %d \"%s\" \"%s\" \"%s\" %s\n",
 			p->__line.lgcount, p->title, p->label_x, p->label_y,
 			ln_x_type_str(p->__line.x_type));
 
@@ -97,7 +97,7 @@ static int save_txt(const struct plot *p, const char *filename)
 		}
 	} else if (p->plot_type == PLOT_TYPE_SCATTER) {
 		fprintf(fp, "#    nscatter title xlabel ylabel\n");
-		fprintf(fp, "plot %d \"%s\" \"%s\" \"%s\"\n",
+		fprintf(fp, "plot scatters %d \"%s\" \"%s\" \"%s\"\n",
 			p->__scatter.sccount, p->title, p->label_x, p->label_y);
 
 		fprintf(fp, "#       name idx npoints\n");
@@ -137,9 +137,11 @@ static int load_txt(struct plot *p, const char *file)
 		if (linebuf[0] == '#')
 			continue;
 
-		if (!strncmp(linebuf, "plot ", 5)) {
+		if (!strncmp(linebuf, "plot lines ", 11)) {
 			char *start = linebuf, *end;
 			enum ln_x_type x_type;
+
+			p->plot_type = PLOT_TYPE_LINE;
 
 #define Check(s, c)                                                      \
 	if (s == NULL) {                                                 \
@@ -148,6 +150,8 @@ static int load_txt(struct plot *p, const char *file)
 		err = -EINVAL;                                           \
 		break;                                                   \
 	}
+
+			/* plot title */
 			start = strchr(start, '"') + 1;
 			Check(start - 1, '"');
 			end = strchr(start, '"');
@@ -155,6 +159,7 @@ static int load_txt(struct plot *p, const char *file)
 			*end = '\0';
 			set_plot_title(p, start);
 
+			/* plot x label */
 			start = end + 1;
 			start = strchr(start, '"') + 1;
 			Check(start - 1, '"');
@@ -163,6 +168,7 @@ static int load_txt(struct plot *p, const char *file)
 			*end = '\0';
 			set_plot_xlabel(p, start);
 
+			/* plot y label */
 			start = end + 1;
 			start = strchr(start, '"') + 1;
 			Check(start - 1, '"');
@@ -186,7 +192,39 @@ static int load_txt(struct plot *p, const char *file)
 			}
 			p->__line.x_type = x_type;
 
-		} else if (!strncmp(linebuf, "lgroup ", 7)) {
+		} else if (!strncmp(linebuf, "plot scatters ", 14)) {
+			char *start = linebuf, *end;
+
+			p->plot_type = PLOT_TYPE_SCATTER;
+
+			/* plot title */
+			start = strchr(start, '"') + 1;
+			Check(start - 1, '"');
+			end = strchr(start, '"');
+			Check(end, '"');
+			*end = '\0';
+			set_plot_title(p, start);
+
+			/* plot x label */
+			start = end + 1;
+			start = strchr(start, '"') + 1;
+			Check(start - 1, '"');
+			end = strchr(start, '"');
+			Check(end, '"');
+			*end = '\0';
+			set_plot_xlabel(p, start);
+
+			/* plot y label */
+			start = end + 1;
+			start = strchr(start, '"') + 1;
+			Check(start - 1, '"');
+			end = strchr(start, '"');
+			Check(end, '"');
+			*end = '\0';
+			set_plot_ylabel(p, start);
+
+		} else if (p->plot_type == PLOT_TYPE_LINE &&
+			   !strncmp(linebuf, "lgroup ", 7)) {
 			char *start = linebuf, *end;
 
 			start = strchr(start, ' ') + 1;
@@ -199,7 +237,8 @@ static int load_txt(struct plot *p, const char *file)
 			err = __create_lgroup(p, start);
 			if (err)
 				break;
-		} else if (!strncmp(linebuf, "line ", 5)) {
+		} else if (p->plot_type == PLOT_TYPE_LINE &&
+			   !strncmp(linebuf, "line ", 5)) {
 			char *start = linebuf, *end;
 			int idx;
 			char *lname, *lcolor, *ltype;
@@ -273,7 +312,8 @@ static int load_txt(struct plot *p, const char *file)
 			new_line_ops(lg, lname, data_color_name2num(lcolor),
 				     draw_ops_name2ops(ltype));
 
-		} else if (!strncmp(linebuf, "value ", 6)) {
+		} else if (p->plot_type == PLOT_TYPE_LINE &&
+			   !strncmp(linebuf, "value ", 6)) {
 			char *start = linebuf, *end;
 			struct lgroup *lg = NULL;
 			struct line *line = NULL;
@@ -351,7 +391,14 @@ static int load_txt(struct plot *p, const char *file)
 			xv.tv.tv_usec = strtoul(start, NULL, 10);
 
 			line_add_value(line, v, &xv);
+		} else if (p->plot_type == PLOT_TYPE_SCATTER) {
+			fprintf(stderr,
+				"not support read scatter from text yet.\n");
+			err = -ENOTSUP;
+			break;
 		} else {
+			fprintf(stderr, "unknown text format: '%s'.\n",
+				linebuf);
 			err = -EINVAL;
 			break;
 		}
