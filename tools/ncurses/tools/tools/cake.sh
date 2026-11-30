@@ -24,5 +24,5 @@ do
 		kill -INT 0
 	fi
 done | ${PLOTCAKE} --title 'Happy Birthday' \
-	-D unicode-boldbold -D unicode-boldbold \
+	-D unicode-area-chart -D unicode-area-chart \
 	-C w -C w -o cake "${@}"

@@ -61,6 +61,10 @@ static void nothing_v(const struct plot *p, WINDOW *win, int y, int x, int n)
 {
 }
 
+static void nothing_h(const struct plot *p, WINDOW *win, int y, int x, int n)
+{
+}
+
 static void unicode_bold_horizon(const struct plot *p, WINDOW *win, int y,
 				 int x, int n)
 {
@@ -435,6 +439,20 @@ static const struct draw_operations utf8_dot_draw_ops = {
 	.point = utf8_point,
 };
 
+static const struct draw_operations empty_draw_ops = {
+	.name = "empty",
+	.horizon = nothing_h,
+	.vertical = nothing_v,
+	.ulcorner = nothing,
+	.llcorner = nothing,
+	.urcorner = nothing,
+	.lrcorner = nothing,
+	.uarrow = nothing,
+	.darrow = nothing,
+	.rarrow = nothing,
+	.point = nothing,
+};
+
 // clang-format off
 DRAW_DOT_TMPL_UNICODE(heart, heart, U2665_A, U2665_AW);
 DRAW_DOT_TMPL_UNICODE(small-square, small_square, U25A0_A, U25A0_AW);
@@ -461,6 +479,7 @@ static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
 		&unicode_white_square_dot_draw_ops,
 	[DRAW_OPS_UTF8_LINE] = &utf8_line_draw_ops,
 	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,
+	[DRAW_OPS_EMPTY] = &empty_draw_ops,
 };
 
 int draw_ops_print_names(FILE *fp)

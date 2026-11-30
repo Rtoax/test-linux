@@ -20,5 +20,5 @@ do
 		}'
 	sleep 0.01
 done | ${PLOTCAKE} --title "I love you!!" \
-	--draw unicode-heart --color red --legend 'Heart 1' \
+	--draw unicode-heart-dot --color red --legend 'Heart 1' \
 	-o heart --x-index "${@}"

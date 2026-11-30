@@ -54,5 +54,7 @@ while true; do
 	sleep ${interval_sec}
 done | ${PLOTCAKE} --title 'Loadavg' --xlabel 'Time' --ylabel 'Load' \
 		-l 'Load1' -l 'Load5' -l 'Load15' \
-		-D unicode-boldbold -D unicode-bold -D unicode \
+		-D unicode-boldbold-line \
+		-D unicode-bold-line \
+		-D unicode-thin-line \
 		-C red -C blue -C white -o loadavg ${@}

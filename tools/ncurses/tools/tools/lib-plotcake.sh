@@ -29,6 +29,7 @@ readonly DRAW_OPS_TYPES_CONST=(
 	unicode-white-square-dot
 	utf8-line
 	utf8-dot
+	empty
 )
 
 readonly LINE_COLORS=( $(${PLOTCAKE} --colors 2>/dev/null || true) )
