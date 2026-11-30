@@ -2,7 +2,7 @@
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
 #pragma once
 
-#define MY_VERSION "v1.13.5"
+#define MY_VERSION "v1.13.6"
 #define GIT_REPO "github.com/rtoax/plotcake"
 
 #define KEY_HELP_h "'h': show the help info"
@@ -42,102 +42,57 @@
 #define T_DARR '`'
 #define T_POINT '.'
 
-/* "─" */
-#define U2500_A "\xE2\x94\x80" /* utf8 */
-#define U2500_AW L"\u2500" /* utf16 */
+/**
+ * _A for utf8, _AW for utf16
+ */
 
-/* "│" */
-#define U2502_A "\xE2\x94\x82" /* utf8 */
-#define U2502_AW L"\u2502" /* utf16 */
-
-/* "┌" */
-#define U250C_A "\xE2\x94\x8C" /* utf8 */
-#define U250C_AW L"\u250C" /* utf16 */
-
-/* "┐" */
-#define U2510_A "\xE2\x94\x90" /* utf8 */
-#define U2510_AW L"\u2510" /* utf16 */
-
-/* "└" */
-#define U2514_A "\xE2\x94\x94" /* utf8 */
-#define U2514_AW L"\u2514" /* utf16 */
-
-/* "┘" */
-#define U2518_A "\xE2\x94\x98" /* utf8 */
-#define U2518_AW L"\u2518" /* utf16 */
-
-/* "↑" */
-#define U2191_A "\xE2\x86\x91" /* utf8 */
-#define U2191_AW L"\u2191" /* utf16 */
-
-/* "↓" */
-#define U2193_A "\xE2\x86\x93" /* utf8 */
-#define U2193_AW L"\u2193" /* utf16 */
-
-/* "→" */
-#define U2192_A "\xE2\x86\x92" /* utf8 */
-#define U2192_AW L"\u2192" /* utf16 */
-
-/* "▪" */
-#define U25AA_A "\xE2\x96\xAA" /* utf8 */
-#define U25AA_AW L"\u25AA" /* utf16 */
-
-/* "━" */
-#define U2501_A "\xE2\x94\x81" /* utf8 */
-#define U2501_AW L"\u2501" /* utf16 */
-
-/* "┃" */
-#define U2503_A "\xE2\x94\x83" /* utf8 */
-#define U2503_AW L"\u2503" /* utf16 */
-
-/* "┏" */
-#define U250F_A "\xE2\x94\x8F" /* utf8 */
-#define U250F_AW L"\u250F" /* utf16 */
-
-/* "┓" */
-#define U2513_A "\xE2\x94\x93" /* utf8 */
-#define U2513_AW L"\u2513" /* utf16 */
-
-/* "┗" */
-#define U2517_A "\xE2\x94\x97" /* utf8 */
-#define U2517_AW L"\u2517" /* utf16 */
-
-/* "┛" */
-#define U251B_A "\xE2\x94\x9B" /* utf8 */
-#define U251B_AW L"\u251B" /* utf16 */
-
-/* "▲" */
-#define U25B2_A "\xE2\x96\xB2" /* utf8 */
-#define U25B2_AW L"\u25B2" /* utf16 */
-
-/* "▼" */
-#define U25BC_A "\xE2\x96\xBC" /* utf8 */
-#define U25BC_AW L"\u25BC" /* utf16 */
-
-/* "►" */
-#define U25BA_A "\xE2\x96\xBA" /* utf8 */
-#define U25BA_AW L"\u25BA" /* utf16 */
-
-/* "◄" */
-#define U25C4_A "\xE2\x97\x84" /* utf8 */
-#define U25C4_AW L"\u25C4" /* utf16 */
-
-/* "■" */
-#define U25A0_A "\xE2\x96\xA0" /* utf8 */
-#define U25A0_AW L"\u25A0" /* utf16 */
-
-/* "▀" */
-#define U2580_A "\xE2\x96\x80" /* utf8 */
-#define U2580_AW L"\u2580" /* utf16 */
-
-/* "▄" */
-#define U2584_A "\xE2\x96\x84" /* utf8 */
-#define U2584_AW L"\u2584" /* utf16 */
-
-/* "█" */
-#define U2588_A "\xE2\x96\x88" /* utf8 */
-#define U2588_AW L"\u2588" /* utf16 */
-
-/* "♥" */
-#define U2665_A "\xE2\x99\xA5" /* utf8 */
-#define U2665_AW L"\u2665" /* utf16 */
+#define U2500_A "\xE2\x94\x80" /* "─" */
+#define U2500_AW L"\u2500"
+#define U2502_A "\xE2\x94\x82" /* "│" */
+#define U2502_AW L"\u2502"
+#define U250C_A "\xE2\x94\x8C" /* "┌" */
+#define U250C_AW L"\u250C"
+#define U2510_A "\xE2\x94\x90" /* "┐" */
+#define U2510_AW L"\u2510"
+#define U2514_A "\xE2\x94\x94" /* "└" */
+#define U2514_AW L"\u2514"
+#define U2518_A "\xE2\x94\x98" /* "┘" */
+#define U2518_AW L"\u2518"
+#define U2191_A "\xE2\x86\x91" /* "↑" */
+#define U2191_AW L"\u2191"
+#define U2193_A "\xE2\x86\x93" /* "↓" */
+#define U2193_AW L"\u2193"
+#define U2192_A "\xE2\x86\x92" /* "→" */
+#define U2192_AW L"\u2192"
+#define U25AA_A "\xE2\x96\xAA" /* "▪" */
+#define U25AA_AW L"\u25AA"
+#define U2501_A "\xE2\x94\x81" /* "━" */
+#define U2501_AW L"\u2501"
+#define U2503_A "\xE2\x94\x83" /* "┃" */
+#define U2503_AW L"\u2503"
+#define U250F_A "\xE2\x94\x8F" /* "┏" */
+#define U250F_AW L"\u250F"
+#define U2513_A "\xE2\x94\x93" /* "┓" */
+#define U2513_AW L"\u2513"
+#define U2517_A "\xE2\x94\x97" /* "┗" */
+#define U2517_AW L"\u2517"
+#define U251B_A "\xE2\x94\x9B" /* "┛" */
+#define U251B_AW L"\u251B"
+#define U25B2_A "\xE2\x96\xB2" /* "▲" */
+#define U25B2_AW L"\u25B2"
+#define U25BC_A "\xE2\x96\xBC" /* "▼" */
+#define U25BC_AW L"\u25BC"
+#define U25BA_A "\xE2\x96\xBA" /* "►" */
+#define U25BA_AW L"\u25BA"
+#define U25C4_A "\xE2\x97\x84" /* "◄" */
+#define U25C4_AW L"\u25C4"
+#define U25A0_A "\xE2\x96\xA0" /* "■" */
+#define U25A0_AW L"\u25A0"
+#define U2580_A "\xE2\x96\x80" /* "▀" */
+#define U2580_AW L"\u2580"
+#define U2584_A "\xE2\x96\x84" /* "▄" */
+#define U2584_AW L"\u2584"
+#define U2588_A "\xE2\x96\x88" /* "█" */
+#define U2588_AW L"\u2588"
+#define U2665_A "\xE2\x99\xA5" /* "♥" */
+#define U2665_AW L"\u2665"
