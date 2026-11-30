@@ -310,8 +310,8 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 	chtype color = getflavor(ln->color);
 
 	const long ln_shift_count = ln->count - shift;
-	const int nvs = (ln_shift_count + p->__line.ln_x_scale - 1) /
-			p->__line.ln_x_scale;
+	const int nv_scale = (ln_shift_count + p->__line.ln_x_scale - 1) /
+			     p->__line.ln_x_scale;
 
 	int _start = start < 0 ? 0 : start;
 	iv = _start - 1;
@@ -374,11 +374,11 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		} else {
 			plot_v = real_v;
 		}
-		int ivs =
+		int iv_scale =
 			(iv + p->__line.ln_x_scale - 1) / p->__line.ln_x_scale;
 
 		int h = get_plot_value_heigh(p, min, max, plot_v);
-		int w = p->plotwidth + p->bnd.left - (nvs - ivs);
+		int w = p->plotwidth + p->bnd.left - (nv_scale - iv_scale);
 
 		attron(color);
 		if (p->vertical_plotting) {
@@ -431,7 +431,7 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		}
 
 		/* set x axis */
-		if ((ivs - 1) % (p->vertical_plotting ? 1 : 10) == 0) {
+		if ((iv_scale - 1) % (p->vertical_plotting ? 1 : 10) == 0) {
 			int y, x, n = 0;
 			char buf[32];
 
