@@ -36,7 +36,7 @@
 	}                                                                       \
                                                                                 \
 	static const struct draw_operations unicode_##Handle##_dot_draw_ops = { \
-		.name = "unicode-" #Name,                                       \
+		.name = "unicode-" #Name "-dot",                                \
 		.horizon = unicode_##Handle##_dot_horizon,                      \
 		.vertical = unicode_##Handle##_dot_vertical,                    \
 		.ulcorner = unicode_##Handle##_dot,                             \
@@ -324,7 +324,7 @@ static void utf8_point(const struct plot *p, WINDOW *win, int y, int x)
  */
 
 static const struct draw_operations unicode_boldbold_line_draw_ops = {
-	.name = "unicode-boldbold",
+	.name = "unicode-boldbold-line",
 	.horizon = unicode_boldbold_horizon,
 	.vertical = unicode_boldbold_vertical,
 	.ulcorner = unicode_boldbold_corner1,
@@ -338,7 +338,7 @@ static const struct draw_operations unicode_boldbold_line_draw_ops = {
 };
 
 static const struct draw_operations unicode_bold_line_draw_ops = {
-	.name = "unicode-bold",
+	.name = "unicode-bold-line",
 	.horizon = unicode_bold_horizon,
 	.vertical = unicode_bold_vertical,
 	.ulcorner = unicode_bold_ulcorner,
@@ -366,7 +366,7 @@ static const struct draw_operations unicode_bold_dashed_draw_ops = {
 };
 
 static const struct draw_operations unicode_thin_line_draw_ops = {
-	.name = "unicode",
+	.name = "unicode-thin-line",
 	.horizon = unicode_horizon,
 	.vertical = unicode_vertical,
 	.ulcorner = unicode_ulcorner,
@@ -380,7 +380,7 @@ static const struct draw_operations unicode_thin_line_draw_ops = {
 };
 
 static const struct draw_operations unicode_line_dashed_draw_ops = {
-	.name = "unicode-dashed",
+	.name = "unicode-thin-dashed",
 	.horizon = unicode_horizon_dashed_line,
 	.vertical = unicode_vertical_dashed_line,
 	.ulcorner = unicode_ulcorner,
@@ -408,7 +408,7 @@ static const struct draw_operations unicode_area_chart_ops = {
 };
 
 static const struct draw_operations utf8_line_draw_ops = {
-	.name = "utf8",
+	.name = "utf8-line",
 	.horizon = utf8_horizon,
 	.vertical = utf8_vertical,
 	.ulcorner = utf8_cross,
