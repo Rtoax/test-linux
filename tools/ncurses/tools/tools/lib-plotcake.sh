@@ -25,6 +25,8 @@ readonly DRAW_OPS_TYPES_CONST=(
 	unicode-heart-dot
 	unicode-small-square-dot
 	unicode-white-small-square-dot
+	unicode-square-dot
+	unicode-white-square-dot
 	utf8-line
 	utf8-dot
 )
