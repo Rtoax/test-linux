@@ -113,21 +113,22 @@ run() {
 	plotcake_reset
 }
 
+# Test stdin lines
 # $1: line number
 # $2: seq type, see _seq()'s type param
-__stdin() {
+__stdin_ln() {
 	local NUM=$1
 	shift
 	local SEQ_TYPE=$1
 	shift
 	while _seq ${SEQ_TYPE} ${NUM}; do
 		sleep ${Interval}
-	done | _eval ${PLOTCAKE} ${args[@]} -o stdin "${@}"
+	done | _eval ${PLOTCAKE} ${args[@]} -o stdin-ln "${@}"
 	plotcake_reset
 }
-stdin() {
-	__stdin ${#DRAW_OPS_TYPES[@]} none "${@}"
-	__stdin ${#LINE_COLORS[@]} none "${@}"
+stdin_ln() {
+	__stdin_ln ${#DRAW_OPS_TYPES[@]} none "${@}"
+	__stdin_ln ${#LINE_COLORS[@]} none "${@}"
 }
 
 # __main__
@@ -207,30 +208,30 @@ run --enable-stacked-line-chart
 run --vertical-plotting
 run --black-background
 
-stdin -V --version
-stdin --usage
-stdin -? --help
-stdin --title 'test title' --xlabel XLABEL --ylabel YLABEL -C red -C red
-stdin ${DRAW_OPS_TYPES_ARGS[@]} ${LINE_COLORS_ARGS[@]}
-stdin --logarithmic
-stdin --logarithmic10
-stdin --exponential
-stdin --delta
-stdin --stdin-buffer-size 1024
-stdin --enable-stacked-line-chart
-stdin --vertical-plotting
-stdin --black-background
+stdin_ln -V --version
+stdin_ln --usage
+stdin_ln -? --help
+stdin_ln --title 'test title' --xlabel XLABEL --ylabel YLABEL -C red -C red
+stdin_ln ${DRAW_OPS_TYPES_ARGS[@]} ${LINE_COLORS_ARGS[@]}
+stdin_ln --logarithmic
+stdin_ln --logarithmic10
+stdin_ln --exponential
+stdin_ln --delta
+stdin_ln --stdin-buffer-size 1024
+stdin_ln --enable-stacked-line-chart
+stdin_ln --vertical-plotting
+stdin_ln --black-background
 
 while true; do
 	for i in 2 4 1 4 6 1 9 1 2 3 4 5; do
 		seq --separator=' ' 1 1 $i
 		sleep ${Interval}
 	done
-done | ${PLOTCAKE} -o stdin ${args[@]}
+done | ${PLOTCAKE} -o stdin_ln ${args[@]}
 # Test file load for each stdin test from above test
-run -f stdin.txt
+run -f stdin_ln.txt
 if [[ ${SUPPORT_JSON} ]]; then
-	run -f stdin.json
+	run -f stdin_ln.json
 fi
 
 echo "SUPPORT_JSON=${SUPPORT_JSON}"
