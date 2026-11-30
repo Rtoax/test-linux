@@ -266,7 +266,7 @@ static void __utf8_horizon(const struct plot *p, WINDOW *win, int y, int x,
 			   int n, char *s)
 {
 	for (int i = 0; i < n; i++)
-		mvwprintw(win, y, x + i, s);
+		mvwprintw(win, y, x + i, "%s", s);
 }
 
 static void utf8_horizon(const struct plot *p, WINDOW *win, int y, int x, int n)
