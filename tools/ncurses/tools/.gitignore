@@ -1,6 +1,7 @@
 /tmp-*
 /build
 *.json
+*.o
 *.txt
 !CMakeLists.txt
 /plotcake
