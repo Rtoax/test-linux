@@ -831,6 +831,9 @@ static int restart_warning_dialog_timer(struct plot *p)
 	return 0;
 }
 
+/**
+ * @fmt no need newline ('\n') in the end.
+ */
 __printf(2, 3) void __plot_warning(struct plot *p, char *fmt, ...)
 {
 	va_list va;
@@ -878,7 +881,9 @@ static int max_warn_logs_len(void)
  */
 static int __paint_warning_win(struct plot *p, bool init, bool reset)
 {
-	int h, w, ret = 0;
+	int ret = 0;
+	int start_h, start_w;
+	int win_height, win_width;
 	WINDOW *win = p->warning.win;
 
 	/**
@@ -889,32 +894,76 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		return 0;
 
 	if (p->vertical_plotting) {
-		h = p->plotwidth / 2 + p->bnd.left - warn_num / 2;
-		w = p->plotheight / 2 + p->bnd.bottom - max_warn_logs_len() / 2;
+		if (warn_num + 2 > p->plotwidth) {
+			win_height = p->plotwidth;
+		} else {
+			win_height = warn_num + 2;
+		}
+		if (max_warn_logs_len() + 2 > p->plotheight) {
+			win_width = p->plotheight;
+		} else {
+			win_width = max_warn_logs_len() + 2;
+		}
 	} else {
-		h = p->plotheight / 2 + p->bnd.top - warn_num / 2;
-		w = p->plotwidth / 2 + p->bnd.left - max_warn_logs_len() / 2;
+		if (warn_num + 2 > p->plotheight) {
+			win_height = p->plotheight;
+		} else {
+			win_height = warn_num + 2;
+		}
+		if (max_warn_logs_len() + 2 > p->plotwidth) {
+			win_width = p->plotwidth;
+		} else {
+			win_width = max_warn_logs_len() + 2;
+		}
+	}
+
+	if (p->vertical_plotting) {
+		start_h = p->plotwidth / 2 + p->bnd.left - win_height / 2;
+		start_w = p->plotheight / 2 + p->bnd.bottom - win_width / 2;
+	} else {
+		start_h = p->plotheight / 2 + p->bnd.top - win_height / 2;
+		start_w = p->plotwidth / 2 + p->bnd.left - win_width / 2;
 	}
 
 	if (reset && win) {
 		erase_dialog(&p->warning);
 		del_dialog(&p->warning);
-		win = newwin(warn_num + 2, max_warn_logs_len() + 2, h, w);
+		win = newwin(win_height, win_width, start_h, start_w);
 		new_dialog(&p->warning, win);
 		ret = 3;
 	} else if (init && win) {
 		ret = 2;
 	} else if (init && !win) {
-		win = newwin(warn_num + 2, max_warn_logs_len() + 2, h, w);
+		win = newwin(win_height, win_width, start_h, start_w);
 		new_dialog(&p->warning, win);
 		ret = 1;
 	}
 
+	int skip_n = warn_num + 2 - win_height;
+
 	wattron(win, getflavor(C_RED));
 	set_win_border(win, p->win_border_type);
-	mvwprintw(win, 0, 2, "[ WARNINGS ]");
-	for (int i = 0; i < warn_num; i++)
-		mvwprintw(win, i + 1, 1, "%s", warn_logs[i]);
+
+#ifdef DEBUG
+	mvwprintw(win, 0, 2, "[ WARN h%dw%ds%d]", win_height, win_width,
+		  skip_n);
+#else
+	mvwprintw(win, 0, 2, "[ WARN ]");
+#endif
+	for (int i = 0; i < warn_num; i++) {
+		if (i < skip_n)
+			continue;
+		int y = i + 1;
+		if (skip_n > 0) {
+			y -= skip_n;
+		}
+		(void)win_width; /* TODO: limit width of logs */
+
+#ifdef DEBUG
+		mvwprintw(win, win_height - 1, 2, "[y=%d,i=%d]", y, i);
+#endif
+		mvwprintw(win, y, 1, "%s", warn_logs[i]);
+	}
 	wattroff(win, getflavor(C_RED));
 
 	return ret;
@@ -1038,7 +1087,7 @@ static int key_r_handler(int key, void *arg)
 		p->__line.x_shift_left = 0;
 	}
 #ifdef DEBUG
-	__plot_warning(p, "press reset key '%c'\n", key);
+	__plot_warning(p, "press reset key '%c'", key);
 #endif
 	return 0;
 }
@@ -1051,7 +1100,7 @@ static int key_s_handler(int key, void *arg)
 	struct plot *p = arg;
 	set_stacked_line_chart(p, !enabled_stacked_line_chart(p));
 #ifdef DEBUG
-	__plot_warning(p, "press stacked-line key '%c'\n", key);
+	__plot_warning(p, "press stacked-line key '%c'", key);
 #endif
 	return 0;
 }
@@ -1064,7 +1113,7 @@ static int key_t_handler(int key, void *arg)
 	struct plot *p = arg;
 	p->math_trans = (p->math_trans + 1) % MATH_TRANS_MAX;
 #ifdef DEBUG
-	__plot_warning(p, "press t key '%c'\n", key);
+	__plot_warning(p, "press t key '%c'", key);
 #endif
 	return 0;
 }
@@ -1079,7 +1128,7 @@ static int key_x_handler(int key, void *arg)
 		p->__line.x_type = (p->__line.x_type + 1) % X_AXIS_TYPE_MAX;
 	}
 #ifdef DEBUG
-	__plot_warning(p, "press x key '%c'\n", key);
+	__plot_warning(p, "press x key '%c'", key);
 #endif
 	return 0;
 }
@@ -1091,7 +1140,7 @@ static int key_up_handler(int key, void *arg)
 		plot_ln_scale_up(arg);
 	}
 #ifdef DEBUG
-	__plot_warning(p, "press up key '%c'\n", key);
+	__plot_warning(p, "press up key '%c'", key);
 #endif
 	return 0;
 }
@@ -1103,7 +1152,7 @@ static int key_down_handler(int key, void *arg)
 		plot_ln_scale_down(arg);
 	}
 #ifdef DEBUG
-	__plot_warning(p, "press down key '%c'\n", key);
+	__plot_warning(p, "press down key '%c'", key);
 #endif
 	return 0;
 }
