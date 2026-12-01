@@ -5,5 +5,4 @@ echo 1 | ${PLOTCAKE} \
 	--win-border utf8 \
 	--x-index \
 	--disable-show-loads \
-	--disable-show-footer \
-	--verbose
+	--disable-show-footer
