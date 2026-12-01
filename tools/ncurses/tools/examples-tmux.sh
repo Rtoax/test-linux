@@ -87,27 +87,6 @@ while true; do
 	esac
 done
 
-is_scatter() {
-	if [[ ${stdin_data_format} =~ scatter ]]; then
-		echo YES
-		return 0
-	fi
-	return 1
-}
-
-is_line() {
-	if [[ -z ${stdin_data_format} ]] ||
-	   [[ ${stdin_data_format} =~ line- ]]; then
-		echo YES
-		return 0
-	fi
-	return 1
-}
-
-kill_session() {
-	tmux kill-session -t ${tmux_session} || true
-}
-
 print_info() {
 	echo "==========vertical_plotting=${vertical_plotting}"
 	echo "==========stdin_data_format=${stdin_data_format}"
@@ -134,6 +113,36 @@ cleanup()
 	fi
 }
 trap cleanup EXIT
+
+is_scatter() {
+	if [[ ${stdin_data_format} =~ scatter ]]; then
+		echo YES
+		return 0
+	fi
+	return 1
+}
+
+is_line() {
+	if [[ -z ${stdin_data_format} ]] ||
+	   [[ ${stdin_data_format} =~ line- ]]; then
+		echo YES
+		return 0
+	fi
+	return 1
+}
+
+new_session() {
+	tmux new-session -d -s ${tmux_session} \
+		-x ${tmux_width} -y ${tmux_heigh} ${plotcake}
+}
+
+list_sessions() {
+	tmux list-sessions
+}
+
+kill_session() {
+	tmux kill-session -t ${tmux_session} || true
+}
 
 send_keys() {
 	local key=${1}
@@ -242,9 +251,9 @@ done | ${PLOTCAKE} ${vertical_plotting:+--vertical-plotting} \\
 EOF
 chmod +x ${plotcake}
 
-tmux new-session -d -s ${tmux_session} -x ${tmux_width} -y ${tmux_heigh} ${plotcake}
+new_session
 
-tmux list-sessions
+list_sessions
 sleep 0.5
 
 check_content "${title}"
