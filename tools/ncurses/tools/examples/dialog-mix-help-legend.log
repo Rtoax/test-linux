@@ -1,6 +1,6 @@
        Value               stdin
        ^
-3.000  |                                             ━line2
+3.000  |                                             -line2
        |
        |
        |
@@ -12,7 +12,7 @@
        |
        |
        |
-2.000  |                                             ━line1
+2.000  |                                             -line1
        |
        |
        |
@@ -30,7 +30,7 @@
 
        Value               stdin
        ^
-3.000  |                                             ━line2
+3.000  |                                             -line2
        |
        |
        |
@@ -60,7 +60,7 @@
 
        Value               stdin
        ^
-3.000  |                                             ━line2
+3.000  |                                             -line2
        |
        |
        |
@@ -71,8 +71,8 @@
        ||Left: curve shifts to the right             |
        ||Down: unifor+-[ LINES ]---------+           |
        ||Up: uniform |------ line0       |           |
-       ||'x': switch |━━━━━━ line1       |           |
-2.000  ||'v': turn on|━━━━━━ line2       |           |line1
+       ||'x': switch |------ line1       |           |
+2.000  ||'v': turn on|------ line2       |           |line1
        ||'t': change +-------------------+e for paint|
        ||'s': enable/disable stacked line chart      |
        ||'r': reset the ploting                      |
@@ -90,7 +90,7 @@
 
        Value               stdin
        ^
-3.000  |                                             ━line2
+3.000  |                                             -line2
        |
        |
        |
@@ -120,7 +120,7 @@
 
        Value               stdin
        ^
-3.000  |                                             ━line2
+3.000  |                                             -line2
        |
        |
        |
@@ -131,8 +131,8 @@
        ||Left: curve shifts to the right             |
        ||Down: unifor+-[ LINES ]---------+           |
        ||Up: uniform |------ line0       |           |
-       ||'x': switch |━━━━━━ line1       |           |
-2.000  ||'v': turn on|━━━━━━ line2       |           |line1
+       ||'x': switch |------ line1       |           |
+2.000  ||'v': turn on|------ line2       |           |line1
        ||'t': change +-------------------+e for paint|
        ||'s': enable/disable stacked line chart      |
        ||'r': reset the ploting                      |
