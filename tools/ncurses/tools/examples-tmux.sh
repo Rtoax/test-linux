@@ -150,6 +150,14 @@ new_session() {
 			-x ${tmux_width} -y ${tmux_heigh} ${prog_plotcake}
 }
 
+# Some tmux version has BUG, which make new_session() -x,-y not works. thus, we
+# need resize window by hand.
+# Such as:
+# 1. CentOS Stream9 tmux 3.2a
+resize_window() {
+	tmux resize-window -t ${tmux_session} -x ${tmux_width} -y ${tmux_heigh}
+}
+
 list_sessions() {
 	tmux list-sessions
 }
@@ -243,6 +251,8 @@ run_examples() {
 
 		prog_plotcake="${script}"
 		new_session
+		sleep 0.3
+		resize_window
 		sleep 0.3
 		capture_pane | tee --append ${run_log}
 		for key in ${SEND_KEYS[@]}
