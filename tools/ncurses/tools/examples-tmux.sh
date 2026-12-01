@@ -408,7 +408,9 @@ check_content "$(hostname)"
 check_content "1: ${legend0}"
 check_content "2: ${legend1}"
 check_content "3: ${legend2}"
-check_content "<pid:[0-9]+>"
+if [[ ${IN_DEBUG_MODE} ]]; then
+	check_content "<pid:[0-9]+>"
+fi
 
 send_keys Enter
 send_keys Enter

@@ -53,6 +53,7 @@ if [[ " ${LINE_COLORS[@]} " != " ${LINE_COLORS_CONST[@]} " ]]; then
 fi
 
 readonly SUPPORT_JSON="$(${PLOTCAKE} --help | grep -wo json)"
+readonly IN_DEBUG_MODE="$(${PLOTCAKE} --help | grep -wo 'IN DEBUG MODE')"
 
 plotcake_reset()
 {
