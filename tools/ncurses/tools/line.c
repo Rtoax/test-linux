@@ -339,10 +339,6 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 
 	fast_for_each_value(ln, v, _start, _end, p->__line.ln_x_scale)
 	{
-		if (iv % p->__line.ln_x_scale != 0) {
-			continue;
-		}
-
 		/**
 		 * If plot MATH_TRANS_DELTA, the last value will be skipped,
 		 * then we need '>=' instead of '>'.
@@ -383,6 +379,9 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 
 		int h = get_plot_value_heigh(p, min, max, plot_v);
 		int w = p->plotwidth + p->bnd.left - (nv_scale - iv_scale);
+		if (w <= p->bnd.left) {
+			continue;
+		}
 
 		attron(color);
 		if (p->vertical_plotting) {
