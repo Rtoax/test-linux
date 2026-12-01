@@ -14,7 +14,7 @@ legend0="Legend 0"
 legend1="Legend 1"
 legend2="Legend 2"
 
-prog_plotcake=$(mktemp ./tmp-plotcake-XXXXXX.sh)
+prog_plotcake=$(mktemp -u ./tmp-plotcake-XXXXXX.sh)
 tmux_session=$(mktemp -u plotcake-XXXXXX)
 tmux_width=150
 tmux_heigh=40
