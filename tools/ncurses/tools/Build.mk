@@ -18,6 +18,7 @@ $(foreach obj, plotcake keyboard file loadavg lgroup line plot ram stdin \
 id-handler-exec-objs := id-handler.1.o
 
 CFLAGS += ${json-c-cflags}
+CFLAGS += -D__PLOTCAKE__
 CFLAGS_id-handler.1 := -DTEST_MAIN
 
 LDFLAGS += -lm

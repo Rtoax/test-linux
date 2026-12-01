@@ -23,6 +23,18 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include "id-handler.h"
+#if defined(__PLOTCAKE__) && !defined(TEST_MAIN)
+#include "log.h"
+#define id_debug(...) pc_debug(__VA_ARGS__)
+#else
+#ifdef DEBUG
+#define id_debug(fmt...) fprintf(stderr, fmt)
+#else
+#define id_debug(fmt...) \
+	do {             \
+	} while (0)
+#endif
+#endif
 
 /**
  * glibc glibc-2.29.9000-225-g7b807a35a8dc
@@ -99,14 +111,10 @@ struct id_handler *register_id(id_handle_t handle, long id,
 
 	if (*p != new) {
 		free(new);
-#ifdef DEBUG
-		fprintf(stderr, "already exist id %p\n", *p);
-#endif
+		id_debug("already exist id %p\n", *p);
 		return *p;
 	}
-#ifdef DEBUG
-	fprintf(stderr, "register new id %p\n", new);
-#endif
+	id_debug("register new id %p\n", new);
 	return new;
 }
 
@@ -210,9 +218,7 @@ int id_handle_count(id_handle_t handle)
 
 static void free_id_handler(void *p)
 {
-#ifdef DEBUG
-	fprintf(stderr, "free %ld\n", ((struct id_handler *)p)->id);
-#endif
+	id_debug("free %ld\n", ((struct id_handler *)p)->id);
 	free(p);
 }
 

@@ -41,6 +41,7 @@ find_library(NCURSES ncurses)
 find_library(PANEL panel)
 
 add_definitions("-D_GNU_SOURCE")
+add_definitions("-D__PLOTCAKE__")
 if(CONFIG_JSON_C)
   if(NOT JSON_C_FOUND)
     message(FATAL_ERROR "json-c was not found.")
