@@ -185,6 +185,8 @@ $ tmux detach-client -s plotcake # Anther terminal
 
 .SH STDIN DATA FORMAT
 
+Strings read from stdin will be parsed using \fBstrtod()\fR, that is, the numeric format in each string should be parseable by \fBstrtod()\fR.
+
 The delimiter is a semicolon ('\fB;\fR') or a newline character ('\fB\\n\fR'); the basic format for a scatter plot is '\fB(x,y)\fR'.
 
 .TS
@@ -338,4 +340,5 @@ Unstable - in development.
 Written by Rong Tao <rtoax@foxmail.com>
 
 .SH SEE ALSO
-ncurses(3X)
+ncurses(3X),
+strtod(3)
