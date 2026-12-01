@@ -1,0 +1,30 @@
+       Value               stdin
+       ^
+       |
+       |
+       |
+       |
+       |
+       |┌─[ HELP ]───────────────────────────────────┐
+       |│Enter: refresh plot                         │
+       |│Right: curve shifts to the left             │
+       |│Left: curve shifts to the right             │
+       |│Down: uniform scaling down                  │
+       |│Up: uniform scaling up                      │
+       |│'x': switch x axis type                     │
+       |│'v': turn on/off the verbose mode           │
+       |│'t': change numerical scaling type for paint│
+       |│'s': enable/disable stacked line chart      │
+       |│'r': reset the ploting                      │
+       |│'q': quit the plotcake                      │
+       |│'l': show the label for each line           │
+       |│'h': show the help info                     │
+       |└────────────────────────────────────────────┘
+       |
+       |
+       |
+1.000  |                                             -line0
+       +---------------------------------------------->
+                                                      Idx
+
+

@@ -218,7 +218,7 @@ check_legends_dialog() {
 run_examples() {
 	local EXAMPLES_DIR=${MYDIR}/examples
 	local scripts=( $(ls ${EXAMPLES_DIR}/*.sh) )
-	local script
+	local script key
 
 	tmux_session="plotcake-test-examples"
 	for script in ${scripts[@]}
@@ -232,7 +232,7 @@ run_examples() {
 		fi
 
 		tmux_width=${TMUX_WIDTH:-50}
-		tmux_heigh=${TMUX_WIDTH:-30}
+		tmux_heigh=${TMUX_HEIGH:-30}
 
 		if [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
@@ -240,13 +240,19 @@ run_examples() {
 
 		prog_plotcake="${script}"
 		new_session
-		sleep 0.5
+		sleep 0.3
+		for key in ${SEND_KEYS[@]}
+		do
+			send_keys ${key}
+		done
+		sleep 0.2
 		capture_pane | tee ${run_log}
 		diff -up ${expect_log} ${run_log}
 		kill_session
 
 		TMUX_WIDTH=
 		TMUX_HEIGH=
+		SEND_KEYS=()
 	done
 }
 
