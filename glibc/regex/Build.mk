@@ -8,6 +8,7 @@ target-y += printf-format-arg-split
 target-y += tr069
 target-y += is_strtod_parsable
 target-y += is_strtod_parsable_line_with_sep
+target-y += is_strtod_parsable_point_with_sep
 
 prog-y += $(filter-out re_search re_match getprocessruntime-regex tr069, ${target-y})
 

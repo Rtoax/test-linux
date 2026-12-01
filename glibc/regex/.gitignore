@@ -8,3 +8,4 @@
 /time
 /is_strtod_parsable
 /is_strtod_parsable_line_with_sep
+/is_strtod_parsable_point_with_sep
