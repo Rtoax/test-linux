@@ -15,9 +15,9 @@ legend1="Legend 1"
 legend2="Legend 2"
 
 plotcake=$(mktemp ./tmp-plotcake-XXXXXX.sh)
-session=$(mktemp -u plotcake-XXXXXX)
-width=150
-heigh=40
+tmux_session=$(mktemp -u plotcake-XXXXXX)
+tmux_width=150
+tmux_heigh=40
 vertical_plotting=
 stdin_data_format=
 readonly STDIN_DATA_FMTS=(
@@ -105,7 +105,7 @@ is_line() {
 }
 
 kill_session() {
-	tmux kill-session -t ${session} || true
+	tmux kill-session -t ${tmux_session} || true
 }
 
 print_info() {
@@ -137,12 +137,12 @@ trap cleanup EXIT
 
 send_keys() {
 	local key=${1}
-	tmux send-keys -t ${session} "${key}"
+	tmux send-keys -t ${tmux_session} "${key}"
 	sent_keys+=( ${key} )
 }
 
 capture_pane() {
-	tmux capture-pane -t ${session} -p
+	tmux capture-pane -t ${tmux_session} -p
 }
 
 check_content() {
@@ -242,7 +242,7 @@ done | ${PLOTCAKE} ${vertical_plotting:+--vertical-plotting} \\
 EOF
 chmod +x ${plotcake}
 
-tmux new-session -d -s ${session} -x ${width} -y ${heigh} ${plotcake}
+tmux new-session -d -s ${tmux_session} -x ${tmux_width} -y ${tmux_heigh} ${plotcake}
 
 tmux list-sessions
 sleep 0.5
