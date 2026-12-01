@@ -28,6 +28,7 @@ readonly STDIN_DATA_FMTS=(
 )
 skip_cleanup=
 declare -a sent_keys
+enable_run_examples=
 
 readonly MYDIR=$(dirname $(realpath $0))
 . ${MYDIR}/tools/lib-plotcake.sh
@@ -44,6 +45,7 @@ ${BOLD}OPTIONS${RST}
     --vertical-plotting           test plotcake vertical plotting
     --stdin-data-format [FORMAT]  test stdint data format: '${STDIN_DATA_FMTS[@]}'
     --skip-cleanup                skip cleanup
+    --run-examples                run examples
     -h, --help                    show this information
 "
 	exit ${1-0}
@@ -54,6 +56,7 @@ OPTS=$(getopt --options h \
 		--long vertical-plotting \
 		--long stdin-data-format: \
 		--long skip-cleanup \
+		--long run-examples \
 		--name plotcake-examples-tmux -- "$@")
 
 eval set -- "$OPTS"
@@ -75,6 +78,10 @@ while true; do
 	--skip-cleanup)
 		shift
 		skip_cleanup=ON
+		;;
+	--run-examples)
+		shift
+		enable_run_examples=ON
 		;;
 	-h | --help)
 		shift
@@ -180,6 +187,27 @@ check_legends_dialog() {
 	fi
 }
 
+run_examples() {
+	local EXAMPLES_DIR=${MYDIR}/examples
+	local scripts=( $(ls ${EXAMPLES_DIR}/*.sh) )
+	local script
+	local COMMON_ARGS=( --tmout 100ms )
+	echo "${scripts[@]}"
+	for script in ${scripts[@]}
+	do
+		PLOTCAKE=${PLOTCAKE} COMMON_ARGS="${COMMON_ARGS[@]}" ${script}
+		# TODO: compare with plotcake output
+	done
+}
+
+################################################################################
+# main
+
+if [[ ${enable_run_examples} ]]; then
+	run_examples
+	exit 0
+fi
+
 cleanup()
 {
 	local err=$?
@@ -200,9 +228,6 @@ cleanup()
 	fi
 }
 trap cleanup EXIT
-
-################################################################################
-# main
 
 cat >${prog_plotcake}<<EOF
 #!/bin/bash
