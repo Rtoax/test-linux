@@ -238,15 +238,19 @@ run_examples() {
 			error "Not found ${expect_log}"
 		fi
 
+		rm -f ${run_log}
+
 		prog_plotcake="${script}"
 		new_session
 		sleep 0.3
+		capture_pane | tee --append ${run_log}
 		for key in ${SEND_KEYS[@]}
 		do
 			send_keys ${key}
+			sleep 0.1
+			capture_pane | tee --append ${run_log}
 		done
-		sleep 0.2
-		capture_pane | tee ${run_log}
+		sleep 0.1
 		diff -up ${expect_log} ${run_log}
 		kill_session
 
