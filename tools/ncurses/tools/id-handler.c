@@ -211,8 +211,7 @@ int id_handle_count(id_handle_t handle)
 static void free_id_handler(void *p)
 {
 #ifdef DEBUG
-	struct id_handler *id = p;
-	printf("free %ld\n", id->id);
+	fprintf(stderr, "free %ld\n", ((struct id_handler *)p)->id);
 #endif
 	free(p);
 }

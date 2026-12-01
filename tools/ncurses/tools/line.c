@@ -295,6 +295,28 @@ int paint_x0_line(const struct plot *p, double min, double max)
 }
 
 /**
+ * Painting a line
+ *
+ *       old                      new
+ * line: |------------------------|
+ *                                |
+ *                      |<-shift->| x_shift_left * ln_x_scale
+ *                      |
+ *       |--------------|           @ln_shift_count
+ *       |      |
+ * plot: |      |=======|           plotwidth * ln_x_scale
+ *       |      |
+ *       |      ^ start
+ *       |              ^ start + len
+ *       |
+ *       |^^^^^^ skip
+ *
+ * skip: The number of data points may be greater than the width of the plotting
+ *       area, so it is necessary to first skip the data points that exceed the
+ *       plotting area.
+ *
+ * see also paint_lgroup().
+ *
  * @start: start point of line.
  * @len: number of value to plot.
  * @max and @min is algorithm value, in the case of a logarithmic plot, 'max'
@@ -304,7 +326,6 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		  const struct line *ln, int start, int len, int shift,
 		  double max, double min, double *stacked_line, bool first_line)
 {
-	int iv;
 	int prev_h = -1;
 	bool is_last_v = false;
 	chtype color = getflavor(ln->color);
@@ -314,30 +335,13 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 			     p->__line.ln_x_scale;
 
 	int _start = start < 0 ? 0 : start;
-	iv = _start - 1;
-	fast_for_each_value(ln, v, _start, _start + len, p->__line.ln_x_scale)
+	int _end = start + len;
+
+	fast_for_each_value(ln, v, _start, _end, p->__line.ln_x_scale)
 	{
-		iv++;
-		/**
-		 * The number of data points may be greater than the horizontal
-		 * size of the plotting area, so it is necessary to first skip
-		 * the data points that exceed the plotting area.
-		 *
-		 * line: |------------------------|
-		 *
-		 *                      <--shift--> x_shift_left * ln_x_scale
-		 *
-		 *       |--------------|           @ln_shift_count
-		 *       |      |
-		 * plot: |      |=======|           plotwidth * ln_x_scale
-		 *       |      |
-		 *       |      ^ start
-		 *       |              ^ start + len
-		 *       |
-		 *       ^^^^^^^ skip
-		 *
-		 * see also paint_lgroup().
-		 */
+		if (iv % p->__line.ln_x_scale != 0) {
+			continue;
+		}
 
 		/**
 		 * If plot MATH_TRANS_DELTA, the last value will be skipped,

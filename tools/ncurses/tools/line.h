@@ -98,11 +98,11 @@ struct line_plotting {
 	for (struct ln_value *iter = ((struct line *)(l))->head; iter; \
 	     iter = iter->next)
 
-#define fast_for_each_value(l, iter, start, end, interval)                  \
-	for (int ___i = start, ___e = end;                                  \
-	     ___i >= 0 && ___i < ___e && ___i < l->count; ___i += interval) \
-		for (struct ln_value *iter = l->values_arr[___i],           \
-				     **_once_ = &iter;                      \
+#define fast_for_each_value(l, iter, start, end, interval)          \
+	for (int iv = start, ___e = end;                            \
+	     iv >= 0 && iv < ___e && iv < l->count; iv += interval) \
+		for (struct ln_value *iter = l->values_arr[iv],     \
+				     **_once_ = &iter;              \
 		     _once_; _once_ = NULL)
 
 #define for_each_lgroup(lplt, iter)                                          \
