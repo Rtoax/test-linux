@@ -227,6 +227,7 @@ run_examples() {
 		local conf=${script%.*}.conf
 		local run_log=${script%.*}.run.log
 
+		echo "#########################################################${expect_log}"
 		if [[ -f ${conf} ]]; then
 			source ${conf}
 		fi
@@ -251,7 +252,10 @@ run_examples() {
 			capture_pane | tee --append ${run_log}
 		done
 		sleep 0.1
+		echo "---------------------------------------------------------"
+		echo -e "\033[31m"
 		diff -up ${expect_log} ${run_log}
+		echo -e "\033[m"
 		kill_session
 
 		TMUX_WIDTH=
