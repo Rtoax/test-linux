@@ -1,0 +1,18 @@
+#!/bin/env bpftrace
+
+uprobe:libc:realloc
+{
+	@ptr[tid] = arg0;
+	@size[tid] = arg1;
+	printf("%s: realloc(0x%lx, %ld)\n", comm, arg0, arg1);
+}
+
+uretprobe:libc:realloc
+/ @ptr[tid] /
+{
+	$ptr = @ptr[tid];
+	$size = @size[tid];
+	printf("%s: realloc(0x%lx, %ld) = 0x%lx\n", comm, $ptr, $size, retval);
+	delete(@ptr[tid]);
+	delete(@size[tid]);
+}

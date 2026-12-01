@@ -809,7 +809,7 @@ end:
 	save_plot(&plot, output_file_prefix);
 	if (output_file_prefix)
 		free(output_file_prefix);
-	plot_free_warn_logs();
+	plot_free_warn_logs(&plot);
 	plot_destroy(&plot);
 	release_id_handle(NULL);
 	return 0;

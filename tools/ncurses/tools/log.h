@@ -5,6 +5,12 @@
 #include <syslog.h>
 #include "utils.h"
 
+struct warn_log_st {
+	int level;
+	char *buf;
+#define LOG_BUF_SIZE 256
+};
+
 #ifdef DEBUG
 #define pc_debug(fmt...) pc_log(LOG_DEBUG, __FILE__, __func__, __LINE__, fmt)
 #else

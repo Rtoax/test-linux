@@ -125,6 +125,9 @@ struct plot {
 	int shift_timerfd;
 	int warn_timerfd;
 
+	struct warn_log_st *warn_logs;
+	int warn_num;
+
 	/**
 	 * We can use the dialog object to retrieve the timestamp of its last
 	 * display and locate specific dialogs based on that time. By sorting
@@ -231,8 +234,19 @@ int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
 int plot_destroy(struct plot *p);
 unsigned long plot_mem_size(const struct plot *p);
 
-__printf(2, 3) void __plot_warning(struct plot *p, char *fmt, ...);
-void plot_free_warn_logs(void);
+__printf(3, 4) void __plot_warning(int level, struct plot *p, char *fmt, ...);
+#ifdef DEBUG
+#define plot_debug(p, fmt...) __plot_warning(LOG_DEBUG, p, fmt)
+#else
+#define plot_debug(p, fmt...) \
+	do {                  \
+	} while (0)
+#endif
+#define plot_info(p, fmt...) __plot_warning(LOG_INFO, p, fmt)
+#define plot_notice(p, fmt...) __plot_notice(LOG_NOTICE, p, fmt)
+#define plot_warning(p, fmt...) __plot_warning(LOG_WARNING, p, fmt)
+
+void plot_free_warn_logs(struct plot *p);
 
 void plot_update_size(struct plot *p, bool init);
 

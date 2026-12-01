@@ -802,9 +802,6 @@ static int __paint_legends_win(struct plot *p, bool init)
 	return ret;
 }
 
-static char **warn_logs = NULL;
-static unsigned long warn_num = 0;
-
 static int win_dialog_warning_timer_timeout_handler(long fd, void *arg)
 {
 	struct plot *p = arg;
@@ -834,38 +831,43 @@ static int restart_warning_dialog_timer(struct plot *p)
 /**
  * @fmt no need newline ('\n') in the end.
  */
-__printf(2, 3) void __plot_warning(struct plot *p, char *fmt, ...)
+__printf(3, 4) void __plot_warning(int level, struct plot *p, char *fmt, ...)
 {
 	va_list va;
+	struct warn_log_st *log;
 
 	restart_warning_dialog_timer(p);
 
-	warn_logs = realloc(warn_logs, sizeof(char *) * (warn_num + 1));
-	warn_logs[warn_num] = malloc(sizeof(char) * 256);
+	p->warn_logs = realloc(p->warn_logs,
+			       sizeof(struct warn_log_st) * (p->warn_num + 1));
+	log = &p->warn_logs[p->warn_num];
+
+	log->level = level;
+	log->buf = malloc(sizeof(char) * LOG_BUF_SIZE);
 
 	va_start(va, fmt);
-	vsnprintf(warn_logs[warn_num], 256, fmt, va);
+	vsnprintf(log->buf, LOG_BUF_SIZE, fmt, va);
 	va_end(va);
 
-	warn_num++;
+	p->warn_num++;
 
 	__paint_warning_win(p, true, true);
 }
 
-void plot_free_warn_logs(void)
+void plot_free_warn_logs(struct plot *p)
 {
-	for (int i = 0; i < warn_num; i++) {
-		free(warn_logs[i]);
+	for (int i = 0; i < p->warn_num; i++) {
+		free(p->warn_logs[i].buf);
 	}
-	warn_num = 0;
-	free(warn_logs);
+	p->warn_num = 0;
+	free(p->warn_logs);
 }
 
-static int max_warn_logs_len(void)
+static int max_warn_logs_len(const struct plot *p)
 {
 	int max = 0;
-	for (int i = 0; i < warn_num; i++) {
-		int n = strlen(warn_logs[i]);
+	for (int i = 0; i < p->warn_num; i++) {
+		int n = strlen(p->warn_logs[i].buf);
 		if (n > max)
 			max = n;
 	}
@@ -894,26 +896,26 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		return 0;
 
 	if (p->vertical_plotting) {
-		if (warn_num + 2 > p->plotwidth) {
+		if (p->warn_num + 2 > p->plotwidth) {
 			win_height = p->plotwidth;
 		} else {
-			win_height = warn_num + 2;
+			win_height = p->warn_num + 2;
 		}
-		if (max_warn_logs_len() + 2 > p->plotheight) {
+		if (max_warn_logs_len(p) + 2 > p->plotheight) {
 			win_width = p->plotheight;
 		} else {
-			win_width = max_warn_logs_len() + 2;
+			win_width = max_warn_logs_len(p) + 2;
 		}
 	} else {
-		if (warn_num + 2 > p->plotheight) {
+		if (p->warn_num + 2 > p->plotheight) {
 			win_height = p->plotheight;
 		} else {
-			win_height = warn_num + 2;
+			win_height = p->warn_num + 2;
 		}
-		if (max_warn_logs_len() + 2 > p->plotwidth) {
+		if (max_warn_logs_len(p) + 2 > p->plotwidth) {
 			win_width = p->plotwidth;
 		} else {
-			win_width = max_warn_logs_len() + 2;
+			win_width = max_warn_logs_len(p) + 2;
 		}
 	}
 
@@ -939,7 +941,7 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		ret = 1;
 	}
 
-	int skip_n = warn_num + 2 - win_height;
+	int skip_n = p->warn_num + 2 - win_height;
 
 	wattron(win, getflavor(C_RED));
 	set_win_border(win, p->win_border_type);
@@ -950,7 +952,7 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 #else
 	mvwprintw(win, 0, 2, "[ WARN ]");
 #endif
-	for (int i = 0; i < warn_num; i++) {
+	for (int i = 0; i < p->warn_num; i++) {
 		if (i < skip_n)
 			continue;
 		int y = i + 1;
@@ -959,10 +961,11 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		}
 		(void)win_width; /* TODO: limit width of logs */
 
+		struct warn_log_st *log = &p->warn_logs[i];
 #ifdef DEBUG
 		mvwprintw(win, win_height - 1, 2, "[y=%d,i=%d]", y, i);
 #endif
-		mvwprintw(win, y, 1, "%s", warn_logs[i]);
+		mvwprintw(win, y, 1, "%s", log->buf);
 	}
 	wattroff(win, getflavor(C_RED));
 
@@ -1086,9 +1089,7 @@ static int key_r_handler(int key, void *arg)
 		plot_ln_scale_init(p);
 		p->__line.x_shift_left = 0;
 	}
-#ifdef DEBUG
-	__plot_warning(p, "press reset key '%c'", key);
-#endif
+	plot_debug(p, "press reset key '%c'", key);
 	return 0;
 }
 
@@ -1099,9 +1100,7 @@ static int key_s_handler(int key, void *arg)
 {
 	struct plot *p = arg;
 	set_stacked_line_chart(p, !enabled_stacked_line_chart(p));
-#ifdef DEBUG
-	__plot_warning(p, "press stacked-line key '%c'", key);
-#endif
+	plot_debug(p, "press stacked-line key '%c'", key);
 	return 0;
 }
 
@@ -1112,9 +1111,7 @@ static int key_t_handler(int key, void *arg)
 {
 	struct plot *p = arg;
 	p->math_trans = (p->math_trans + 1) % MATH_TRANS_MAX;
-#ifdef DEBUG
-	__plot_warning(p, "press t key '%c'", key);
-#endif
+	plot_debug(p, "press t key '%c'", key);
 	return 0;
 }
 
@@ -1127,9 +1124,7 @@ static int key_x_handler(int key, void *arg)
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		p->__line.x_type = (p->__line.x_type + 1) % X_AXIS_TYPE_MAX;
 	}
-#ifdef DEBUG
-	__plot_warning(p, "press x key '%c'", key);
-#endif
+	plot_debug(p, "press x key '%c'", key);
 	return 0;
 }
 
@@ -1139,9 +1134,7 @@ static int key_up_handler(int key, void *arg)
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		plot_ln_scale_up(arg);
 	}
-#ifdef DEBUG
-	__plot_warning(p, "press up key '%c'", key);
-#endif
+	plot_debug(p, "press up key '%c'", key);
 	return 0;
 }
 
@@ -1151,9 +1144,7 @@ static int key_down_handler(int key, void *arg)
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		plot_ln_scale_down(arg);
 	}
-#ifdef DEBUG
-	__plot_warning(p, "press down key '%c'", key);
-#endif
+	plot_debug(p, "press down key '%c'", key);
 	return 0;
 }
 
@@ -1286,6 +1277,8 @@ unsigned long plot_mem_size(const struct plot *p)
 			bytes += sizeof(struct __point) * s->count;
 		}
 	}
+	bytes += p->warn_num * (sizeof(struct warn_log_st) + LOG_BUF_SIZE);
+
 	return bytes;
 }
 
