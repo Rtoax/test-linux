@@ -340,9 +340,9 @@ static void paint_lgroup(struct plot *p, const struct lgroup *lg)
 		 * If the amount of data is insufficient to fill a screen, then
 		 * @shift is meaningless, so clear it.
 		 */
-		const int _nvs = (l->count + p->__line.ln_x_scale - 1) /
-				 p->__line.ln_x_scale;
-		if (p->plotwidth > _nvs) {
+		const int _nv_scale = (l->count + p->__line.ln_x_scale - 1) /
+				      p->__line.ln_x_scale;
+		if (p->plotwidth > _nv_scale) {
 			p->__line.x_shift_left = shift = 0;
 		}
 
