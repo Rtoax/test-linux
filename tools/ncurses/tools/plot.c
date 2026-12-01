@@ -197,11 +197,13 @@ static void __draw_title(const struct plot *p)
 	}
 
 	/* plot loadavg */
-	get_loads(loads);
-	snprintf(loads_str, sizeof(loads_str), "%.2f %.2f %.2f", loads[0],
-		 loads[1], loads[2]);
-	mvwprintw(p->win, 0, p->horizontal - strlen(loads_str), "%s",
-		  loads_str);
+	if (p->show_loads) {
+		get_loads(loads);
+		snprintf(loads_str, sizeof(loads_str), "%.2f %.2f %.2f",
+			 loads[0], loads[1], loads[2]);
+		mvwprintw(p->win, 0, p->horizontal - strlen(loads_str), "%s",
+			  loads_str);
+	}
 }
 
 const char *get_plot_xlabel(const struct plot *p)
@@ -551,7 +553,9 @@ static void __paint_plot(struct plot *p)
 		}
 	}
 
-	__draw_footer(p);
+	if (p->show_footer) {
+		__draw_footer(p);
+	}
 
 	move(0, 0);
 }
@@ -1197,8 +1201,8 @@ static int key_right_handler(int key, void *arg)
 }
 
 int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
-	      enum ln_x_type x_type, enum draw_ops_type_enum axis,
-	      enum win_border_type win_border)
+	      bool show_loads, bool show_footer, enum ln_x_type x_type,
+	      enum draw_ops_type_enum axis, enum win_border_type win_border)
 {
 	int err = 0;
 
@@ -1211,6 +1215,8 @@ int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
 
 	p->plot_type = PLOT_TYPE_LINE;
 	p->debug = debug;
+	p->show_loads = show_loads;
+	p->show_footer = show_footer;
 	err = set_plot_axis_curve_type(p, axis);
 	if (err) {
 		return err;

@@ -29,6 +29,7 @@ readonly STDIN_DATA_FMTS=(
 skip_cleanup=
 declare -a sent_keys
 enable_run_examples=
+enable_verbose_mode=
 
 readonly MYDIR=$(dirname $(realpath $0))
 . ${MYDIR}/tools/lib-plotcake.sh
@@ -49,12 +50,14 @@ ${BOLD}OPTIONS${RST}
     --skip-cleanup                skip cleanup
     --run-examples                run examples
     -h, --help                    show this information
+    -v, --verbose                 enable verbose mode
 "
 	exit ${1-0}
 }
 
-OPTS=$(getopt --options h \
+OPTS=$(getopt --options hv \
 		--long help \
+		--long verbose \
 		--long width: \
 		--long heigh: \
 		--long vertical-plotting \
@@ -101,12 +104,21 @@ while true; do
 		shift
 		__usage__
 		;;
+	-v | --verbose)
+		shift
+		enable_verbose_mode=ON
+		;;
 	--)
 		shift
 		break
 		;;
 	esac
 done
+
+if [[ ${enable_verbose_mode} ]]; then
+	export PS4='+${BASH_SOURCE}:${LINENO}:${FUNCNAME[0]}: '
+	set -x
+fi
 
 print_info() {
 	echo "==========vertical_plotting=${vertical_plotting}"
@@ -131,9 +143,11 @@ is_line() {
 	return 1
 }
 
+# env PLOTCAKE
 new_session() {
-	tmux new-session -d -s ${tmux_session} \
-		-x ${tmux_width} -y ${tmux_heigh} ${prog_plotcake}
+	PLOTCAKE="${PLOTCAKE}" \
+		tmux new-session -d -s ${tmux_session} \
+			-x ${tmux_width} -y ${tmux_heigh} ${prog_plotcake}
 }
 
 list_sessions() {
@@ -141,7 +155,7 @@ list_sessions() {
 }
 
 kill_session() {
-	tmux kill-session -t ${tmux_session} || true
+	tmux kill-session -t ${tmux_session} 2>/dev/null || true
 }
 
 send_keys() {
@@ -205,43 +219,62 @@ run_examples() {
 	local EXAMPLES_DIR=${MYDIR}/examples
 	local scripts=( $(ls ${EXAMPLES_DIR}/*.sh) )
 	local script
-	local COMMON_ARGS=( --tmout 100ms )
-	echo "${scripts[@]}"
+
+	tmux_session="plotcake-test-examples"
+	tmux_width=50
+	tmux_heigh=30
 	for script in ${scripts[@]}
 	do
-		PLOTCAKE=${PLOTCAKE} COMMON_ARGS="${COMMON_ARGS[@]}" ${script}
-		# TODO: compare with plotcake output
+		local expect_log=${script%.*}.log
+		local run_log=${script%.*}.run.log
+
+		if [[ ! -f ${expect_log} ]]; then
+			error "Not found ${expect_log}"
+		fi
+
+		prog_plotcake="${script}"
+		new_session
+		sleep 0.5
+		capture_pane | tee ${run_log}
+		diff -up ${expect_log} ${run_log}
+		kill_session
 	done
 }
 
 ################################################################################
 # main
 
-if [[ ${enable_run_examples} ]]; then
-	run_examples
-	exit 0
-fi
-
 cleanup()
 {
 	local err=$?
 	kill_session
-	if [[ ${err} -ne 0 ]]; then
-		error "test failed."
-		echo >&2 "----------------- ${prog_plotcake} ---------------------"
-		cat >&2 ${prog_plotcake}
-		echo >&2 "----------------- keys ---------------------"
-		echo >&2 "${sent_keys[@]}"
-		echo >&2 "----------------- info ---------------------"
-		print_info >&2
-		exit ${err}
+	if [[ ${enable_run_examples} ]]; then
+		if [[ ${err} -ne 0 ]]; then
+			echo >&2 "ERROR: test failed."
+		fi
 	else
-		if [[ -z ${skip_cleanup} ]] && [[ -f ${prog_plotcake} ]]; then
-			rm ${prog_plotcake}
+		if [[ ${err} -ne 0 ]]; then
+			echo >&2 "ERROR: test failed."
+			echo >&2 "----------------- ${prog_plotcake} ---------------------"
+			cat >&2 ${prog_plotcake}
+			echo >&2 "----------------- keys ---------------------"
+			echo >&2 "${sent_keys[@]}"
+			echo >&2 "----------------- info ---------------------"
+			print_info >&2
+			exit ${err}
+		else
+			if [[ -z ${skip_cleanup} ]] && [[ -f ${prog_plotcake} ]]; then
+				rm ${prog_plotcake}
+			fi
 		fi
 	fi
 }
 trap cleanup EXIT
+
+if [[ ${enable_run_examples} ]]; then
+	run_examples
+	exit 0
+fi
 
 cat >${prog_plotcake}<<EOF
 #!/bin/bash

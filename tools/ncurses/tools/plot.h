@@ -29,6 +29,8 @@ struct plot {
 	char label_y[64];
 
 	bool debug;
+	bool show_loads;
+	bool show_footer;
 
 	/* Current terminal size */
 	int horizontal, vertical;
@@ -229,8 +231,8 @@ static inline bool plot_axis_curve_type_empty(const struct plot *p)
 }
 
 int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
-	      enum ln_x_type x_type, enum draw_ops_type_enum axis,
-	      enum win_border_type win_border);
+	      bool show_loads, bool show_footer, enum ln_x_type x_type,
+	      enum draw_ops_type_enum axis, enum win_border_type win_border);
 int plot_destroy(struct plot *p);
 unsigned long plot_mem_size(const struct plot *p);
 

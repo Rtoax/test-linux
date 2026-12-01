@@ -61,6 +61,8 @@ enum {
 	ARG_ENABLE_STACKED_LINE_CHART,
 	ARG_VERTICAL_PLOTTING,
 	ARG_BLACK_BACKGROUND,
+	ARG_DISABLE_SHOW_LOADS,
+	ARG_DISABLE_SHOW_FOOTER,
 };
 
 const char argp_prog_doc[] = ANSI_BOLD
@@ -168,6 +170,10 @@ static const struct argp_option opts[] = {
 	  " and 'auto' are supported." },
 	{ "stdin-buffer-size", ARG_STDIN_BUFFER_BYTES, "BYTES", 0,
 	  "Specify stdin buffer size to allocate" },
+	{ "disable-show-loads", ARG_DISABLE_SHOW_LOADS, NULL, 1,
+	  "Diable shows CPU loads in plot pane" },
+	{ "disable-show-footer", ARG_DISABLE_SHOW_FOOTER, NULL, 1,
+	  "Diable shows plot footer contains (hostname, version, debuginfo)" },
 	{ "verbose", 'v', NULL, 1,
 	  "Display detail (shortcut: " KEY_HELP_v ")" },
 	{ "version", 'V', NULL, 1, "Display version" },
@@ -179,6 +185,8 @@ static int stdinfd = -1;
 static int sig_rd_fd, sig_wr_fd;
 static int ram = false;
 static int verbose = false;
+static int show_loads = true; /* default true */
+static int show_footer = true; /* default true */
 static unsigned long tmout_nsecs = 0;
 static unsigned long interval_nsecs = 0;
 static char *output_file_prefix = NULL;
@@ -297,6 +305,12 @@ static error_t parse_arg(int opt, char *arg, struct argp_state *state)
 				"ERROR: bad stdin buffer size, better >= 16\n");
 			err = -EINVAL;
 		}
+		break;
+	case ARG_DISABLE_SHOW_LOADS:
+		show_loads = false;
+		break;
+	case ARG_DISABLE_SHOW_FOOTER:
+		show_footer = false;
 		break;
 	case 'I':
 		interval_nsecs = str2nsecs(arg);
@@ -614,8 +628,8 @@ int main(int argc, char *argv[])
 
 	init_syslog();
 	keyboard_init(&keyboard);
-	err = plot_init(&plot, &keyboard, file, verbose, x_type,
-			axis_curve_type, win_border_type);
+	err = plot_init(&plot, &keyboard, file, verbose, show_loads,
+			show_footer, x_type, axis_curve_type, win_border_type);
 	if (err) {
 		fprintf(stderr, "plot init failed, %s\n", strerror(-err));
 		return err;
