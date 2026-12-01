@@ -42,6 +42,8 @@ ${BOLD}SYNOPSIS${RST}
     plotcake-examples-tmux [opts]
 
 ${BOLD}OPTIONS${RST}
+    --width [WIDTH]               specify terminal width
+    --heigh [HEIGH]               specify terminal heigh
     --vertical-plotting           test plotcake vertical plotting
     --stdin-data-format [FORMAT]  test stdint data format: '${STDIN_DATA_FMTS[@]}'
     --skip-cleanup                skip cleanup
@@ -53,6 +55,8 @@ ${BOLD}OPTIONS${RST}
 
 OPTS=$(getopt --options h \
 		--long help \
+		--long width: \
+		--long heigh: \
 		--long vertical-plotting \
 		--long stdin-data-format: \
 		--long skip-cleanup \
@@ -63,6 +67,16 @@ eval set -- "$OPTS"
 
 while true; do
 	case $1 in
+	--width)
+		shift
+		tmux_width=${1}
+		shift
+		;;
+	--heigh)
+		shift
+		tmux_heigh=${1}
+		shift
+		;;
 	--vertical-plotting)
 		shift
 		vertical_plotting=ON
