@@ -221,12 +221,18 @@ run_examples() {
 	local script
 
 	tmux_session="plotcake-test-examples"
-	tmux_width=50
-	tmux_heigh=30
 	for script in ${scripts[@]}
 	do
 		local expect_log=${script%.*}.log
+		local conf=${script%.*}.conf
 		local run_log=${script%.*}.run.log
+
+		if [[ -f ${conf} ]]; then
+			source ${conf}
+		fi
+
+		tmux_width=${TMUX_WIDTH:-50}
+		tmux_heigh=${TMUX_WIDTH:-30}
 
 		if [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
@@ -238,6 +244,9 @@ run_examples() {
 		capture_pane | tee ${run_log}
 		diff -up ${expect_log} ${run_log}
 		kill_session
+
+		TMUX_WIDTH=
+		TMUX_HEIGH=
 	done
 }
 
