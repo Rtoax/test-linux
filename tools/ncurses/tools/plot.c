@@ -190,11 +190,13 @@ static void __draw_title(const struct plot *p)
 	mvaddstr(0, (col - strlen(buf)) / 2, buf);
 	wattroff(p->win, getflavor(C_BLUE) | A_BOLD);
 
+#ifdef DEBUG
 	if (p->debug) {
 		char buf2[64];
 		snprintf(buf2, sizeof(buf2), "<pid:%d>", getpid());
 		mvaddstr(1, (col - strlen(buf2)) / 2, buf2);
 	}
+#endif
 
 	/* plot loadavg */
 	if (p->show_loads) {
