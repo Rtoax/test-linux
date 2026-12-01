@@ -14,7 +14,7 @@ legend0="Legend 0"
 legend1="Legend 1"
 legend2="Legend 2"
 
-plotcake=$(mktemp ./tmp-plotcake-XXXXXX.sh)
+prog_plotcake=$(mktemp ./tmp-plotcake-XXXXXX.sh)
 tmux_session=$(mktemp -u plotcake-XXXXXX)
 tmux_width=150
 tmux_heigh=40
@@ -93,27 +93,6 @@ print_info() {
 	echo "==========skip_cleanup=${skip_cleanup}"
 }
 
-cleanup()
-{
-	local err=$?
-	kill_session
-	if [[ ${err} -ne 0 ]]; then
-		error "test failed."
-		echo >&2 "----------------- ${plotcake} ---------------------"
-		cat >&2 ${plotcake}
-		echo >&2 "----------------- keys ---------------------"
-		echo >&2 "${sent_keys[@]}"
-		echo >&2 "----------------- info ---------------------"
-		print_info >&2
-		exit ${err}
-	else
-		if [[ -z ${skip_cleanup} ]]; then
-			rm ${plotcake}
-		fi
-	fi
-}
-trap cleanup EXIT
-
 is_scatter() {
 	if [[ ${stdin_data_format} =~ scatter ]]; then
 		echo YES
@@ -133,7 +112,7 @@ is_line() {
 
 new_session() {
 	tmux new-session -d -s ${tmux_session} \
-		-x ${tmux_width} -y ${tmux_heigh} ${plotcake}
+		-x ${tmux_width} -y ${tmux_heigh} ${prog_plotcake}
 }
 
 list_sessions() {
@@ -201,7 +180,31 @@ check_legends_dialog() {
 	fi
 }
 
-cat >${plotcake}<<EOF
+cleanup()
+{
+	local err=$?
+	kill_session
+	if [[ ${err} -ne 0 ]]; then
+		error "test failed."
+		echo >&2 "----------------- ${prog_plotcake} ---------------------"
+		cat >&2 ${prog_plotcake}
+		echo >&2 "----------------- keys ---------------------"
+		echo >&2 "${sent_keys[@]}"
+		echo >&2 "----------------- info ---------------------"
+		print_info >&2
+		exit ${err}
+	else
+		if [[ -z ${skip_cleanup} ]] && [[ -f ${prog_plotcake} ]]; then
+			rm ${prog_plotcake}
+		fi
+	fi
+}
+trap cleanup EXIT
+
+################################################################################
+# main
+
+cat >${prog_plotcake}<<EOF
 #!/bin/bash
 set -e
 interval=1
@@ -249,7 +252,7 @@ done | ${PLOTCAKE} ${vertical_plotting:+--vertical-plotting} \\
 	-l "${legend1}" -D utf8-line \\
 	-l "${legend2}" -D utf8-line
 EOF
-chmod +x ${plotcake}
+chmod +x ${prog_plotcake}
 
 new_session
 
