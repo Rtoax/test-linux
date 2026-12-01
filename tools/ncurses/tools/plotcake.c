@@ -566,6 +566,10 @@ static int stdinfd_handler(long fd, void *arg)
 	memset(stdin_buffer, 0, stdin_buffer_size);
 	ssize_t cnt = read(fd, stdin_buffer, stdin_buffer_size);
 	if (cnt > 0) {
+		/**
+		 * TODO: regex match stdin buffer format, give warning if check
+		 * failed.
+		 */
 		update_data_and_check_interval(plot);
 		a->redraw = true;
 	} else if (cnt == 0) { /* EOF */
@@ -805,6 +809,7 @@ end:
 	save_plot(&plot, output_file_prefix);
 	if (output_file_prefix)
 		free(output_file_prefix);
+	plot_free_warn_logs();
 	plot_destroy(&plot);
 	release_id_handle(NULL);
 	return 0;

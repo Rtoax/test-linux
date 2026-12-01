@@ -120,9 +120,10 @@ struct plot {
 
 	WINDOW *win; /* equal to stdscr */
 
-	struct dialog help, legends;
+	struct dialog help, legends, warning;
 	int help_timerfd, legends_timerfd;
 	int shift_timerfd;
+	int warn_timerfd;
 
 	/**
 	 * We can use the dialog object to retrieve the timestamp of its last
@@ -230,8 +231,8 @@ int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
 int plot_destroy(struct plot *p);
 unsigned long plot_mem_size(const struct plot *p);
 
-#define plot_warning(p, fmt...) __plot_warning(p, fmt)
-void __plot_warning(const struct plot *p, char *fmt, ...);
+void __plot_warning(struct plot *p, char *fmt, ...);
+void plot_free_warn_logs(void);
 
 void plot_update_size(struct plot *p, bool init);
 

@@ -24,6 +24,12 @@ static const char *verstring = GIT_REPO " " MY_VERSION;
 
 static int __paint_help_win(struct plot *p, bool init);
 static int __paint_legends_win(struct plot *p, bool init);
+static int __paint_warning_win(struct plot *p, bool init, bool reset);
+
+static int win_dialog_timer_timeout_handler(long fd, int *reset_fd,
+					    struct plot *p, struct dialog *d);
+static void dialog_del_from_window(struct plot *p, struct dialog *d);
+static void dialog_add_to_window(struct plot *p, struct dialog *d);
 
 int plot_height(const struct plot *p)
 {
@@ -88,18 +94,6 @@ void plot_update_size(struct plot *p, bool init)
 	p->bnd_prev_max.bottom = BND_BOTTOM(p);
 	p->bnd_prev_max.left = BND_LEFT(p);
 	p->bnd_prev_max.right = BND_RIGHT(p);
-}
-
-void __plot_warning(const struct plot *p, char *fmt, ...)
-{
-	char buff[256];
-	va_list va;
-	va_start(va, fmt);
-	vsnprintf(buff, 256, fmt, va);
-	va_end(va);
-	attron(getflavor(C_RED) | A_BOLD);
-	mvaddstr(plot_height(p) / 2, (plot_width(p) - strlen(buff)) / 2, buff);
-	attroff(getflavor(C_RED) | A_BOLD);
 }
 
 int get_plot_value_heigh(const struct plot *p, double min, double max, double v)
@@ -584,6 +578,7 @@ static void __plot_redraw(struct plot *p)
 	erase();
 	erase_dialog(&p->help);
 	erase_dialog(&p->legends);
+	erase_dialog(&p->warning);
 
 	/**
 	 * Handle the keyboard first, because 'reset' need before paint.
@@ -598,6 +593,7 @@ static void __plot_redraw(struct plot *p)
 	 */
 	__paint_help_win(p, false);
 	__paint_legends_win(p, false);
+	__paint_warning_win(p, false, false);
 }
 
 static void __redraw_id_fn(const struct id_handler *id, void *arg)
@@ -806,6 +802,124 @@ static int __paint_legends_win(struct plot *p, bool init)
 	return ret;
 }
 
+static char **warn_logs = NULL;
+static unsigned long warn_num = 0;
+
+static int win_dialog_warning_timer_timeout_handler(long fd, void *arg)
+{
+	struct plot *p = arg;
+	return win_dialog_timer_timeout_handler(fd, &p->warn_timerfd, p,
+						&p->warning);
+}
+
+static int restart_warning_dialog_timer(struct plot *p)
+{
+	if (p->warn_timerfd != -1) {
+		plotcake_poll_del_fd(p->warn_timerfd);
+		if (find_id_handler(NULL, p->warn_timerfd)) {
+			unregister_id(NULL, p->warn_timerfd);
+			close(p->warn_timerfd);
+		}
+		p->warn_timerfd = -1;
+	}
+	p->warn_timerfd = new_timerfd(EXPIRED_USECS_WARNING * 1000);
+	plotcake_poll_add_fd(p->warn_timerfd);
+	register_id(NULL, p->warn_timerfd,
+		    win_dialog_warning_timer_timeout_handler, p);
+	dialog_del_from_window(p, &p->warning);
+	dialog_add_to_window(p, &p->warning);
+	return 0;
+}
+
+void __plot_warning(struct plot *p, char *fmt, ...)
+{
+	va_list va;
+
+	restart_warning_dialog_timer(p);
+
+	warn_logs = realloc(warn_logs, sizeof(char *) * (warn_num + 1));
+	warn_logs[warn_num] = malloc(sizeof(char) * 256);
+
+	va_start(va, fmt);
+	vsnprintf(warn_logs[warn_num], 256, fmt, va);
+	va_end(va);
+
+	warn_num++;
+
+	__paint_warning_win(p, true, true);
+}
+
+void plot_free_warn_logs(void)
+{
+	for (int i = 0; i < warn_num; i++) {
+		free(warn_logs[i]);
+	}
+	warn_num = 0;
+	free(warn_logs);
+}
+
+static int max_warn_logs_len(void)
+{
+	int max = 0;
+	for (int i = 0; i < warn_num; i++) {
+		int n = strlen(warn_logs[i]);
+		if (n > max)
+			max = n;
+	}
+	return max + 2;
+}
+
+/**
+ * @return: return 0, 1, 2, 3 if success
+ *          0: without drawing
+ *          1: create window
+ *          2: not create WINDOW
+ *          3: reset the WINDOW
+ */
+static int __paint_warning_win(struct plot *p, bool init, bool reset)
+{
+	int h, w, ret = 0;
+	WINDOW *win = p->warning.win;
+
+	/**
+	 * If no initialization flag is specified and the window is null, the
+	 * drawing process is skipped.
+	 */
+	if (!init && !win && !reset)
+		return 0;
+
+	if (p->vertical_plotting) {
+		h = p->plotwidth / 2 + p->bnd.left - warn_num / 2;
+		w = p->plotheight / 2 + p->bnd.bottom - max_warn_logs_len() / 2;
+	} else {
+		h = p->plotheight / 2 + p->bnd.top - warn_num / 2;
+		w = p->plotwidth / 2 + p->bnd.left - max_warn_logs_len() / 2;
+	}
+
+	if (reset && win) {
+		erase_dialog(&p->warning);
+		del_dialog(&p->warning);
+		win = newwin(warn_num + 2, max_warn_logs_len() + 2, h, w);
+		new_dialog(&p->warning, win);
+		ret = 3;
+	} else if (init && win) {
+		ret = 2;
+	} else if (init && !win) {
+		win = newwin(warn_num + 2, max_warn_logs_len() + 2, h, w);
+		new_dialog(&p->warning, win);
+		ret = 1;
+	}
+
+	wattron(win, getflavor(C_RED));
+	set_win_border(win, p->win_border_type);
+	mvwprintw(win, 0, 2, "[ WARNINGS ]");
+	for (int i = 0; i < warn_num; i++)
+		mvwprintw(win, i + 1, 1, "%s", warn_logs[i]);
+	wattroff(win, getflavor(C_RED));
+
+	return ret;
+}
+
 static void dialog_add_to_window(struct plot *p, struct dialog *d)
 {
 	unsigned long ns = nsecs();
@@ -923,6 +1037,9 @@ static int key_r_handler(int key, void *arg)
 		plot_ln_scale_init(p);
 		p->__line.x_shift_left = 0;
 	}
+#ifdef DEBUG
+	__plot_warning(p, "press reset key '%c'\n", key);
+#endif
 	return 0;
 }
 
@@ -933,6 +1050,9 @@ static int key_s_handler(int key, void *arg)
 {
 	struct plot *p = arg;
 	set_stacked_line_chart(p, !enabled_stacked_line_chart(p));
+#ifdef DEBUG
+	__plot_warning(p, "press stacked-line key '%c'\n", key);
+#endif
 	return 0;
 }
 
@@ -943,6 +1063,9 @@ static int key_t_handler(int key, void *arg)
 {
 	struct plot *p = arg;
 	p->math_trans = (p->math_trans + 1) % MATH_TRANS_MAX;
+#ifdef DEBUG
+	__plot_warning(p, "press t key '%c'\n", key);
+#endif
 	return 0;
 }
 
@@ -955,6 +1078,9 @@ static int key_x_handler(int key, void *arg)
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		p->__line.x_type = (p->__line.x_type + 1) % X_AXIS_TYPE_MAX;
 	}
+#ifdef DEBUG
+	__plot_warning(p, "press x key '%c'\n", key);
+#endif
 	return 0;
 }
 
@@ -964,6 +1090,9 @@ static int key_up_handler(int key, void *arg)
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		plot_ln_scale_up(arg);
 	}
+#ifdef DEBUG
+	__plot_warning(p, "press up key '%c'\n", key);
+#endif
 	return 0;
 }
 
@@ -973,6 +1102,9 @@ static int key_down_handler(int key, void *arg)
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		plot_ln_scale_down(arg);
 	}
+#ifdef DEBUG
+	__plot_warning(p, "press down key '%c'\n", key);
+#endif
 	return 0;
 }
 
@@ -1048,6 +1180,7 @@ int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
 	p->shift_timerfd = -1;
 	p->help_timerfd = -1;
 	p->legends_timerfd = -1;
+	p->warn_timerfd = -1;
 
 	err = err ?: register_key_handler(kb, 'r', p, key_r_handler);
 	err = err ?: register_key_handler(kb, 's', p, key_s_handler);
