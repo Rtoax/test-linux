@@ -6,3 +6,4 @@
 /printf-format-arg-split
 /tr069
 /time
+/is_strtod_parsable

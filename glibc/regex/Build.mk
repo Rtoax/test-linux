@@ -6,6 +6,7 @@ target-y += time
 target-y += getprocessruntime-regex
 target-y += printf-format-arg-split
 target-y += tr069
+target-y += is_strtod_parsable
 
 prog-y += $(filter-out re_search re_match getprocessruntime-regex tr069, ${target-y})
 

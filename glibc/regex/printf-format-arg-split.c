@@ -9,7 +9,6 @@
 #include <regex.h>
 #include <string.h>
 
-
 /* `/\%(?:\(([\w_.]+)\)|([1-9]\d*)\$)?([0 +\-\#]*)(\*|\d+)?(\.)?(\*|\d+)?[hlL]?([\%bscdeEfFgGioOuxX])/g` */
 
 const char format_arg_pattern[] = {
@@ -71,7 +70,6 @@ int test2_printf_format(int idx)
 
 }
 
-
 int main(void)
 {
 	int idx = 0;
@@ -82,4 +80,3 @@ int main(void)
 	}
 	return 0;
 }
-
