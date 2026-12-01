@@ -831,7 +831,7 @@ static int restart_warning_dialog_timer(struct plot *p)
 	return 0;
 }
 
-void __plot_warning(struct plot *p, char *fmt, ...)
+__printf(2, 3) void __plot_warning(struct plot *p, char *fmt, ...)
 {
 	va_list va;
 

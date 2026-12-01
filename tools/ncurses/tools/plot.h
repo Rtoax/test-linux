@@ -231,7 +231,7 @@ int plot_init(struct plot *p, struct keyboard *kb, const char *file, bool debug,
 int plot_destroy(struct plot *p);
 unsigned long plot_mem_size(const struct plot *p);
 
-void __plot_warning(struct plot *p, char *fmt, ...);
+__printf(2, 3) void __plot_warning(struct plot *p, char *fmt, ...);
 void plot_free_warn_logs(void);
 
 void plot_update_size(struct plot *p, bool init);
