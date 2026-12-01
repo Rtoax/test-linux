@@ -965,6 +965,9 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 #ifdef DEBUG
 		mvwprintw(win, win_height - 1, 2, "[y=%d,i=%d]", y, i);
 #endif
+		/**
+		 * TODO: add log level
+		 */
 		mvwprintw(win, y, 1, "%s", log->buf);
 	}
 	wattroff(win, getflavor(C_RED));
