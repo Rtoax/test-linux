@@ -1,5 +1,9 @@
 #!/bin/bash
 set -e
+
+readonly MYDIR=$(dirname $(realpath $0))
+. ${MYDIR}/../tools/lib-plotcake.sh
+
 for i in $(seq -10 1 10) $(seq 10 -1 -10)
 do
 	echo $i $(($i + 10))

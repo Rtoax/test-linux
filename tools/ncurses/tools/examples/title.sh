@@ -1,5 +1,9 @@
 #!/bin/bash
 set -e
+
+readonly MYDIR=$(dirname $(realpath $0))
+. ${MYDIR}/../tools/lib-plotcake.sh
+
 echo '(1,1)(2,2)' | ${PLOTCAKE} \
 	--title "TTTTTTTTT" \
 	--xlabel "XXX" \

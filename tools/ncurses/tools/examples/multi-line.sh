@@ -1,5 +1,9 @@
 #!/bin/bash
 set -e
+
+readonly MYDIR=$(dirname $(realpath $0))
+. ${MYDIR}/../tools/lib-plotcake.sh
+
 readonly name=$(basename ${0})
 declare -a args
 declare is_vertical=

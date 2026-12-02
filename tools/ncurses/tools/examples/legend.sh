@@ -1,5 +1,9 @@
 #!/bin/bash
 set -e
+
+readonly MYDIR=$(dirname $(realpath $0))
+. ${MYDIR}/../tools/lib-plotcake.sh
+
 echo '1 2' | ${PLOTCAKE} \
 	--legend "LLL1" \
 	--legend "LLL2" \
