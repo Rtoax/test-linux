@@ -298,7 +298,7 @@ run_examples() {
 		tmux_width=${TMUX_WIDTH:-50}
 		tmux_heigh=${TMUX_HEIGH:-30}
 
-		if [[ ! -f ${expect_log} ]]; then
+		if [[ -z ${update_examples} ]] && [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
 		fi
 
@@ -323,15 +323,22 @@ run_examples() {
 		sleep 0.1
 		echo "---------------------------------------------------------"
 		echo -e "\033[31m"
-		diff -up ${expect_log} ${run_log} || {
-			# Update the examples logs
+		if [[ ! -f ${expect_log} ]]; then
+			# Generate the examples logs
 			if [[ ${update_examples} ]]; then
 				cp ${run_log} ${expect_log}
-			else
-				echo -e "\033[m"
-				exit 1
 			fi
-		}
+		else
+			diff -up ${expect_log} ${run_log} || {
+				# Update the examples logs
+				if [[ ${update_examples} ]]; then
+					cp ${run_log} ${expect_log}
+				else
+					echo -e "\033[m"
+					exit 1
+				fi
+			}
+		fi
 		echo -e "\033[m"
 		kill_session
 

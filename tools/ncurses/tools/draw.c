@@ -400,6 +400,7 @@ static const struct draw_operations unicode_line_dashed_draw_ops = {
 static const struct draw_operations unicode_area_chart_ops = {
 	.name = "unicode-area-chart",
 	.horizon = unicode_area_chart_horizon,
+	/* TODO: vertical plotting */
 	.vertical = nothing_v,
 	.ulcorner = nothing,
 	.llcorner = nothing,
