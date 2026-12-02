@@ -83,7 +83,7 @@ void plot_update_size(struct plot *p, bool init)
 	switch (p->kb->current_key) {
 	case 'r':
 	case 's':
-	case 't':
+	case 't': /* 't' need update non-vertical plotting mode */
 	case 'x': /* 'x' need update in vertical plotting mode */
 		p->bnd.top = p->bnd_prev_max.top;
 		p->bnd.bottom = p->bnd_prev_max.bottom;
@@ -579,11 +579,8 @@ void plot_update_lines(struct plot *p)
 	}
 }
 
-static void __plot_redraw(struct plot *p)
+static void ____plot_draw(struct plot *p)
 {
-	p->need_redraw = false;
-	p->redrawcount++;
-
 	erase();
 	erase_dialog(&p->help);
 	erase_dialog(&p->legends);
@@ -621,14 +618,12 @@ static void __redraw_id_fn(const struct id_handler *id, void *arg)
 	refresh_dialog(_d);
 }
 
-void plot_redraw(struct plot *p)
+static void __plot_redraw(struct plot *p)
 {
-	__plot_redraw(p);
+	p->need_redraw = false;
+	p->redrawcount++;
 
-	if (p->need_redraw) {
-		plot_update_size(p, false);
-		__plot_redraw(p);
-	}
+	____plot_draw(p);
 
 	wnoutrefresh(p->win);
 
@@ -640,6 +635,17 @@ void plot_redraw(struct plot *p)
 	plot_update_size(p, false);
 	p->kb->current_key = 0;
 	p->switch_debug = false;
+}
+
+void plot_redraw(struct plot *p)
+{
+	p->need_redraw = true;
+	__plot_redraw(p);
+
+	if (p->need_redraw) {
+		plot_update_size(p, false);
+		__plot_redraw(p);
+	}
 }
 
 static const char *key_helps[] = {
@@ -1069,7 +1075,7 @@ static int win_dialog_timer_timeout_handler(long fd, int *reset_fd,
 	/**
 	 * delete dialog, thus, need redraw.
 	 */
-	plot_redraw(p);
+	__plot_redraw(p);
 	return 0;
 }
 

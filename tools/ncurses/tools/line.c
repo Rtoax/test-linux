@@ -498,9 +498,10 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 			mvprintw(y, x, "%s", buf);
 
 			/* vertical plotting need update bottom boundary size */
-			if (p->vertical_plotting &&
-			    p->bnd_prev_max.bottom < n) {
-				p->bnd_prev_max.bottom = n;
+			if (p->vertical_plotting) {
+				if (p->bnd_prev_max.bottom < n) {
+					p->bnd_prev_max.bottom = n;
+				}
 			}
 		}
 
@@ -530,8 +531,10 @@ void __paint_line(struct plot *p, const struct lgroup *lg,
 		}
 
 		/* horizontal plotting need update bottom boundary size */
-		if (!p->vertical_plotting && p->bnd_prev_max.left < nc) {
-			p->bnd_prev_max.left = nc;
+		if (!p->vertical_plotting) {
+			if (p->bnd_prev_max.left < nc) {
+				p->bnd_prev_max.left = nc;
+			}
 		}
 
 		attron(color);
