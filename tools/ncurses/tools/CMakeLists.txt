@@ -25,6 +25,7 @@ set(SRC
   ram.c
   scatter.c
   stdin.c
+  stdin-fmt.c
   stdin-scatter.c
   utils.c
   value.c
