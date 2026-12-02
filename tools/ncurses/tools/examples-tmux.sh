@@ -288,7 +288,7 @@ run_examples() {
 		echo "# Name: ${example_name}"
 		echo "# Type: ${example_type}"
 		echo "# Dir: ${example_dir}"
-		echo "# plotcake: ${PLOTCAKE}"
+		echo "# plotcake: ${PLOTCAKE}, $(${PLOTCAKE} --version | awk '{print $2}')"
 
 		if [[ -f ${conf} ]]; then
 			echo "# Conf: ${conf}"
@@ -297,6 +297,9 @@ run_examples() {
 
 		tmux_width=${TMUX_WIDTH:-50}
 		tmux_heigh=${TMUX_HEIGH:-30}
+
+		local sleep_new=${SLEEP_NEW:-0.3}
+		local sleep_keys=${SLEEP_KEYS:-0.1}
 
 		if [[ -z ${update_examples} ]] && [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
@@ -307,17 +310,19 @@ run_examples() {
 		echo "# program: ${prog_plotcake}"
 		echo "# Width: ${tmux_width}"
 		echo "# Heigh: ${tmux_heigh}"
+		echo "# SleepNew: ${sleep_new} seconds"
+		echo "# SleepKeys: ${sleep_keys} seconds"
 		echo "# SEND_KEYS: ( ${SEND_KEYS[@]} )"
 
 		rm -f ${run_log}
 
 		new_session
-		sleep 0.3
+		sleep ${sleep_new}
 		capture_pane | tee --append ${run_log}
 		for key in ${SEND_KEYS[@]}
 		do
 			send_keys ${key}
-			sleep 0.1
+			sleep ${sleep_keys}
 			capture_pane | tee --append ${run_log}
 		done
 		sleep 0.1
@@ -344,6 +349,8 @@ run_examples() {
 
 		TMUX_WIDTH=
 		TMUX_HEIGH=
+		SLEEP_NEW=
+		SLEEP_KEYS=
 		SEND_KEYS=()
 	done
 }
