@@ -288,6 +288,7 @@ run_examples() {
 		echo "# program: ${prog_plotcake}"
 		echo "# Width: ${tmux_width}"
 		echo "# Heigh: ${tmux_heigh}"
+		echo "# SEND_KEYS: ( ${SEND_KEYS[@]} )"
 
 		rm -f ${run_log}
 
