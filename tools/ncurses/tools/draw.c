@@ -24,8 +24,8 @@
 	static void unicode_##Handle##_dot_vertical(                            \
 		const struct plot *p, WINDOW *win, int y, int x, int n)         \
 	{                                                                       \
-		cchar_t wch_vline = WCH(utf16);                                 \
-		mvwvline_set(win, y, x, &wch_vline, n);                         \
+		cchar_t wch = WCH(utf16);                                       \
+		mvwvline_set(win, y, x, &wch, n);                               \
 	}                                                                       \
                                                                                 \
 	static void unicode_##Handle##_dot_horizon(                             \
@@ -140,31 +140,31 @@ static void unicode_point(const struct plot *p, WINDOW *win, int y, int x)
 static void unicode_bold_vertical(const struct plot *p, WINDOW *win, int y,
 				  int x, int n)
 {
-	cchar_t wch_vline = WCH(U2503_AW);
-	mvwvline_set(win, y, x, &wch_vline, n);
+	cchar_t wch = WCH(U2503_AW);
+	mvwvline_set(win, y, x, &wch, n);
 }
 
 static void unicode_vertical(const struct plot *p, WINDOW *win, int y, int x,
 			     int n)
 {
-	cchar_t wch_vline = WCH(U2502_AW);
-	mvwvline_set(win, y, x, &wch_vline, n);
+	cchar_t wch = WCH(U2502_AW);
+	mvwvline_set(win, y, x, &wch, n);
 }
 
 static void unicode_bold_vertical_dashed_line(const struct plot *p, WINDOW *win,
 					      int y, int x, int n)
 {
-	cchar_t wch_vline = WCH(U2503_AW);
+	cchar_t wch = WCH(U2503_AW);
 	for (int i = 0; i < n; i += 2)
-		mvwvline_set(win, y + i, x, &wch_vline, 1);
+		mvwvline_set(win, y + i, x, &wch, 1);
 }
 
 static void unicode_vertical_dashed_line(const struct plot *p, WINDOW *win,
 					 int y, int x, int n)
 {
-	cchar_t wch_vline = WCH(U2502_AW);
+	cchar_t wch = WCH(U2502_AW);
 	for (int i = 0; i < n; i += 2)
-		mvwvline_set(win, y + i, x, &wch_vline, 1);
+		mvwvline_set(win, y + i, x, &wch, 1);
 }
 
 static void unicode_bold_ulcorner(const struct plot *p, WINDOW *win, int y,
@@ -221,8 +221,8 @@ static void unicode_boldbold_horizon(const struct plot *p, WINDOW *win, int y,
 static void unicode_boldbold_vertical(const struct plot *p, WINDOW *win, int y,
 				      int x, int n)
 {
-	cchar_t wch_vline = WCH(U2588_AW);
-	mvwvline_set(win, y, x, &wch_vline, n);
+	cchar_t wch = WCH(U2588_AW);
+	mvwvline_set(win, y, x, &wch, n);
 }
 
 static void unicode_boldbold_corner1(const struct plot *p, WINDOW *win, int y,
@@ -234,15 +234,19 @@ static void unicode_boldbold_corner1(const struct plot *p, WINDOW *win, int y,
 static void unicode_boldbold_corner2(const struct plot *p, WINDOW *win, int y,
 				     int x)
 {
-	cchar_t wch_vline = WCH(U2588_AW);
-	mvwvline_set(win, y, x, &wch_vline, 1);
+	cchar_t wch = WCH(U2588_AW);
+	mvwvline_set(win, y, x, &wch, 1);
 }
 
 static void unicode_area_chart_horizon(const struct plot *p, WINDOW *win, int y,
 				       int x, int n)
 {
-	cchar_t wch_vline = WCH(U2588_AW);
+	cchar_t wch = WCH(U2588_AW);
 	int _nx, ny;
+
+	if (p->vertical_plotting) {
+		return;
+	}
 
 	/**
 	 * If it is not the main window, the length should correspond to the
@@ -256,7 +260,32 @@ static void unicode_area_chart_horizon(const struct plot *p, WINDOW *win, int y,
 		ny = p->bnd.top + p->plotheight - y;
 
 	for (int ix = 0; ix < n; ix++)
-		mvwvline_set(win, y, x + ix, &wch_vline, ny);
+		mvwvline_set(win, y, x + ix, &wch, ny);
+}
+
+static void unicode_area_chart_vertical(const struct plot *p, WINDOW *win,
+					int y, int x, int n)
+{
+	cchar_t wch = WCH(U2588_AW);
+	int nx, _ny;
+
+	if (!p->vertical_plotting) {
+		return;
+	}
+
+	/**
+	 * If it is not the main window, the length should correspond to the
+	 * size of 'win' rather than the size of the plot.
+	 */
+	if (p->win != win) {
+		getmaxyx(win, _ny, nx);
+		nx -= x + 1;
+		(void)_ny;
+	} else
+		nx = x - p->bnd.bottom - 1;
+
+	for (int iy = 0; iy < n; iy++)
+		mvwhline_set(win, y + iy, p->bnd.bottom + 1, &wch, nx);
 }
 
 /**
@@ -400,8 +429,7 @@ static const struct draw_operations unicode_line_dashed_draw_ops = {
 static const struct draw_operations unicode_area_chart_ops = {
 	.name = "unicode-area-chart",
 	.horizon = unicode_area_chart_horizon,
-	/* TODO: vertical plotting */
-	.vertical = nothing_v,
+	.vertical = unicode_area_chart_vertical,
 	.ulcorner = nothing,
 	.llcorner = nothing,
 	.urcorner = nothing,
