@@ -218,7 +218,7 @@ static inline int set_plot_axis_curve_type(struct plot *p,
 		p->axis_curve_type = d;
 		break;
 	default:
-		fprintf(stderr, "plot not support '%s'\n",
+		fprintf(stderr, "plot axis not support '%s'\n",
 			draw_ops_type2name(d));
 		return -EINVAL;
 	}
