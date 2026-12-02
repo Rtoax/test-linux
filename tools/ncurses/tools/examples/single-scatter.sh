@@ -4,7 +4,7 @@ readonly name=$(basename ${0})
 declare -a args
 declare is_vertical
 
-if [[ ${name} == single-scatter-vertical.sh ]]; then
+if [[ ${name} =~ vertical ]]; then
 	args+=( --vertical-plotting )
 	is_vertical=ON
 fi
