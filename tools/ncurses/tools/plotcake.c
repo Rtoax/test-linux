@@ -493,6 +493,7 @@ static int key_handler(long fd, void *arg)
 			plot->kb->cnt.v++;
 			verbose = !verbose;
 			plot->debug = verbose;
+			plot->switch_debug = true;
 			a->redraw = true;
 			break;
 		case 'r': /* reset plot */

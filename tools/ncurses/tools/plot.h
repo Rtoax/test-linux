@@ -28,7 +28,7 @@ struct plot {
 	char label_x[64];
 	char label_y[64];
 
-	bool debug;
+	bool debug, switch_debug;
 	bool show_loads;
 	bool show_footer;
 

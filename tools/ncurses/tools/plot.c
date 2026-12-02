@@ -23,8 +23,11 @@
 static const char *verstring = GIT_REPO " " MY_VERSION;
 
 static int __paint_help_win(struct plot *p, bool init);
-static int __paint_legends_win(struct plot *p, bool init);
+static int __paint_legends_win(struct plot *p, bool init, bool reset);
 static int __paint_warning_win(struct plot *p, bool init, bool reset);
+
+static int restart_warning_dialog_timer(struct plot *p);
+static int restart_legends_dialog_timer(struct plot *p);
 
 static int win_dialog_timer_timeout_handler(long fd, int *reset_fd,
 					    struct plot *p, struct dialog *d);
@@ -592,13 +595,23 @@ static void __plot_redraw(struct plot *p)
 	if (p->kb->current_key != 0)
 		exec_key_handler(p->kb, p->kb->current_key);
 
+	/**
+	 * When the debug mode changes, we need to reset some things.
+	 */
+	if (p->switch_debug) {
+		if (p->legends_timerfd != -1) {
+			restart_legends_dialog_timer(p);
+			__paint_legends_win(p, false, true);
+		}
+	}
+
 	__paint_plot(p);
 
 	/**
 	 * Paint the pop dialog window after curves.
 	 */
 	__paint_help_win(p, false);
-	__paint_legends_win(p, false);
+	__paint_legends_win(p, false, false);
 	__paint_warning_win(p, false, false);
 }
 
@@ -626,6 +639,7 @@ void plot_redraw(struct plot *p)
 	/* do some reset */
 	plot_update_size(p, false);
 	p->kb->current_key = 0;
+	p->switch_debug = false;
 }
 
 static const char *key_helps[] = {
@@ -694,12 +708,15 @@ static int __paint_help_win(struct plot *p, bool init)
 }
 
 /**
- * @return: return 0, 1, 2 if success, 0: without drawing, 1: create window,
- *          2: not create window.
+ * @return: return 0, 1, 2, 3 if success:
+ *          0: without drawing
+ *          1: create window
+ *          2: not create WINDOW
+ *          3: reset the WINDOW
  *
  * @max_legend_len: only shows legend draw_ops in debug mode.
  */
-static int __paint_legends_win(struct plot *p, bool init)
+static int __paint_legends_win(struct plot *p, bool init, bool reset)
 {
 	int ret = 0, i, nline = 0, h, w;
 	int max_name_len = 0, max_legend_len = 0;
@@ -710,7 +727,7 @@ static int __paint_legends_win(struct plot *p, bool init)
 	 * If no initialization flag is specified and the window is null, the
 	 * drawing process is skipped.
 	 */
-	if (!init && !win)
+	if (!init && !win && !reset)
 		return 0;
 
 #define TITLE_LINES "[ LINES ]"
@@ -766,7 +783,14 @@ static int __paint_legends_win(struct plot *p, bool init)
 		    (max_name_len + max_legend_len + ndraw) / 2;
 	}
 
-	if (init && win) {
+	if (reset && win) {
+		erase_dialog(&p->legends);
+		del_dialog(&p->legends);
+		win = newwin(nline + 2,
+			     max_name_len + max_legend_len + ndraw + 3, h, w);
+		new_dialog(&p->legends, win);
+		ret = 3;
+	} else if (init && win) {
 		ret = 2;
 	} else if (init && !win) {
 		/**
@@ -1113,7 +1137,7 @@ static int key_l_handler(int key, void *arg)
 {
 	struct plot *p = arg;
 	restart_legends_dialog_timer(p);
-	__paint_legends_win(p, true);
+	__paint_legends_win(p, true, false);
 	return 0;
 }
 
