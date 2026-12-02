@@ -13,19 +13,14 @@ if [[ ${name} =~ vertical ]]; then
 	is_vertical=ON
 fi
 
-if [[ ${name} =~ unicode-bold-line ]]; then
-	args+=( --draw unicode-bold-line --draw unicode-bold-line )
-elif [[ ${name} =~ unicode-bold-dashed ]]; then
-	args+=( --draw unicode-bold-dashed )
-	args+=( --draw unicode-bold-dashed )
-else
-	args+=( --axis-curve-type utf8-line )
-	args+=( --draw utf8-line --draw utf8-line )
-fi
+args+=( --axis-curve-type utf8-line )
+args+=( --draw utf8-line )
+args+=( --draw utf8-line )
+args+=( --draw utf8-line )
 
 for i in $(seq -10 1 10) $(seq 10 -1 -10)
 do
-	echo $i $(($i + 10))
+	echo $i $(($i + 10)) $(($i + 20))
 	sleep 0.0001
 done | ${PLOTCAKE} \
 	--title "Multi Line${is_vertical:+ Vertical}" \
