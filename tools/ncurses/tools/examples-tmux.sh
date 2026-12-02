@@ -298,7 +298,8 @@ run_examples() {
 		tmux_width=${TMUX_WIDTH:-50}
 		tmux_heigh=${TMUX_HEIGH:-30}
 
-		local sleep_new=${SLEEP_NEW:-0.3}
+		# Give enough time to finish draw.
+		local sleep_new=${SLEEP_NEW:-0.4}
 		local sleep_keys=${SLEEP_KEYS:-0.1}
 
 		if [[ -z ${update_examples} ]] && [[ ! -f ${expect_log} ]]; then
