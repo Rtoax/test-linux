@@ -1,4 +1,4 @@
-       Value          stdin
+       Value    Dialog Help&Legend
        ^
 3.000  |                                   -line2
        |
@@ -18,7 +18,7 @@
                                             Idx
 
 
-       Value          stdin
+       Value    Dialog Help&Legend
        ^
 3.000  |                                   -line2
        |

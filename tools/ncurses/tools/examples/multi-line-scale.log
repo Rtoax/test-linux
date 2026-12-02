@@ -1,4 +1,4 @@
-       Value          stdin
+       Value        Multi Line
        ^
 20.000 |              +-+
 19.000 |             ++ ++
@@ -28,7 +28,7 @@
              11        21        31        41dx
 
 
-       Value          stdin
+       Value        Multi Line
        ^
 20.000 |                         ++
 19.000 |                         |++
@@ -58,7 +58,7 @@
                         2         22        Idx
 
 
-       Value          stdin
+       Value        Multi Line
        ^
 20.000 |                             ++
        |                             ||
@@ -88,7 +88,7 @@
                                3         33 Idx
 
 
-       Value          stdin
+       Value        Multi Line
        ^
 20.000 |                         ++
 19.000 |                         |++
@@ -118,7 +118,7 @@
                         2         22        Idx
 
 
-       Value          stdin
+       Value        Multi Line
        ^
 20.000 |              +-+
 19.000 |             ++ ++

@@ -5,6 +5,7 @@ do
 	echo "($i,$i)"
 	sleep 0.0001
 done | ${PLOTCAKE} \
+	--title "Single Scatter" \
 	--axis-curve-type utf8-line --draw utf8-line \
 	--disable-show-loads \
 	--disable-show-footer

@@ -37,7 +37,8 @@ readonly STDIN_DATA_FMTS=(
 skip_cleanup=
 declare -a sent_keys
 enable_run_examples=
-run_examples_filter=
+filter_examples=
+update_examples=
 enable_verbose_mode=
 
 readonly MYDIR=$(dirname $(realpath $0))
@@ -59,6 +60,7 @@ ${BOLD}OPTIONS${RST}
     --skip-cleanup                skip cleanup
     --run-examples                run examples
     --filter-examples [PATTERN]   filter-in examples for --run-examples
+    --update-examples             update examples logs
     -h, --help                    show this information
     -v, --verbose                 enable verbose mode
 "
@@ -75,6 +77,7 @@ OPTS=$(getopt --options hv \
 		--long skip-cleanup \
 		--long run-examples \
 		--long filter-examples: \
+		--long update-examples \
 		--name plotcake-examples-tmux -- "$@")
 
 eval set -- "$OPTS"
@@ -113,8 +116,12 @@ while true; do
 		;;
 	--filter-examples)
 		shift
-		run_examples_filter=${1}
+		filter_examples=${1}
 		shift
+		;;
+	--update-examples)
+		shift
+		update_examples=ON
 		;;
 	-h | --help)
 		shift
@@ -260,8 +267,8 @@ run_examples() {
 		local conf=${script%.*}.conf
 		local run_log=${example_dir}/.${example_name}.run.log
 
-		if [[ ${run_examples_filter} ]]; then
-			local filter=$(echo ${example_name} | grep -E "${run_examples_filter}")
+		if [[ ${filter_examples} ]]; then
+			local filter=$(echo ${example_name} | grep -E "${filter_examples}")
 			if [[ -z "${filter}" ]]; then
 				echo "SKIP: ${example_name}"
 				continue
@@ -305,7 +312,15 @@ run_examples() {
 		sleep 0.1
 		echo "---------------------------------------------------------"
 		echo -e "\033[31m"
-		diff -up ${expect_log} ${run_log}
+		diff -up ${expect_log} ${run_log} || {
+			# Update the examples logs
+			if [[ ${update_examples} ]]; then
+				cp ${run_log} ${expect_log}
+			else
+				echo -e "\033[m"
+				exit 1
+			fi
+		}
 		echo -e "\033[m"
 		kill_session
 
