@@ -259,8 +259,11 @@ run_examples() {
 			fi
 		fi
 
-		echo "#########################################################${expect_log}"
+		echo "#########################################################"
+		echo "# Name: ${example_name}"
+
 		if [[ -f ${conf} ]]; then
+			echo "# Conf: ${conf}"
 			source ${conf}
 		fi
 
@@ -270,6 +273,8 @@ run_examples() {
 		if [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
 		fi
+		echo "# Width: ${tmux_width}"
+		echo "# Heigh: ${tmux_heigh}"
 
 		rm -f ${run_log}
 
