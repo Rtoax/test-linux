@@ -1087,13 +1087,8 @@ static int key_h_handler(int key, void *arg)
 	return 0;
 }
 
-/**
- * Press key 'l', display the label for each line.
- */
-static int key_l_handler(int key, void *arg)
+static int restart_legends_dialog_timer(struct plot *p)
 {
-	struct plot *p = arg;
-	__paint_legends_win(p, true);
 	if (p->legends_timerfd != -1) {
 		plotcake_poll_del_fd(p->legends_timerfd);
 		if (find_id_handler(NULL, p->legends_timerfd)) {
@@ -1108,6 +1103,17 @@ static int key_l_handler(int key, void *arg)
 		    win_dialog_legends_timer_timeout_handler, p);
 	dialog_del_from_window(p, &p->legends);
 	dialog_add_to_window(p, &p->legends);
+	return 0;
+}
+
+/**
+ * Press key 'l', display the label for each line.
+ */
+static int key_l_handler(int key, void *arg)
+{
+	struct plot *p = arg;
+	restart_legends_dialog_timer(p);
+	__paint_legends_win(p, true);
 	return 0;
 }
 
