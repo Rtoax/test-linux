@@ -20,7 +20,7 @@ args+=( --draw utf8-line )
 
 for i in $(seq -10 1 10) $(seq 10 -1 -10)
 do
-	echo $i $(($i + 10)) $(($i + 20))
+	echo $i $(($i + 10)) 5
 	sleep 0.0001
 done | ${PLOTCAKE} \
 	--title "Multi Line${is_vertical:+ Vertical}" \
