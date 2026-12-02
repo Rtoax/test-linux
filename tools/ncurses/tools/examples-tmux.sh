@@ -29,6 +29,7 @@ readonly STDIN_DATA_FMTS=(
 skip_cleanup=
 declare -a sent_keys
 enable_run_examples=
+run_examples_filter=
 enable_verbose_mode=
 
 readonly MYDIR=$(dirname $(realpath $0))
@@ -49,6 +50,7 @@ ${BOLD}OPTIONS${RST}
     --stdin-data-format [FORMAT]  test stdint data format: '${STDIN_DATA_FMTS[@]}'
     --skip-cleanup                skip cleanup
     --run-examples                run examples
+    --filter-examples [PATTERN]   filter-in examples for --run-examples
     -h, --help                    show this information
     -v, --verbose                 enable verbose mode
 "
@@ -64,6 +66,7 @@ OPTS=$(getopt --options hv \
 		--long stdin-data-format: \
 		--long skip-cleanup \
 		--long run-examples \
+		--long filter-examples: \
 		--name plotcake-examples-tmux -- "$@")
 
 eval set -- "$OPTS"
@@ -99,6 +102,11 @@ while true; do
 	--run-examples)
 		shift
 		enable_run_examples=ON
+		;;
+	--filter-examples)
+		shift
+		run_examples_filter=${1}
+		shift
 		;;
 	-h | --help)
 		shift
@@ -238,9 +246,18 @@ run_examples() {
 	tmux_session="plotcake-test-examples"
 	for script in ${scripts[@]}
 	do
+		local example_name="$(basename ${script%.*})"
 		local expect_log=${script%.*}.log
 		local conf=${script%.*}.conf
 		local run_log=${script%.*}.run.log
+
+		if [[ ${run_examples_filter} ]]; then
+			local filter=$(echo ${example_name} | grep -E "${run_examples_filter}")
+			if [[ -z "${filter}" ]]; then
+				echo "SKIP: ${example_name}"
+				continue
+			fi
+		fi
 
 		echo "#########################################################${expect_log}"
 		if [[ -f ${conf} ]]; then
