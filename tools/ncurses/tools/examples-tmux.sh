@@ -255,9 +255,10 @@ run_examples() {
 	for script in ${scripts[@]}
 	do
 		local example_name="$(basename ${script%.*})"
+		local example_dir="$(dirname ${script})"
 		local expect_log=${script%.*}.log
 		local conf=${script%.*}.conf
-		local run_log=${script%.*}.run.log
+		local run_log=${example_dir}/.${example_name}.run.log
 
 		if [[ ${run_examples_filter} ]]; then
 			local filter=$(echo ${example_name} | grep -E "${run_examples_filter}")
