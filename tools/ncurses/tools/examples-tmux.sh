@@ -166,12 +166,10 @@ is_line() {
 	return 1
 }
 
-# Some tmux version has BUG, which make new_session() -x,-y not works. thus, we
-# need resize window by hand.
-# Such as:
-# 1. CentOS Stream9 tmux 3.2a
+# $1: x,width
+# $2: y,heigh
 resize_window() {
-	tmux resize-window -t ${tmux_session} -x ${tmux_width} -y ${tmux_heigh}
+	tmux resize-window -t ${tmux_session} -x ${1} -y ${2}
 }
 
 # env PLOTCAKE
@@ -179,7 +177,7 @@ new_session() {
 	NCURSES_NO_HARD_TABS=1 PLOTCAKE="${PLOTCAKE}" \
 		tmux new-session -d -s ${tmux_session} \
 			-x ${tmux_width} -y ${tmux_heigh}
-	resize_window
+	resize_window ${tmux_width} ${tmux_heigh}
 
 	tmux send-keys -t ${tmux_session} "clear" Enter
 
@@ -298,9 +296,17 @@ run_examples() {
 		tmux_width=${TMUX_WIDTH:-50}
 		tmux_heigh=${TMUX_HEIGH:-30}
 
+		local resize_cols=( ${RESIZE_COLS[@]} )
+		local resize_rows=( ${RESIZE_ROWS[@]} )
+
+		if [[ ${#resize_cols[@]} -ne ${#resize_rows[@]} ]]; then
+			error "Number of window resize cols and rows are not matched!"
+		fi
+
 		# Give enough time to finish draw.
 		local sleep_new=${SLEEP_NEW:-0.4}
 		local sleep_keys=${SLEEP_KEYS:-0.1}
+		local sleep_resize=${SLEEP_RESIZE:-0.1}
 
 		if [[ -z ${update_examples} ]] && [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
@@ -311,8 +317,11 @@ run_examples() {
 		echo "# program: ${prog_plotcake}"
 		echo "# Width: ${tmux_width}"
 		echo "# Heigh: ${tmux_heigh}"
+		echo "# ResizeCols: ${resize_cols[@]}"
+		echo "# ResizeRows: ${resize_rows[@]}"
 		echo "# SleepNew: ${sleep_new} seconds"
 		echo "# SleepKeys: ${sleep_keys} seconds"
+		echo "# SleepResize: ${sleep_resize} seconds"
 		echo "# SEND_KEYS: ( ${SEND_KEYS[@]} )"
 
 		rm -f ${run_log}
@@ -321,12 +330,24 @@ run_examples() {
 		new_session
 		sleep ${sleep_new}
 		capture_pane | tee --append ${run_log}
+
 		for key in ${SEND_KEYS[@]}
 		do
 			send_keys ${key}
 			sleep ${sleep_keys}
 			capture_pane | tee --append ${run_log}
+
 		done
+
+		for ((i=0;i<${#resize_cols[@]};i++))
+		do
+			local col=${resize_cols[$i]}
+			local row=${resize_rows[$i]}
+			resize_window ${col} ${row}
+			sleep ${sleep_resize}
+			capture_pane | tee --append ${run_log}
+		done
+
 		sleep 0.1
 		echo "---------------------------------------------------------"
 		echo -e "\033[31m"
@@ -351,8 +372,11 @@ run_examples() {
 
 		TMUX_WIDTH=
 		TMUX_HEIGH=
+		RESIZE_COLS=()
+		RESIZE_ROWS=()
 		SLEEP_NEW=
 		SLEEP_KEYS=
+		SLEEP_RESIZE=
 		SEND_KEYS=()
 	done
 }
