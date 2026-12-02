@@ -1,5 +1,12 @@
 #!/bin/bash
 set -e
+readonly name=$(basename ${0})
+declare -a args
+
+if [[ ${name} == single-line-vertical.sh ]]; then
+	args+=( --vertical-plotting )
+fi
+
 for i in $(seq -10 1 10) $(seq 10 -1 -10)
 do
 	echo $i
@@ -8,4 +15,5 @@ done | ${PLOTCAKE} \
 	--axis-curve-type utf8-line --draw utf8-line \
 	--x-index \
 	--disable-show-loads \
-	--disable-show-footer
+	--disable-show-footer \
+	${args[@]}
