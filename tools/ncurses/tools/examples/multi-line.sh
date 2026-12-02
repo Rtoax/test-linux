@@ -11,8 +11,12 @@ fi
 
 if [[ ${name} =~ unicode-bold-line ]]; then
 	args+=( --draw unicode-bold-line --draw unicode-bold-line )
+elif [[ ${name} =~ unicode-bold-dashed ]]; then
+	args+=( --draw unicode-bold-dashed )
+	args+=( --draw unicode-bold-dashed )
 else
-	args+=( --axis-curve-type utf8-line --draw utf8-line --draw utf8-line )
+	args+=( --axis-curve-type utf8-line )
+	args+=( --draw utf8-line --draw utf8-line )
 fi
 
 for i in $(seq -10 1 10) $(seq 10 -1 -10)

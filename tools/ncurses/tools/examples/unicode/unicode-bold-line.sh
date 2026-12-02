@@ -1,1 +1,73 @@
-../multi-line.sh
+#!/bin/bash
+set -e
+readonly name=$(basename ${0})
+declare -a args
+declare is_vertical=
+
+if [[ ${name} =~ vertical ]]; then
+	args+=( --vertical-plotting )
+	is_vertical=ON
+fi
+
+if [[ ${name} =~ unicode-bold-line ]]; then
+	args+=( --draw unicode-bold-line --draw unicode-bold-line )
+elif [[ ${name} =~ unicode-bold-dashed ]]; then
+	args+=( --draw unicode-bold-dashed )
+	args+=( --draw unicode-bold-dashed )
+elif [[ ${name} =~ unicode-boldbold-line ]]; then
+	args+=( --draw unicode-boldbold-line )
+	args+=( --draw unicode-boldbold-line )
+elif [[ ${name} =~ unicode-thin-line ]]; then
+	args+=( --draw unicode-thin-line )
+	args+=( --draw unicode-thin-line )
+elif [[ ${name} =~ unicode-thin-dashed ]]; then
+	args+=( --draw unicode-thin-dashed )
+	args+=( --draw unicode-thin-dashed )
+elif [[ ${name} =~ unicode-area-chart ]]; then
+	args+=( --draw unicode-area-chart )
+	args+=( --draw unicode-area-chart )
+elif [[ ${name} =~ unicode-heart-dot ]]; then
+	args+=( --draw unicode-heart-dot )
+	args+=( --draw unicode-heart-dot )
+elif [[ ${name} =~ unicode-star-dot ]]; then
+	args+=( --draw unicode-star-dot )
+	args+=( --draw unicode-star-dot )
+elif [[ ${name} =~ unicode-small-square-dot ]]; then
+	args+=( --draw unicode-small-square-dot )
+	args+=( --draw unicode-small-square-dot )
+elif [[ ${name} =~ unicode-white-small-square-dot ]]; then
+	args+=( --draw unicode-white-small-square-dot )
+	args+=( --draw unicode-white-small-square-dot )
+elif [[ ${name} =~ unicode-square-dot ]]; then
+	args+=( --draw unicode-square-dot )
+	args+=( --draw unicode-square-dot )
+elif [[ ${name} =~ unicode-white-square-dot ]]; then
+	args+=( --draw unicode-white-square-dot )
+	args+=( --draw unicode-white-square-dot )
+elif [[ ${name} =~ unicode-triangle-dot ]]; then
+	args+=( --draw unicode-triangle-dot )
+	args+=( --draw unicode-triangle-dot )
+elif [[ ${name} =~ unicode-white-triangle-dot ]]; then
+	args+=( --draw unicode-white-triangle-dot )
+	args+=( --draw unicode-white-triangle-dot )
+elif [[ ${name} =~ unicode-small-triangle-dot ]]; then
+	args+=( --draw unicode-small-triangle-dot )
+	args+=( --draw unicode-small-triangle-dot )
+elif [[ ${name} =~ unicode-white-small-triangle-dot ]]; then
+	args+=( --draw unicode-white-small-triangle-dot )
+	args+=( --draw unicode-white-small-triangle-dot )
+else
+	echo >&2 "ERROR: could not parse '${name}'"
+	exit 1
+fi
+
+for i in $(seq -10 1 10) $(seq 10 -1 -10)
+do
+	echo $i $(($i + 10))
+	sleep 0.0001
+done | ${PLOTCAKE} \
+	--title "Multi Line${is_vertical:+ Vertical}" \
+	--x-index \
+	--disable-show-loads \
+	--disable-show-footer \
+	${args[@]}
