@@ -5,6 +5,14 @@
 #
 # Depends: tmux
 #
+# Envs:
+#
+# - NCURSES_NO_HARD_TABS=1
+#
+#   To prevent misaligned output when using `tmux capture-pane` which can occur
+#   because ncurses may replace spaces with tab characters—we disable this
+#   behavior via an environment variable.
+#
 set -e
 
 title="This is Title"
@@ -161,7 +169,7 @@ resize_window() {
 
 # env PLOTCAKE
 new_session() {
-	PLOTCAKE="${PLOTCAKE}" \
+	NCURSES_NO_HARD_TABS=1 PLOTCAKE="${PLOTCAKE}" \
 		tmux new-session -d -s ${tmux_session} \
 			-x ${tmux_width} -y ${tmux_heigh}
 	resize_window
@@ -188,7 +196,7 @@ send_keys() {
 }
 
 capture_pane() {
-	tmux capture-pane -t ${tmux_session} -p
+	NCURSES_NO_HARD_TABS=1 tmux capture-pane -t ${tmux_session} -p
 }
 
 check_content() {
