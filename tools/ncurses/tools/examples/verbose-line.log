@@ -1,4 +1,34 @@
-       Value          stdin
+       Value    Test Verbose Mode
+       ^
+       |lgroup cnt 1, arg nline 1
+       |stdin: '1#'
+       |
+       |1: line0: 1 1.000000 x(0~0) y(1.000000~1.0
+00000) |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+       |
+1.000  |                                   -line0
+       +------------------------------------1
+                                            1.0
+                                            1.0
+
+       Value    Test Verbose Mode
        ^
        |
        |
@@ -28,7 +58,7 @@
                                             Idx
 
 
-       Value          stdin
+       Value    Test Verbose Mode
        ^
        |lgroup cnt 1, arg nline 1
        |stdin: ''
@@ -57,34 +87,4 @@
        +------------------------------------1
                                             1.0
                                             1.0
-
-       Value          stdin
-       ^
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-       |
-1.000  |                                   -line0
-       +------------------------------------>
-                                            Idx
-
 
