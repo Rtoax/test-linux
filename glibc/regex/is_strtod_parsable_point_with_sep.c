@@ -48,7 +48,7 @@
  * The first TUPLE has no leading separator here; the enclosing RECORD
  * handles leading whitespace.
  */
-#define TUPLE_LIST TUPLE "([[:blank:]]+" TUPLE ")*"
+#define TUPLE_LIST TUPLE "([[:blank:]]*" TUPLE ")*"
 
 /*
  * RECORD:
@@ -103,6 +103,7 @@ int main(void)
 		char *s;
 		int match;
 	} tests[] = {
+		{ "(1,2)(3,4)\n", 1 },
 		{ "(1,2);(3,4)\n", 1 },
 		{ "(1,2) (3,4) (5,6);\n", 1 },
 		{ ";\n", 1 },

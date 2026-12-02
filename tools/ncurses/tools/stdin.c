@@ -13,7 +13,7 @@
 bool is_scatter_plot(const char *buf)
 {
 	static bool scatter = false;
-	bool b = stdin_buf_is_scatter_format(buf);
+	bool b = stdin_line_buff_match_scatter(buf);
 	if (b)
 		scatter = true;
 
@@ -156,7 +156,34 @@ static void __add_dataset(struct lgroup *lg, struct stdin_arg *a, char *buf)
 
 static void __stdin_update_lines(struct lgroup *lg, struct stdin_arg *a)
 {
-	char *buf = strdup(a->line_buff);
+	char *buf = NULL;
+	bool is_scatter = false;
+	struct plot *p = lg->plot;
+
+	if (a->line_buff[0] == '\0') {
+		pc_warning("Read empty string from stdin?!");
+		return;
+	}
+
+	is_scatter = is_scatter_plot(a->line_buff);
+
+	if (stdin_line_buff_match_line(a->line_buff)) {
+		pc_debug("'%s' match stdin line.\n", a->line_buff);
+		if (p->plot_type == PLOT_TYPE_SCATTER) {
+			pc_error(
+				"Got line pattern buff in scatter plotting, '%s'.\n",
+				a->line_buff);
+		}
+	} else if (stdin_line_buff_match_scatter(a->line_buff)) {
+		is_scatter = true;
+		pc_debug("'%s' match stdin scatter.\n", a->line_buff);
+	} else {
+		pc_error("'%s' not match any of stdin pattern.\n",
+			 a->line_buff);
+		return;
+	}
+
+	buf = strdup(a->line_buff);
 
 	if (!buf)
 		return;
@@ -168,7 +195,7 @@ static void __stdin_update_lines(struct lgroup *lg, struct stdin_arg *a)
 	 * scatter plot; FIXME: this may well be the best approach short of a
 	 * full code refactor.
 	 */
-	if (is_scatter_plot(buf)) {
+	if (is_scatter) {
 		stdin_update_scatter(lg, a, buf);
 		goto done;
 	}

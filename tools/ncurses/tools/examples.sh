@@ -14,8 +14,8 @@ readonly LOG=${0}.log
 readonly MYDIR=$(dirname $(realpath $0))
 . ${MYDIR}/tools/lib-plotcake.sh
 
-declare -a args
-declare Interval=0.001
+declare -a common_args stdin_args
+declare Interval=0.01
 declare TMOUT=200ms
 
 __usage__() {
@@ -65,9 +65,11 @@ while true; do
 done
 
 # Pass to plotcake
-args+=( ${@} )
-args=( -t ${TMOUT} --tmout ${TMOUT} )
-args+=( -v --verbose )
+common_args+=( ${@} )
+common_args=( -t ${TMOUT} --tmout ${TMOUT} )
+common_args+=( -v --verbose )
+# Give stdin buffer enough space to avoid truncated
+stdin_args+=( --stdin-buffer-size 4096 )
 
 # plotcake will send SIGINT to every processes in it's group, thus, we just
 # catch SIGINT wo avoid this script execute failed, just for test in Build.mk's
@@ -123,7 +125,7 @@ gen_seq() {
 }
 
 run() {
-	_eval ${PLOTCAKE} ${args[@]} -I 10ms --interval=10ms "${@}"
+	_eval ${PLOTCAKE} ${common_args[@]} -I 10ms --interval=10ms "${@}"
 	plotcake_reset
 }
 
@@ -137,7 +139,8 @@ __stdin_ln() {
 	shift
 	while gen_seq ${SEQ_TYPE} ${NUM}; do
 		sleep ${Interval}
-	done | _eval ${PLOTCAKE} ${args[@]} -o stdin-ln "${@}"
+	done | _eval ${PLOTCAKE} ${common_args[@]} ${stdin_args[@]} \
+		-o stdin-ln "${@}"
 	plotcake_reset
 }
 stdin_ln() {
@@ -157,7 +160,8 @@ __stdin_scatter() {
 	while gen_seq ${SEQ_TYPE} ${NUM} ${x}; do
 		x=$((x + 1))
 		sleep ${Interval}
-	done | _eval ${PLOTCAKE} ${args[@]} -o stdin-sc "${@}"
+	done | _eval ${PLOTCAKE} ${common_args[@]} ${stdin_args[@]} \
+		-o stdin-sc "${@}"
 	plotcake_reset
 }
 stdin_sc() {
@@ -258,7 +262,6 @@ stdin_ln --logarithmic
 stdin_ln --logarithmic10
 stdin_ln --exponential
 stdin_ln --delta
-stdin_ln --stdin-buffer-size 1024
 stdin_ln --enable-stacked-line-chart
 stdin_ln --vertical-plotting
 stdin_ln --black-background
@@ -268,7 +271,7 @@ while true; do
 		seq --separator=' ' 1 1 $i
 		sleep ${Interval}
 	done
-done | ${PLOTCAKE} -o stdin_ln ${args[@]}
+done | ${PLOTCAKE} -o stdin_ln ${common_args[@]}
 # Test file load for each stdin test from above test
 run -f stdin_ln.txt
 if [[ ${SUPPORT_JSON} ]]; then
@@ -278,7 +281,6 @@ fi
 ################################################################################
 # Test stdin scatter
 stdin_sc
-stdin_sc --stdin-buffer-size 1024
 stdin_sc --vertical-plotting
 
 ################################################################################

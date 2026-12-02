@@ -359,13 +359,14 @@ static int update_data_and_check_interval(struct plot *p)
 {
 	static unsigned long last_plot_usecs = 0;
 
-	if (last_plot_usecs == 0)
+	if (last_plot_usecs == 0) {
 		/**
 		 * '- interval_nsecs' means the first data update is required,
 		 * and we don't want the first data update to wait for the
 		 * interval.
 		 */
 		last_plot_usecs = usecs() - interval_nsecs;
+	}
 
 	if ((usecs() - last_plot_usecs) * 1000UL >= interval_nsecs) {
 		plot_update_lines(&plot);
@@ -585,10 +586,10 @@ static int stdinfd_handler(long fd, void *arg)
 	memset(stdin_buffer, 0, stdin_buffer_size);
 	ssize_t cnt = read(fd, stdin_buffer, stdin_buffer_size);
 	if (cnt > 0) {
-		/**
-		 * TODO: regex match stdin buffer format, give warning if check
-		 * failed.
-		 */
+		if (stdin_buffer[0] == '\0') {
+			pc_warning("Stdin read empty string.\n");
+			return 0;
+		}
 		update_data_and_check_interval(plot);
 		a->redraw = true;
 	} else if (cnt == 0) { /* EOF */

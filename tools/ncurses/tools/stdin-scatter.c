@@ -18,13 +18,6 @@ struct double_pair {
 	double x, y;
 };
 
-bool stdin_buf_is_scatter_format(const char *buf)
-{
-	const char *s = stdin_buf_skip_whitespace(buf);
-	/* FIXME: more accurate match */
-	return *s == '(';
-}
-
 static int __add_scatter(struct scatter_plotting *sp, int i)
 {
 	char name[64] = { 0 };
@@ -131,12 +124,12 @@ void stdin_update_scatter(struct lgroup *lg, struct stdin_arg *arg, char *buf)
 {
 	struct plot *p = lg->plot;
 	char *s = stdin_buf_skip_whitespace(buf);
-	static bool is_scatter_plot = false;
+	static bool first_plot = true;
 
 	pc_debug("Scatter parsing: '%s'\n", buf);
 
-	if (!is_scatter_plot) {
-		is_scatter_plot = true;
+	if (first_plot) {
+		first_plot = false;
 		p->plot_type = PLOT_TYPE_SCATTER;
 		reset_legend_queue();
 		reset_draw_ops_queue();

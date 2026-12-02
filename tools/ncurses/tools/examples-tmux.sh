@@ -443,10 +443,10 @@ do
 		data3=( \$(seq --separator=' ' \$j 20 \$((j + 2 * 20))) )
 		case "${stdin_data_format}" in
 		line-separator-newline)
-			echo -e "\${data1[@]}\\n\${data2[@]}\\n\${data3[@]}\\n"
+			echo -en "\${data1[@]}\\n\${data2[@]}\\n\${data3[@]}\\n"
 			;;
 		line-separator-semicolon)
-			echo -e "\${data1[@]};\${data2[@]};\${data3[@]};"
+			echo -en "\${data1[@]};\${data2[@]};\${data3[@]};"
 			;;
 		esac
 		;;
