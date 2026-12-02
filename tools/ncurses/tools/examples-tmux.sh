@@ -269,6 +269,7 @@ run_examples() {
 
 		echo "#########################################################"
 		echo "# Name: ${example_name}"
+		echo "# plotcake: ${PLOTCAKE}"
 
 		if [[ -f ${conf} ]]; then
 			echo "# Conf: ${conf}"
@@ -281,12 +282,15 @@ run_examples() {
 		if [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
 		fi
+
+		prog_plotcake="${script}"
+
+		echo "# program: ${prog_plotcake}"
 		echo "# Width: ${tmux_width}"
 		echo "# Heigh: ${tmux_heigh}"
 
 		rm -f ${run_log}
 
-		prog_plotcake="${script}"
 		new_session
 		sleep 0.3
 		capture_pane | tee --append ${run_log}

@@ -6,7 +6,9 @@ if [[ -z ${PLOTCAKE} ]] && [[ -f ${PLOTCAKE_ROOT}/plotcake ]]; then
 	PLOTCAKE=${PLOTCAKE_ROOT}/plotcake
 fi
 
-[[ -z ${PLOTCAKE} ]] && PLOTCAKE=$(which plotcake 2>/dev/null || true)
+if [[ -z ${PLOTCAKE} ]]; then
+	PLOTCAKE=$(which plotcake 2>/dev/null || true)
+fi
 
 error() {
 	echo >&2 "ERROR: ${@}"
