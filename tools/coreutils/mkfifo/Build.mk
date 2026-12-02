@@ -1,0 +1,1 @@
+prog-y += exec.sh
