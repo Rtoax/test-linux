@@ -255,7 +255,7 @@ check_legends_dialog() {
 
 run_examples() {
 	local EXAMPLES_DIR=${MYDIR}/examples
-	local scripts=( $(ls ${EXAMPLES_DIR}/*.sh) )
+	local scripts=( $(find ${EXAMPLES_DIR} -name '*.sh') )
 	local script key
 
 	tmux_session="plotcake-test-examples"
@@ -263,6 +263,7 @@ run_examples() {
 	do
 		local example_name="$(basename ${script%.*})"
 		local example_dir="$(dirname ${script})"
+		local example_type="$(basename ${example_dir})"
 		local expect_log=${script%.*}.log
 		local conf=${script%.*}.conf
 		local run_log=${example_dir}/.${example_name}.run.log
@@ -275,8 +276,18 @@ run_examples() {
 			fi
 		fi
 
+		if [[ ${example_type} == examples ]]; then
+			example_type=base
+		fi
+
+		if ! [[ " base unicode " =~ " ${example_type} " ]]; then
+			error "Unknown example type '${example_type}'"
+		fi
+
 		echo "#########################################################"
 		echo "# Name: ${example_name}"
+		echo "# Type: ${example_type}"
+		echo "# Dir: ${example_dir}"
 		echo "# plotcake: ${PLOTCAKE}"
 
 		if [[ -f ${conf} ]]; then
