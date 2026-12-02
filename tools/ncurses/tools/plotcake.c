@@ -590,6 +590,7 @@ static int stdinfd_handler(long fd, void *arg)
 			pc_warning("Stdin read empty string.\n");
 			return 0;
 		}
+		pc_debug("stdin read: '%s'\n", stdin_buffer);
 		update_data_and_check_interval(plot);
 		a->redraw = true;
 	} else if (cnt == 0) { /* EOF */
