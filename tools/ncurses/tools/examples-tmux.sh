@@ -303,8 +303,8 @@ run_examples() {
 			error "Number of window resize cols and rows are not matched!"
 		fi
 
-		# Give enough time to finish draw.
-		local sleep_new=${SLEEP_NEW:-0.4}
+		# Give enough time to finish drawing.
+		local sleep_new=${SLEEP_NEW:-0.5}
 		local sleep_keys=${SLEEP_KEYS:-0.1}
 		local sleep_resize=${SLEEP_RESIZE:-0.1}
 
