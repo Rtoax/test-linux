@@ -316,6 +316,7 @@ run_examples() {
 		echo "# SEND_KEYS: ( ${SEND_KEYS[@]} )"
 
 		rm -f ${run_log}
+		#${PLOTCAKE} --version | tee ${run_log}
 
 		new_session
 		sleep ${sleep_new}
