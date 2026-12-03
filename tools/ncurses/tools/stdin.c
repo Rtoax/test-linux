@@ -154,11 +154,12 @@ static void __add_dataset(struct lgroup *lg, struct stdin_arg *a, char *buf)
 	free(values);
 }
 
-static void __stdin_update_lines(struct lgroup *lg, struct stdin_arg *a)
+static void stdin_update_lines(struct lgroup *lg, void *arg)
 {
 	char *buf = NULL;
 	bool is_scatter = false;
 	struct plot *p = lg->plot;
+	struct stdin_arg *a = arg;
 
 	if (a->line_buff[0] == '\0') {
 		pc_warning("Read empty string from stdin?!");
@@ -237,11 +238,6 @@ static void __stdin_update_lines(struct lgroup *lg, struct stdin_arg *a)
 
 done:
 	free(buf);
-}
-
-static void stdin_update_lines(struct lgroup *lg, void *arg)
-{
-	__stdin_update_lines(lg, arg);
 }
 
 void stdin_debug_lines(const struct lgroup *lg, void *arg)

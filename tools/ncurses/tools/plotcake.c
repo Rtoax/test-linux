@@ -850,8 +850,11 @@ int main(int argc, char *argv[])
 
 	/* Read from 'file' instead of line group */
 	if (!file) {
+		bool use_data = stdinfd != -1 || fifofd != -1;
 		plot_create_lines(&plot.__line);
-		plot_update_lines(&plot);
+		if (!use_data) {
+			plot_update_lines(&plot);
+		}
 	}
 	plot_update_size(&plot, true);
 	plot_redraw(&plot);
