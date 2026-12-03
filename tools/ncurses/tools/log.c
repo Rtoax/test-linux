@@ -12,6 +12,10 @@
 void init_syslog(void)
 {
 	setlogmask(LOG_UPTO(LOG_DEBUG));
+	/**
+	 * Show with:
+	 * 1. systemd: $ journalctl -t plotcake -f
+	 */
 	openlog("plotcake", LOG_CONS | LOG_PID | LOG_NDELAY, LOG_LOCAL1);
 }
 

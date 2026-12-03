@@ -93,7 +93,9 @@ const char argp_prog_doc[] = ANSI_BOLD
 	"   $ tmux new-session -d -s plotcake plotcake [options]\n"
 	"   $ tmux attach-session -t plotcake\n"
 	"   $ tmux detach-client -s plotcake " ANSI_RST ANSI_GRAY
-	"# Anther terminal\n" ANSI_RST "\n" ANSI_BOLD "SHORTCUT KEY:\n" ANSI_RST
+	"# Anther terminal\n" ANSI_RST "\n"
+	"# Show logs:\n" ANSI_GREEN "   $ journalctl -t plotcake -f\n" ANSI_RST
+	"\n" ANSI_BOLD "SHORTCUT KEY:\n" ANSI_RST "\n"
 	"\n"
 	"   " KEY_HELP_h "\n"
 	"   " KEY_HELP_l "\n"

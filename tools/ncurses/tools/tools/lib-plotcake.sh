@@ -57,6 +57,8 @@ fi
 readonly SUPPORT_JSON="$(${PLOTCAKE} --help | grep -wo json)"
 readonly IN_DEBUG_MODE="$(${PLOTCAKE} --help | grep -wo 'IN DEBUG MODE')"
 
+# Show with:
+#   $ journalctl -t plotcake -f
 pc_logger() {
 	logger -t "plotcake[$$]" -- "${@}"
 }

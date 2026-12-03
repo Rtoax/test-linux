@@ -206,6 +206,14 @@ $ seq -s ' ' 1 1 10 | tee a.fifo
 .EE
 .\" SRC END
 
+.SS Show logs
+\&
+.\" SRC BEGIN (logs.sh)
+.EX
+$ journalctl -t plotcake -f
+.EE
+.\" SRC END
+
 
 .SH STDIN/FIFO DATA FORMAT
 
