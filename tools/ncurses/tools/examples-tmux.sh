@@ -290,8 +290,7 @@ run_examples() {
 		fi
 
 		echo "#########################################################"
-		echo "# Name: ${example_name}"
-		echo "# Type: ${example_type}"
+		echo "# Name: ${example_type}/${example_name}"
 		echo "# Dir: ${example_dir}"
 		echo "# plotcake: ${PLOTCAKE}, $(${PLOTCAKE} --version | awk '{print $2}')"
 
@@ -394,7 +393,7 @@ run_examples() {
 		echo -e "\033[m"
 		kill_session
 
-		examples_rslt[${example_name}]="SUCCESS"
+		examples_rslt[${example_type}/${example_name}]="SUCCESS"
 
 		TMUX_WIDTH=
 		TMUX_HEIGH=
@@ -411,7 +410,7 @@ run_examples() {
 	echo "#################################################################"
 	for example in ${!examples_rslt[@]}
 	do
-		printf "%-48s %-8s\n" ${example} ${examples_rslt[${example}]}
+		printf "%-64s %-8s\n" ${example} ${examples_rslt[${example}]}
 	done
 }
 
