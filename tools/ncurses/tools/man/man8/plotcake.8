@@ -7,19 +7,19 @@
 plotcake \- Plot curves in linux termimal.
 
 .SH SYNOPSIS
+.TP
 .B 1. Basic
+$ \fBplotcake\fP [\fIOPTION\fP]...
 
-plotcake [\fI\,OPTION\/\fR]...
-
+.TP
 .B 2. Read data from stdin
+$ <\fIstdout serial of numbers\fP> | \fBplotcake\fP [\fIOPTION\fP]...
 
-$ <stdout serial of numbers> | plotcake [\fI\,OPTION\/\fR]...
-
+.TP
 .B 3. Read data from fifo
-
-$ plotcake --fifo FIFOPATH [\fI\,OPTION\/\fR]...
-
-$ <stdout serial of numbers> | tee FIFOPATH
+$ \fBplotcake\fP \fB--fifo\fP \fIFIFOPATH\fP [\fIOPTION\fP]...
+.br
+$ <\fIstdout serial of numbers\fP> | \fBtee\fP \fIFIFOPATH\fP
 
 
 .SH DESCRIPTION
