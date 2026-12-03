@@ -169,11 +169,13 @@ is_line() {
 # $1: x,width
 # $2: y,heigh
 resize_window() {
+	pc_logger "tmux[${tmux_session}]: resize window x=${1} y=${2}"
 	tmux resize-window -t ${tmux_session} -x ${1} -y ${2}
 }
 
 # env PLOTCAKE
 new_session() {
+	pc_logger "tmux: new session ${tmux_session}, prog: ${prog_plotcake}"
 	NCURSES_NO_HARD_TABS=1 PLOTCAKE="${PLOTCAKE}" \
 		tmux new-session -d -s ${tmux_session} \
 			-x ${tmux_width} -y ${tmux_heigh}
@@ -191,6 +193,7 @@ list_sessions() {
 }
 
 kill_session() {
+	pc_logger "tmux: kill session ${tmux_session}"
 	tmux kill-session -t ${tmux_session} 2>/dev/null || true
 }
 
@@ -198,6 +201,7 @@ send_keys() {
 	local key=${1}
 	tmux send-keys -t ${tmux_session} "${key}"
 	sent_keys+=( ${key} )
+	pc_logger "tmux[${tmux_session}]: send key '${key}'"
 }
 
 capture_pane() {
@@ -208,6 +212,8 @@ check_content() {
 	local pattern="${@}"
 	local pane="$(capture_pane)"
 	local match="$(echo -e "${pane}" | grep -oE "${pattern}")"
+
+	pc_logger "tmux[${tmux_session}]: check content: '${pattern}'"
 	if [[ -z "${match}" ]]; then
 		echo -e >&2 "\033[1;31mERROR: pattern '${pattern}' was not matched in:\033[m\n\n'${pane}'"
 		exit 1

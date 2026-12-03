@@ -57,6 +57,10 @@ fi
 readonly SUPPORT_JSON="$(${PLOTCAKE} --help | grep -wo json)"
 readonly IN_DEBUG_MODE="$(${PLOTCAKE} --help | grep -wo 'IN DEBUG MODE')"
 
+pc_logger() {
+	logger -t "plotcake[$$]" -- "${@}"
+}
+
 plotcake_reset()
 {
 	#if which reset 2>&1 >/dev/null; then

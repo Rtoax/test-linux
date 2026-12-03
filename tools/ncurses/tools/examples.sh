@@ -84,6 +84,7 @@ _eval() {
 	echo -e "[${USER}]\033[1;33m$ ${@}\033[m" | tee --append ${LOG}
 	eval "${@}"
 	echo -e "[${USER}]\033[1;32m$ ${@}\033[m" | tee --append ${LOG}
+	pc_logger "RUN: '${@}'"
 }
 
 # $1: type: none rand
