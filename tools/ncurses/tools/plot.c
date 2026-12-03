@@ -932,10 +932,11 @@ void plot_free_warn_logs(struct plot *p)
 	free(p->warn_logs);
 }
 
-static int max_warn_logs_len(const struct plot *p)
+static int max_warn_logs_len(const struct plot *p, int start)
 {
-	int max = 0;
-	for (int i = 0; i < p->warn_num; i++) {
+	int max = 0, _start = start >= 0 ? start : 0;
+
+	for (int i = _start; i < p->warn_num; i++) {
 		int n = strlen(p->warn_logs[i].buf);
 		if (n > max)
 			max = n;
@@ -956,6 +957,8 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 	int start_h, start_w;
 	int win_height, win_width;
 	WINDOW *win = p->warning.win;
+	int skip_nlog;
+	const int lv_width = 7; /* log level has 5 char, 'ERROR: ' */
 
 	/**
 	 * If no initialization flag is specified and the window is null, the
@@ -970,10 +973,10 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		} else {
 			win_height = p->warn_num + 2;
 		}
-		if (max_warn_logs_len(p) + 2 > p->plotheight) {
+		if (max_warn_logs_len(p, 0) + 2 > p->plotheight) {
 			win_width = p->plotheight;
 		} else {
-			win_width = max_warn_logs_len(p) + 2;
+			win_width = max_warn_logs_len(p, 0) + 2;
 		}
 	} else {
 		if (p->warn_num + 2 > p->plotheight) {
@@ -981,10 +984,10 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		} else {
 			win_height = p->warn_num + 2;
 		}
-		if (max_warn_logs_len(p) + 2 > p->plotwidth) {
+		if (max_warn_logs_len(p, 0) + 2 > p->plotwidth) {
 			win_width = p->plotwidth;
 		} else {
-			win_width = max_warn_logs_len(p) + 2;
+			win_width = max_warn_logs_len(p, 0) + 2;
 		}
 	}
 
@@ -996,10 +999,7 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		start_w = p->plotwidth / 2 + p->bnd.left - win_width / 2;
 	}
 
-	/**
-	 * log level has 5 char, 'ERROR: '
-	 */
-	win_width += 7;
+	win_width += lv_width;
 
 	if (reset && win) {
 		erase_dialog(&p->warning);
@@ -1015,22 +1015,22 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		ret = 1;
 	}
 
-	int skip_n = p->warn_num + 2 - win_height;
+	skip_nlog = p->warn_num + 2 - win_height;
 
 	set_win_border(win, p->win_border_type);
 
 #ifdef DEBUG
 	mvwprintw(win, 0, 2, "[ WARN h%dw%ds%d]", win_height, win_width,
-		  skip_n);
+		  skip_nlog);
 #else
 	mvwprintw(win, 0, 2, "[ WARN ]");
 #endif
 	for (int i = 0; i < p->warn_num; i++) {
-		if (i < skip_n)
+		if (i < skip_nlog)
 			continue;
 		int y = i + 1;
-		if (skip_n > 0) {
-			y -= skip_n;
+		if (skip_nlog > 0) {
+			y -= skip_nlog;
 		}
 
 		/* TODO: limit width of logs */
