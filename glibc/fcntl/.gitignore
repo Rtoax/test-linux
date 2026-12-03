@@ -1,2 +1,3 @@
 /*.txt
+/mkfifoat
 /posix_fallocate

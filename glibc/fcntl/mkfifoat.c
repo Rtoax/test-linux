@@ -1,0 +1,1 @@
+../stat/mkfifoat.c
