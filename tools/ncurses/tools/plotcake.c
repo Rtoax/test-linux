@@ -47,6 +47,8 @@
 #include "log.h"
 #include "draw.h"
 #include "legend.h"
+#include "help.h"
+#include "ansi.h"
 
 enum {
 	ARG_LOGARITHMIC = 200,

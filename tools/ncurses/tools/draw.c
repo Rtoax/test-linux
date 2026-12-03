@@ -6,6 +6,7 @@
 #include "config.h"
 #include "plot.h"
 #include "line.h"
+#include "unicode.h"
 
 #define WCH(utf16)                                           \
 	({                                                   \

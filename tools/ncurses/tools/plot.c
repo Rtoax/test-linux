@@ -19,6 +19,8 @@
 #include "log.h"
 #include "stdin.h"
 #include "loadavg.h"
+#include "unicode.h"
+#include "help.h"
 
 static const char *verstring = GIT_REPO " " MY_VERSION;
 
