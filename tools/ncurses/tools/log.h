@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <syslog.h>
 #include "utils.h"
+#include "color.h"
 
 struct warn_log_st {
 	int level;
@@ -26,6 +27,8 @@ struct warn_log_st {
 #define pc_crit(fmt...) pc_log(LOG_CRIT, __FILE__, __func__, __LINE__, fmt)
 #define pc_alert(fmt...) pc_log(LOG_ALERT, __FILE__, __func__, __LINE__, fmt)
 #define pc_emerg(fmt...) pc_log(LOG_EMERG, __FILE__, __func__, __LINE__, fmt)
+
+enum color_enum lv2color(int lv);
 
 void init_syslog(void);
 void close_syslog(void);

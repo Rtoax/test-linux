@@ -9,7 +9,7 @@
 
 static chtype colors[C_MAX] = { 0 };
 
-static enum data_color_enum *data_colors = NULL;
+static enum color_enum *data_colors = NULL;
 static int nr_data_colors = 0;
 static int idx_data_colors = -1;
 
@@ -44,19 +44,19 @@ void init_flavor(bool transparent_bg)
 	}
 }
 
-chtype getflavor(enum data_color_enum color)
+chtype getflavor(enum color_enum color)
 {
 	return colors[color];
 }
 
-int enqueue_data_color(enum data_color_enum c)
+int enqueue_data_color(enum color_enum c)
 {
 	if (c >= C_MAX || c < C_GREEN)
 		return -EINVAL;
 
 	nr_data_colors++;
-	data_colors = (enum data_color_enum *)realloc(
-		data_colors, nr_data_colors * sizeof(enum data_color_enum));
+	data_colors = (enum color_enum *)realloc(
+		data_colors, nr_data_colors * sizeof(enum color_enum));
 	data_colors[nr_data_colors - 1] = c;
 	return 0;
 }
@@ -69,7 +69,7 @@ int get_nr_data_colors(void)
 /**
  * @return: return C_UNKNOWN if not enough.
  */
-enum data_color_enum dequeue_data_color(void)
+enum color_enum dequeue_data_color(void)
 {
 	if (nr_data_colors <= 0 || idx_data_colors >= nr_data_colors)
 		return C_UNKNOWN;
@@ -81,15 +81,15 @@ void reset_data_color_queue(void)
 	idx_data_colors = -1;
 }
 
-enum data_color_enum nextdata_color(enum data_color_enum c)
+enum color_enum nextdata_color(enum color_enum c)
 {
-	enum data_color_enum color = dequeue_data_color();
+	enum color_enum color = dequeue_data_color();
 	if (color != C_UNKNOWN)
 		return color;
 	return c % C_MAX;
 }
 
-const char *color_name(enum data_color_enum e)
+const char *color_name(enum color_enum e)
 {
 	if (e >= 0 && e < C_MAX)
 		return color_names[e];
@@ -107,7 +107,7 @@ int data_color_print_names(FILE *fp)
 /**
  * @return: return C_UNKNOWN if not found.
  */
-enum data_color_enum data_color_name2num(const char *name)
+enum color_enum data_color_name2num(const char *name)
 {
 	for (int i = 0; i < C_MAX; i++)
 		if (!strncasecmp(color_name(i), name, strlen(name)))

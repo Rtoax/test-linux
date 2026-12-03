@@ -1011,7 +1011,6 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 
 	int skip_n = p->warn_num + 2 - win_height;
 
-	wattron(win, getflavor(C_RED));
 	set_win_border(win, p->win_border_type);
 
 #ifdef DEBUG
@@ -1033,12 +1032,10 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 #ifdef DEBUG
 		mvwprintw(win, win_height - 1, 2, "[y=%d,i=%d]", y, i);
 #endif
-		/**
-		 * TODO: add log level
-		 */
+		wattron(win, getflavor(lv2color(log->level)));
 		mvwprintw(win, y, 1, "%s", log->buf);
+		wattroff(win, getflavor(lv2color(log->level)));
 	}
-	wattroff(win, getflavor(C_RED));
 
 	return ret;
 }
