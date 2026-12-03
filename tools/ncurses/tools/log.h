@@ -28,10 +28,11 @@ struct warn_log_st {
 #define pc_alert(fmt...) pc_log(LOG_ALERT, __FILE__, __func__, __LINE__, fmt)
 #define pc_emerg(fmt...) pc_log(LOG_EMERG, __FILE__, __func__, __LINE__, fmt)
 
-enum color_enum lv2color(int lv);
-
 void init_syslog(void);
 void close_syslog(void);
+
+enum color_enum lv2color(int lv);
+const char *lvname(int lv);
 
 __printf(5, 6) void pc_log(int level, const char *file, const char *func,
 			   unsigned long int line, char *fmt, ...);

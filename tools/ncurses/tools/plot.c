@@ -996,6 +996,11 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		start_w = p->plotwidth / 2 + p->bnd.left - win_width / 2;
 	}
 
+	/**
+	 * log level has 5 char, 'ERROR: '
+	 */
+	win_width += 7;
+
 	if (reset && win) {
 		erase_dialog(&p->warning);
 		del_dialog(&p->warning);
@@ -1027,14 +1032,15 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		if (skip_n > 0) {
 			y -= skip_n;
 		}
-		(void)win_width; /* TODO: limit width of logs */
+
+		/* TODO: limit width of logs */
 
 		struct warn_log_st *log = &p->warn_logs[i];
 #ifdef DEBUG
 		mvwprintw(win, win_height - 1, 2, "[y=%d,i=%d]", y, i);
 #endif
 		wattron(win, getflavor(lv2color(log->level)));
-		mvwprintw(win, y, 1, "%s", log->buf);
+		mvwprintw(win, y, 1, "%s: %s", lvname(log->level), log->buf);
 		wattroff(win, getflavor(lv2color(log->level)));
 	}
 

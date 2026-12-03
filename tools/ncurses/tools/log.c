@@ -28,6 +28,30 @@ enum color_enum lv2color(int lv)
 	}
 }
 
+const char *lvname(int lv)
+{
+	switch (lv) {
+	case LOG_EMERG:
+		return "EMERG";
+	case LOG_ALERT:
+		return "ALERT";
+	case LOG_CRIT:
+		return "CRIT ";
+	case LOG_ERR:
+		return "ERROR";
+	case LOG_WARNING:
+		return "WARN ";
+	case LOG_NOTICE:
+		return "NOTIC";
+	case LOG_INFO:
+		return "INFO ";
+	case LOG_DEBUG:
+		return "DEBUG";
+	default:
+		return "?????";
+	}
+}
+
 void init_syslog(void)
 {
 	setlogmask(LOG_UPTO(LOG_DEBUG));

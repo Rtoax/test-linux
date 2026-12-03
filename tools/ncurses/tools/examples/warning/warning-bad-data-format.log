@@ -25,9 +25,9 @@
        |
        |
        |
-       |
-       |
-       |
+       |  +-[ WARN h3w58s0]----------------------------------------+
+       |  |ERROR: 'WrongFormat 1#' not match any of data pattern.  |
+       |  +-[y=1,i=0]----------------------------------------------+
        |
        |
        |
@@ -44,10 +44,10 @@
        |
        |
        |
-       |  +-[ WARN ]----------------------------------------+
-       |  |'WrongFormat 1#' not match any of data pattern.  |
-       |  |'WrongFormat 2#' not match any of data pattern.  |
-       |  +-------------------------------------------------+
+       |  +-[ WARN h4w58s0]----------------------------------------+
+       |  |ERROR: 'WrongFormat 1#' not match any of data pattern.  |
+       |  |ERROR: 'WrongFormat 2#' not match any of data pattern.  |
+       |  +-[y=2,i=1]----------------------------------------------+
        |
        |
        |
