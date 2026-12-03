@@ -20,6 +20,7 @@ server() {
 
 	while IFS= read -r line <&30; do
 		if [[ ${line} == quit ]]; then
+			echo EOFQUIT
 			break;
 		fi
 		printf "%s\n" ${line}
