@@ -11,6 +11,22 @@ and this project adheres to
 
 #### Breaking Changes
 #### Added
+#### Changed
+#### Deprecated
+#### Documentation
+#### Fixed
+#### Linux Kernel
+#### Removed
+#### Security
+#### Scripts
+#### Tools
+#### Template
+
+
+## [v2.4.17] Visa 2026-12-03
+
+#### Breaking Changes
+#### Added
 - glibc/math: add floor.c;
 - glibc: add mkfifoat.c test;
 - glibc/pthread: add non-portable(`_np`) subdir;
