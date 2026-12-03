@@ -9,7 +9,6 @@
 struct warn_log_st {
 	int level;
 	char *buf;
-#define LOG_BUF_SIZE 256
 };
 
 #ifdef DEBUG

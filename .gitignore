@@ -208,9 +208,12 @@ plotcake.txt
 .config.old
 !*.ld.so.conf
 
-# lock file
+# Lock file
 *.pid
 *.lck
+
+# Fifo files
+*.fifo
 
 # Datebase
 *.aof

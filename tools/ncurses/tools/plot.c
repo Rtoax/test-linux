@@ -932,18 +932,6 @@ void plot_free_warn_logs(struct plot *p)
 	free(p->warn_logs);
 }
 
-static int max_warn_logs_len(const struct plot *p, int start)
-{
-	int max = 0, _start = start >= 0 ? start : 0;
-
-	for (int i = _start; i < p->warn_num; i++) {
-		int n = strlen(p->warn_logs[i].buf);
-		if (n > max)
-			max = n;
-	}
-	return max + 2;
-}
-
 /**
  * @return: return 0, 1, 2, 3 if success
  *          0: without drawing
@@ -957,7 +945,7 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 	int start_h, start_w;
 	int win_height, win_width;
 	WINDOW *win = p->warning.win;
-	int skip_nlog;
+	int nlog = 0;
 	const int lv_width = 7; /* log level has 5 char, 'ERROR: ' */
 
 	/**
@@ -968,28 +956,32 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		return 0;
 
 	if (p->vertical_plotting) {
-		if (p->warn_num + 2 > p->plotwidth) {
-			win_height = p->plotwidth;
-		} else {
-			win_height = p->warn_num + 2;
-		}
-		if (max_warn_logs_len(p, 0) + 2 > p->plotheight) {
-			win_width = p->plotheight;
-		} else {
-			win_width = max_warn_logs_len(p, 0) + 2;
-		}
+		win_height = p->plotwidth - 2;
+		win_width = p->plotheight - 2;
 	} else {
-		if (p->warn_num + 2 > p->plotheight) {
-			win_height = p->plotheight;
-		} else {
-			win_height = p->warn_num + 2;
-		}
-		if (max_warn_logs_len(p, 0) + 2 > p->plotwidth) {
-			win_width = p->plotwidth;
-		} else {
-			win_width = max_warn_logs_len(p, 0) + 2;
-		}
+		win_height = p->plotheight - 2;
+		win_width = p->plotwidth - 2;
 	}
+
+	int left_height_space = win_height - 2;
+	for (int i = p->warn_num - 1; i >= 0 && left_height_space > 0; i--) {
+		struct warn_log_st *log = &p->warn_logs[i];
+		int len = strlen(log->buf) + lv_width;
+		int nline = (len + win_width - 3) / (win_width - 2);
+
+		if (left_height_space - nline >= 0) {
+			left_height_space -= nline;
+			nlog++;
+		} else {
+			break;
+		}
+
+		pc_debug(
+			"Warning window: nline %d, nlog %d, len %d, win_width %d\n",
+			nline, nlog, len, win_width);
+	}
+
+	win_height -= left_height_space;
 
 	if (p->vertical_plotting) {
 		start_h = p->plotwidth / 2 + p->bnd.left - win_height / 2;
@@ -998,8 +990,6 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		start_h = p->plotheight / 2 + p->bnd.top - win_height / 2;
 		start_w = p->plotwidth / 2 + p->bnd.left - win_width / 2;
 	}
-
-	win_width += lv_width;
 
 	if (reset && win) {
 		erase_dialog(&p->warning);
@@ -1014,36 +1004,68 @@ static int __paint_warning_win(struct plot *p, bool init, bool reset)
 		new_dialog(&p->warning, win);
 		ret = 1;
 	}
-
-	skip_nlog = p->warn_num + 2 - win_height;
-
 	set_win_border(win, p->win_border_type);
 
 #ifdef DEBUG
-	mvwprintw(win, 0, 2, "[ WARN h%dw%ds%d]", win_height, win_width,
-		  skip_nlog);
+	mvwprintw(win, 0, 2, "[ WARN N%dh%dw%dn%dLHS%d]", p->warn_num,
+		  win_height, win_width, nlog, left_height_space);
 #else
 	mvwprintw(win, 0, 2, "[ WARN ]");
 #endif
-	for (int i = 0; i < p->warn_num; i++) {
-		if (i < skip_nlog)
-			continue;
-		int y = i + 1;
-		if (skip_nlog > 0) {
-			y -= skip_nlog;
+
+	for (int i = p->warn_num - nlog, y = 1; i < p->warn_num; i++) {
+		struct warn_log_st *log = &p->warn_logs[i];
+		const int len = strlen(log->buf) + lv_width;
+		const int first_ln_slen = win_width - 2 - lv_width;
+
+		wattron(win, getflavor(lv2color(log->level)));
+
+		if (len > win_width - 2) {
+			for (int ln = 0;; ln++) {
+				/* First line */
+				if (ln == 0) {
+					char *s = strdup(log->buf);
+					if (first_ln_slen < len) {
+						s[first_ln_slen] = '\0';
+					}
+					mvwprintw(win, y, 1, "%s: %s",
+						  lvname(log->level), s);
+					pc_debug(
+						"Warning window: 1st line '%s'\n",
+						s);
+					y++;
+					free(s);
+				} else {
+					bool end = false;
+					int skip = first_ln_slen +
+						   (ln - 1) * (win_width - 2);
+					char *s = strdup(log->buf + skip);
+					if (skip + win_width - 2 <= len) {
+						s[win_width - 2] = '\0';
+					} else {
+						/* last line */
+						end = true;
+					}
+					mvwprintw(win, y, 1, "%s", s);
+					pc_debug(
+						"Warning window: %d line '%s'\n",
+						ln, s);
+					y++;
+					free(s);
+
+					if (end) {
+						break;
+					}
+				}
+			}
+		} else {
+			mvwprintw(win, y, 1, "%s: %s", lvname(log->level),
+				  log->buf);
+			y++;
 		}
 
-		/* TODO: limit width of logs */
-
-		struct warn_log_st *log = &p->warn_logs[i];
-#ifdef DEBUG
-		mvwprintw(win, win_height - 1, 2, "[y=%d,i=%d]", y, i);
-#endif
-		wattron(win, getflavor(lv2color(log->level)));
-		mvwprintw(win, y, 1, "%s: %s", lvname(log->level), log->buf);
 		wattroff(win, getflavor(lv2color(log->level)));
 	}
-
 	return ret;
 }
 

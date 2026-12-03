@@ -24,10 +24,10 @@
        |
        |
        |
-       |
-       |  +-[ WARN ]-----------------------------------------------+
-       |  |ERROR: 'WrongFormat 1#' not match any of data pattern.  |
-       |  +--------------------------------------------------------+
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'WrongFormat 1#' not match any of data pattern|
+       ||.                                                    |
+       |+-----------------------------------------------------+
        |
        |
        |
@@ -43,14 +43,134 @@
        |
        |
        |
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'WrongFormat 1#' not match any of data pattern|
+       ||.                                                    |
+       ||ERROR: 'WrongFormat 2#' not match any of data pattern|
+       ||.                                                    |
+       |+-----------------------------------------------------+
        |
-       |  +-[ WARN ]-----------------------------------------------+
-       |  |ERROR: 'WrongFormat 1#' not match any of data pattern.  |
-       |  |ERROR: 'WrongFormat 2#' not match any of data pattern.  |
-       |  +--------------------------------------------------------+
        |
        |
        |
+       |
+       +-------------------------------------------------------->
+                                                                Idx
+
+
+       Value                   Warning
+       ^
+       |
+       |
+       |
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'WrongFormat 1#' not match any of data pattern|
+       ||.                                                    |
+       ||ERROR: 'WrongFormat 2#' not match any of data pattern|
+       ||.                                                    |
+       ||ERROR: '(1,2) (1)#' not match any of data pattern.   |
+       |+-----------------------------------------------------+
+       |
+       |
+       |
+       |
+       +-------------------------------------------------------->
+                                                                Idx
+
+
+       Value                   Warning
+       ^
+       |
+       |
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'WrongFormat 1#' not match any of data pattern|
+       ||.                                                    |
+       ||ERROR: 'WrongFormat 2#' not match any of data pattern|
+       ||.                                                    |
+       ||ERROR: '(1,2) (1)#' not match any of data pattern.   |
+       ||ERROR: 'x1234567890abcdefghijklmnopqrstuvwxyz01234567|
+       ||89!@#$%^&*(#' not match any of data pattern.         |
+       |+-----------------------------------------------------+
+       |
+       |
+       |
+       +-------------------------------------------------------->
+                                                                Idx
+
+
+       Value                   Warning
+       ^
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'WrongFormat 2#' not match any of data pattern|
+       ||.                                                    |
+       ||ERROR: '(1,2) (1)#' not match any of data pattern.   |
+       ||ERROR: 'x1234567890abcdefghijklmnopqrstuvwxyz01234567|
+       ||89!@#$%^&*(#' not match any of data pattern.         |
+       ||ERROR: 'x1234567890abcdefghijklmnopqrstuvwxyz01234567|
+       ||89x1234567890abcdefghijklmnopqrstuvwxyz0123456789x123|
+       ||4567890abcdefghijklmnopqrstuvwxyz0123456789x123456789|
+       ||0abcdefghijklmnopqrstuvwxyz0123456789#' not match any|
+       || of data pattern.                                    |
+       |+-----------------------------------------------------+
+       |
+       |
+       +-------------------------------------------------------->
+                                                                Idx
+
+
+       Value                   Warning
+       ^
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'x1234567890abcdefghijklmnopqrstuvwxyz01234567|
+       ||89x1234567890abcdefghijklmnopqrstuvwxyz0123456789x123|
+       ||4567890abcdefghijklmnopqrstuvwxyz0123456789x123456789|
+       ||0abcdefghijklmnopqrstuvwxyz0123456789#' not match any|
+       || of data pattern.                                    |
+       ||ERROR: 'x1234567890abcdefghijklmnopqrstuvwxyz01234567|
+       ||89x1234567890abcdefghijklmnopqrstuvwxyz0123456789x123|
+       ||4567890abcdefghijklmnopqrstuvwxyz0123456789x123456789|
+       ||0abcdefghijklmnopqrstuvwxyz0123456789#' not match any|
+       || of data pattern.                                    |
+       |+-----------------------------------------------------+
+       |
+       |
+       +-------------------------------------------------------->
+                                                                Idx
+
+
+       Value                   Warning
+       ^
+       |
+       |
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'x1234567890abcdefghijklmnopqrstuvwxyz01234567|
+       ||89x1234567890abcdefghijklmnopqrstuvwxyz0123456789x123|
+       ||4567890abcdefghijklmnopqrstuvwxyz0123456789x123456789|
+       ||0abcdefghijklmnopqrstuvwxyz0123456789#' not match any|
+       || of data pattern.                                    |
+       ||ERROR: 'WrongFormat 3#' not match any of data pattern|
+       ||.                                                    |
+       |+-----------------------------------------------------+
+       |
+       |
+       |
+       +-------------------------------------------------------->
+                                                                Idx
+
+
+       Value                   Warning
+       ^
+       |
+       |+-[ WARN ]--------------------------------------------+
+       ||ERROR: 'x1234567890abcdefghijklmnopqrstuvwxyz01234567|
+       ||89x1234567890abcdefghijklmnopqrstuvwxyz0123456789x123|
+       ||4567890abcdefghijklmnopqrstuvwxyz0123456789x123456789|
+       ||0abcdefghijklmnopqrstuvwxyz0123456789#' not match any|
+       || of data pattern.                                    |
+       ||ERROR: 'WrongFormat 3#' not match any of data pattern|
+       ||.                                                    |
+       ||ERROR: 'WrongFmt 4#' not match any of data pattern.  |
+       |+-----------------------------------------------------+
        |
        |
        |
