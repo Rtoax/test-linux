@@ -181,8 +181,8 @@ static void stdin_update_lines(struct lgroup *lg, void *arg)
 	} else {
 		pc_error("'%s' not match any of stdin pattern.\n",
 			 a->line_buff);
-		plot_warning(p, "'%s' not match any of stdin pattern.",
-			     a->line_buff);
+		plot_error(p, "'%s' not match any of data pattern.",
+			   a->line_buff);
 		return;
 	}
 

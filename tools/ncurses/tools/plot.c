@@ -778,7 +778,8 @@ static int __paint_legends_win(struct plot *p, bool init, bool reset)
 			max_name_len = sizeof(TITLE_SCATTER) + 4;
 		}
 	} else {
-		pc_warning("Unknown plot type %d\n", p->plot_type);
+		pc_error("Unknown plot type %d\n", p->plot_type);
+		plot_error(p, "Unknown plot type %d\n", p->plot_type);
 	}
 
 	if (p->vertical_plotting) {
