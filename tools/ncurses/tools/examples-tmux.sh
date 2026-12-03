@@ -37,6 +37,7 @@ readonly STDIN_DATA_FMTS=(
 skip_cleanup=
 declare -a sent_keys
 enable_run_examples=
+declare -A examples_rslt
 filter_examples=
 update_examples=
 enable_verbose_mode=
@@ -393,6 +394,8 @@ run_examples() {
 		echo -e "\033[m"
 		kill_session
 
+		examples_rslt[${example_name}]="SUCCESS"
+
 		TMUX_WIDTH=
 		TMUX_HEIGH=
 		RESIZE_COLS=()
@@ -403,6 +406,12 @@ run_examples() {
 		SEND_KEYS=()
 		FIFO_PATH=
 		FIFO_COMMANDS=()
+	done
+
+	echo "#################################################################"
+	for example in ${!examples_rslt[@]}
+	do
+		printf "%-32s %-8s\n" ${example} ${examples_rslt[${example}]}
 	done
 }
 
