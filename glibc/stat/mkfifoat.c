@@ -7,7 +7,7 @@
 
 int main(void)
 {
-	int fd = mkfifoat(AT_FDCWD, "mkfifoat.tmp", 1);
+	int fd = mkfifoat(AT_FDCWD, "mkfifoat.tmp", 0666);
 	if (fd == -1) {
 		fprintf(stderr, "mkfifoat: %m\n");
 		return -errno;

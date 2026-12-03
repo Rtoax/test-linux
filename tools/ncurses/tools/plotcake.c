@@ -31,6 +31,7 @@
 #include <ncurses.h>
 #include <unistd.h>
 #include <sys/epoll.h>
+#include <sys/stat.h>
 #include "color.h"
 #include "file.h"
 #include "loadavg.h"
@@ -85,6 +86,9 @@ const char argp_prog_doc[] = ANSI_BOLD
 	"   $ seq 1 1 10 | plotcake\n" ANSI_RST "   " ANSI_GRAY
 	"# Draw ten line\n" ANSI_RST ANSI_GREEN
 	"   $ seq -s ' ' 1 1 10 | plotcake\n" ANSI_RST "\n"
+	"# Draw ten line with FIFO\n" ANSI_RST ANSI_GREEN
+	"   $ plotcake --fifo a.fifo\n"
+	"   $ seq -s ' ' 1 1 10 | tee a.fifo\n" ANSI_RST "\n"
 	"   " ANSI_GRAY "# Work with tmux\n" ANSI_RST ANSI_GREEN
 	"   $ tmux new-session -d -s plotcake plotcake [options]\n"
 	"   $ tmux attach-session -t plotcake\n"
@@ -555,6 +559,14 @@ static void close_stdinfd(void)
 	}
 }
 
+static void close_fifofd(void)
+{
+	if (fifofd != -1) {
+		close(fifofd);
+		fifofd = -1;
+	}
+}
+
 static int sig_rd_handler(long fd, void *arg)
 {
 	unsigned char signo;
@@ -571,6 +583,7 @@ static int sig_rd_handler(long fd, void *arg)
 	if (signo == SIGINT) {
 		/* close stdinfd (the pipe read peer) as early as possible. */
 		close_stdinfd();
+		close_fifofd();
 		a->should_end = true;
 	} else if (signo == SIGWINCH) {
 		endwin();
@@ -583,7 +596,7 @@ static int sig_rd_handler(long fd, void *arg)
 	return 0;
 }
 
-static int stdinfd_handler(long fd, void *arg)
+static int __data_handler(const char *name, long fd, void *arg)
 {
 	struct loop_arg *a = arg;
 	struct plot *plot = a->plot;
@@ -606,7 +619,7 @@ static int stdinfd_handler(long fd, void *arg)
 		}
 		update_data_and_check_interval(plot);
 		a->redraw = true;
-	} else if (cnt == 0) { /* EOF */
+	} else if (cnt == 0 && fd == stdinfd) { /* EOF of stdin */
 		/**
 		 * When running `echo 1 | ./plotcake`, the write end of the pipe
 		 * is closed, causing `stdin` (file descriptor 0) to reach an
@@ -623,11 +636,28 @@ static int stdinfd_handler(long fd, void *arg)
 		 * the `epoll` set using `EPOLL_CTL_DEL` and stop monitoring it.
 		 */
 		plotcake_poll_del_fd(fd);
+	} else if (cnt == 0 && fd == fifofd) { /* EOF of fifo */
+		/**
+		 * When a FIFO is opened with O_RDWR, the statements here will
+		 * never be executed.
+		 */
+		pc_error("fifo: no writer now (EOF), waiting...\n");
+		return 0;
 	} else {
-		pc_warning("read=%ld from stdin %d failed, '%s'\n", cnt,
+		pc_warning("read=%ld from %s %d failed, '%s'\n", cnt, name,
 			   (int)fd, strerror(errno));
 	}
 	return 0;
+}
+
+static int stdinfd_handler(long fd, void *arg)
+{
+	return __data_handler("stdin", fd, arg);
+}
+
+static int fifofd_handler(long fd, void *arg)
+{
+	return __data_handler("fifo", fd, arg);
 }
 
 int main(int argc, char *argv[])
@@ -689,7 +719,6 @@ int main(int argc, char *argv[])
 			exit(EXIT_FAILURE);
 		}
 		stdinfd = STDIN_FILENO;
-		data_buffer = malloc(data_buffer_size);
 
 		/**
 		 * The data in stdin may be completely different from the data
@@ -703,8 +732,9 @@ int main(int argc, char *argv[])
 				"ERROR: not support stdin-input and file-input at the same time.\n");
 			exit(EXIT_FAILURE);
 		}
-	} else
+	} else {
 		keyfd = STDIN_FILENO;
+	}
 
 	plotcake_poll_add_fd(keyfd);
 	register_id(NULL, keyfd, key_handler, &loop_arg);
@@ -712,7 +742,45 @@ int main(int argc, char *argv[])
 	if (stdinfd != -1) {
 		plotcake_poll_add_fd(stdinfd);
 		register_id(NULL, stdinfd, stdinfd_handler, &loop_arg);
-	} else {
+	}
+
+	if (fifo_path) {
+		err = mkfifo(fifo_path, 0666);
+		if (err == -1) {
+			fprintf(stderr, "ERROR: mkfifo %s failed, %m\n",
+				fifo_path);
+			goto end;
+		}
+		/**
+		 * @O_RDWR: When there is no writer, `poll` considers the FIFO
+		 * "readable" (because a `read` operation will immediately
+		 * return 0). Consequently, a level-triggered `poll` will cause
+		 * your handler to be invoked hundreds of thousands of times per
+		 * second, resulting in a "busy loop".
+		 *
+		 * `O_RDWR` means your process acts as both a reader and a
+		 * writer. As long as your process keeps this file descriptor
+		 * open, the FIFO will always have at least one writer—namely,
+		 * your own process.
+		 *
+		 * An EOF condition for a FIFO (signaled when `read()` returns
+		 * 0) occurs only when no process holds a file descriptor for
+		 * the write end of the FIFO. Since your process itself holds
+		 * the write end, this condition can never be met; therefore,
+		 * `read()` will never return 0 to indicate EOF.
+		 */
+		fifofd = open(fifo_path, O_RDWR | O_NONBLOCK);
+		if (fifofd == -1) {
+			fprintf(stderr, "ERROR: open fifo %s failed, %m\n",
+				fifo_path);
+			goto end;
+		}
+		pc_debug("mkfifo = %d\n", fifofd);
+		plotcake_poll_add_fd(fifofd);
+		register_id(NULL, fifofd, fifofd_handler, &loop_arg);
+	}
+
+	if (stdinfd == -1 && fifofd == -1) {
 		/**
 		 * Note: When we read data from stdin, we no longer need this
 		 * timer to trigger the update.
@@ -753,7 +821,7 @@ int main(int argc, char *argv[])
 	set_stacked_line_chart(&plot, enable_stacked_line_chart);
 	plot.vertical_plotting = vertical_plotting;
 
-	if (stdinfd == -1) {
+	if (stdinfd == -1 && fifofd == -1) {
 		if (!file && ram) {
 			set_plot_title(&plot, title ?: "Memory Usage");
 			set_plot_ylabel(&plot, ylabel ?: "Size(GiB)");
@@ -764,11 +832,13 @@ int main(int argc, char *argv[])
 			plot_add_lgroup(&plot, &lg_loadavg, NULL);
 		}
 	} else {
+		data_buffer = malloc(data_buffer_size);
+
 		struct stdin_arg stdarg = {
 			.nline = 1, /* at least one line */
 			.line_buff = data_buffer,
 		};
-		set_plot_title(&plot, title ?: "stdin");
+		set_plot_title(&plot, title ?: "Data");
 		set_plot_ylabel(&plot, ylabel ?: "Value");
 		plot_add_lgroup(&plot, &lg_stdin, &stdarg);
 	}
@@ -812,8 +882,12 @@ end:
 		data_buffer = NULL;
 	}
 	if (fifo_path) {
+		if (fifofd != -1) {
+			unlink(fifo_path);
+		}
 		free(fifo_path);
 	}
+	close_fifofd();
 	if (freshtimerfd != -1)
 		close(freshtimerfd);
 	if (tmout_exit_fd != -1)

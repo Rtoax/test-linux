@@ -6,7 +6,7 @@
 
 int main(void)
 {
-	int fd = mkfifo("mkfifo.tmp", 1);
+	int fd = mkfifo("mkfifo.tmp", 0666);
 	if (fd == -1) {
 		fprintf(stderr, "mkfifo: %m\n");
 		return -errno;

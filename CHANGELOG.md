@@ -25,6 +25,7 @@ and this project adheres to
 #### Scripts
 - runprog.sh: use seperate exec process substitution for log;
 #### Tools
+- plotcake: support read data from fifo with --fifo;
 - plotcake: stdin: use EOFQUIT to stop plotcake;
 - coreutils: add mkfifo subdir;
 - plotcake: rename --llabel to --legend;

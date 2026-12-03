@@ -7,11 +7,20 @@
 plotcake \- Plot curves in linux termimal.
 
 .SH SYNOPSIS
-.B plotcake
-[\fI\,OPTION\/\fR]...
+.B 1. Basic
 
-.B <stdout serial of numbers> | plotcake
-[\fI\,OPTION\/\fR]...
+plotcake [\fI\,OPTION\/\fR]...
+
+.B 2. Read data from stdin
+
+$ <stdout serial of numbers> | plotcake [\fI\,OPTION\/\fR]...
+
+.B 3. Read data from fifo
+
+$ plotcake --fifo FIFOPATH [\fI\,OPTION\/\fR]...
+
+$ <stdout serial of numbers> | tee FIFOPATH
+
 
 .SH DESCRIPTION
 .\" Add any additional description here
@@ -67,7 +76,7 @@ Read data from fifo file.
 
 .SS
 \fB\-I\fR, \fB\-\-interval\fR [TIME]
-Specify interval time, the default unit is nanoseconds, but units such as 'min', 's', 'ms', 'us', and 'ns' can also be used. If data comes from stdin, this interval will limit the ploting rate.
+Specify interval time, the default unit is nanoseconds, but units such as 'min', 's', 'ms', 'us', and 'ns' can also be used. If data comes from stdin or fifo, this interval will limit the ploting rate.
 
 .SS
 \fB\-l\fR, \fB\-\-legend\fR [LABEL]
@@ -184,12 +193,23 @@ $ seq -s ' ' 1 1 10 | plotcake
 $ tmux new-session -d -s plotcake plotcake [options]
 $ tmux attach-session -t plotcake
 $ tmux detach-client -s plotcake # Anther terminal
+
 .EE
 .\" SRC END
 
-.SH STDIN DATA FORMAT
+.SS Read data from fifo
+\&
+.\" SRC BEGIN (fifo.sh)
+.EX
+$ plotcake --fifo a.fifo
+$ seq -s ' ' 1 1 10 | tee a.fifo
+.EE
+.\" SRC END
 
-Strings read from stdin will be parsed using \fBstrtod()\fR, that is, the numeric format in each string should be parseable by \fBstrtod()\fR.
+
+.SH STDIN/FIFO DATA FORMAT
+
+Strings read from stdin or fifo will be parsed using \fBstrtod()\fR, that is, the numeric format in each string should be parseable by \fBstrtod()\fR.
 
 The delimiter is a semicolon ('\fB;\fR') or a newline character ('\fB\\n\fR'); the basic format for a scatter plot is '\fB(x,y)\fR'.
 
