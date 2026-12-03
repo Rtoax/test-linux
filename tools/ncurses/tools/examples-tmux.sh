@@ -285,7 +285,7 @@ run_examples() {
 			example_type=base
 		fi
 
-		if ! [[ " base plotting unicode " =~ " ${example_type} " ]]; then
+		if ! [[ " base plotting unicode warning " =~ " ${example_type} " ]]; then
 			error "Unknown example type '${example_type}'"
 		fi
 
