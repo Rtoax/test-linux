@@ -591,6 +591,12 @@ static int stdinfd_handler(long fd, void *arg)
 			return 0;
 		}
 		pc_debug("stdin read: '%s'\n", stdin_buffer);
+		if (!strncmp("EOFQUIT", stdin_buffer, 7)) {
+			pc_warning(
+				"stdin read: 'EOFQUIT' cause plotcake quit!\n");
+			broadcast_signal(SIGINT);
+			a->should_end = true;
+		}
 		update_data_and_check_interval(plot);
 		a->redraw = true;
 	} else if (cnt == 0) { /* EOF */

@@ -23,6 +23,7 @@ and this project adheres to
 #### Scripts
 - runprog.sh: use seperate exec process substitution for log;
 #### Tools
+- plotcake: stdin: use EOFQUIT to stop plotcake;
 - coreutils: add mkfifo subdir;
 - plotcake: rename --llabel to --legend;
 - plotcake: stdin input support semicolon(';');
