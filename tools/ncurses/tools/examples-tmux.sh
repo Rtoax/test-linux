@@ -278,7 +278,7 @@ run_examples() {
 			example_type=base
 		fi
 
-		if ! [[ " base unicode " =~ " ${example_type} " ]]; then
+		if ! [[ " base plotting unicode " =~ " ${example_type} " ]]; then
 			error "Unknown example type '${example_type}'"
 		fi
 
@@ -291,6 +291,15 @@ run_examples() {
 		if [[ -f ${conf} ]]; then
 			echo "# Conf: ${conf}"
 			source ${conf}
+
+			if [[ ${example_type} == plotting ]]; then
+				if [[ -z ${FIFO_PATH} ]]; then
+					error "'plotting' type must define 'FIFO_PATH='"
+				fi
+				if [[ -z ${FIFO_COMMANDS} ]]; then
+					error "'plotting' type must define 'FIFO_COMMANDS=()'"
+				fi
+			fi
 		fi
 
 		tmux_width=${TMUX_WIDTH:-50}
@@ -336,7 +345,6 @@ run_examples() {
 			send_keys ${key}
 			sleep ${sleep_keys}
 			capture_pane | tee --append ${run_log}
-
 		done
 
 		for ((i=0;i<${#resize_cols[@]};i++))
@@ -347,6 +355,15 @@ run_examples() {
 			sleep ${sleep_resize}
 			capture_pane | tee --append ${run_log}
 		done
+
+		if [[ ${FIFO_PATH} ]]; then
+			for cmd in "${FIFO_COMMANDS[@]}"
+			do
+				eval "${cmd}" | tee ${FIFO_PATH}
+				capture_pane | tee --append ${run_log}
+			done
+			echo EOFQUIT | tee ${FIFO_PATH}
+		fi
 
 		sleep 0.1
 		echo "---------------------------------------------------------"
@@ -378,6 +395,8 @@ run_examples() {
 		SLEEP_KEYS=
 		SLEEP_RESIZE=
 		SEND_KEYS=()
+		FIFO_PATH=
+		FIFO_COMMANDS=()
 	done
 }
 
@@ -391,11 +410,11 @@ cleanup()
 	kill_session
 	if [[ ${enable_run_examples} ]]; then
 		if [[ ${err} -ne 0 ]]; then
-			echo >&2 "ERROR: test failed."
+			echo >&2 "ERROR: test failed, err ${err}."
 		fi
 	else
 		if [[ ${err} -ne 0 ]]; then
-			echo >&2 "ERROR: test failed."
+			echo >&2 "ERROR: test failed, err ${err}."
 			echo >&2 "----------------- ${prog_plotcake} ---------------------"
 			cat >&2 ${prog_plotcake}
 			echo >&2 "----------------- keys ---------------------"
