@@ -141,6 +141,27 @@ unsigned long str2nsecs(const char *str)
 	return ns;
 }
 
+/**
+ * Used by:
+ * 1. plotcake: utils.c
+ */
+int strreplacech(char *str, char old_char, char new_char)
+{
+	if (str == NULL)
+		return -EINVAL;
+	if (old_char == new_char)
+		return -EINVAL;
+
+	int n = 0;
+	char *p = str;
+	while (p && (p = strchr(p, old_char)) != NULL) {
+		*p = new_char;
+		n++;
+		p++;
+	}
+	return n;
+}
+
 #ifdef TEST_MAIN
 int main(void)
 {
@@ -177,6 +198,25 @@ int main(void)
 
 	printf("%s\n", vstrcat(3, "rongtao", "is", "me"));
 	printf("%s\n", vstrcat_r(buf, 3, "rongtao", "is", "me"));
+
+	/**
+	 * Testing strreplacech()
+	 */
+	sprintf(buf, "ABCabcABC123");
+	if (strreplacech(buf, 'x', 'x') != -EINVAL) {
+		fprintf(stderr, "strreplacech(buf, 'x', 'x') failed\n");
+		abort();
+	}
+	if (strreplacech(NULL, 'x', 'x') != -EINVAL) {
+		fprintf(stderr, "strreplacech(NULL, 'x', 'x') failed\n");
+		abort();
+	}
+	if (strreplacech(buf, 'A', 'a') != 2) {
+		abort();
+	}
+	if (strcmp(buf, "aBCabcaBC123")) {
+		abort();
+	}
 
 	return 0;
 }

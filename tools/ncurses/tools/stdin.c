@@ -181,6 +181,8 @@ static void stdin_update_lines(struct lgroup *lg, void *arg)
 	} else {
 		pc_error("'%s' not match any of stdin pattern.\n",
 			 a->line_buff);
+		plot_warning(p, "'%s' not match any of stdin pattern.",
+			     a->line_buff);
 		return;
 	}
 
@@ -253,11 +255,7 @@ void stdin_debug_lines(const struct lgroup *lg, void *arg)
 	 * the output of other content when printing debug information.
 	 * Therefore, the newline character is replaced with a '\'.
 	 */
-	while (s && *s) {
-		if (*s == '\n')
-			*s = '#';
-		s++;
-	}
+	strreplacech(s, '\n', REPLACE_NEWLINE_CHAR_WITH);
 
 	if (p->vertical_plotting) {
 		y = p->bnd.left + 1;

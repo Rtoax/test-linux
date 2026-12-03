@@ -2,7 +2,7 @@
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
 #pragma once
 
-#define MY_VERSION "v1.16.3"
+#define MY_VERSION "v1.16.4"
 #define GIT_REPO "github.com/rtoax/plotcake"
 
 #define KEY_HELP_h "'h': show the help info"
@@ -23,6 +23,8 @@
 #define EXPIRED_USECS_HELP 1000000UL /* 1s, key h */
 #define EXPIRED_USECS_LEGEND 1000000UL /* 1s, key l */
 #define EXPIRED_USECS_WARNING 3000000UL /* 3s, warning dialog */
+
+#define REPLACE_NEWLINE_CHAR_WITH '#'
 
 #define ANSI_RED "\033[1;31m"
 #define ANSI_GREEN "\033[1;32m"

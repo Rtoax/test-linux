@@ -26,3 +26,5 @@ long alloc_buf_read_file(const char *filename, char **buf);
 int new_timerfd(unsigned long nsecs);
 
 void broadcast_signal(int signo);
+
+int strreplacech(char *str, char old_char, char new_char);

@@ -909,6 +909,12 @@ __printf(3, 4) void __plot_warning(int level, struct plot *p, char *fmt, ...)
 	vsnprintf(log->buf, LOG_BUF_SIZE, fmt, va);
 	va_end(va);
 
+	/**
+	 * To prevent logs from exceeding the display area due to the printing
+	 * of newline characters, we replace newline characters with '#'.
+	 */
+	strreplacech(log->buf, '\n', REPLACE_NEWLINE_CHAR_WITH);
+
 	p->warn_num++;
 
 	__paint_warning_win(p, true, true);

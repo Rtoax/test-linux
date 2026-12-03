@@ -182,3 +182,23 @@ void broadcast_signal(int signo)
 {
 	kill(0, signo);
 }
+
+/**
+ * Copy from test-linux/libs/str.c
+ */
+int strreplacech(char *str, char old_char, char new_char)
+{
+	if (str == NULL)
+		return -EINVAL;
+	if (old_char == new_char)
+		return -EINVAL;
+
+	int n = 0;
+	char *p = str;
+	while (p && (p = strchr(p, old_char)) != NULL) {
+		*p = new_char;
+		n++;
+		p++;
+	}
+	return n;
+}

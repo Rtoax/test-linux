@@ -11,6 +11,8 @@ char *vstrjoint(char *dst, const char *fmt, ...);
 const char *vstrcat(int nstr, ...);
 const char *vstrcat_r(char buf[], int nstr, ...);
 
+int strreplacech(char *str, char old_char, char new_char);
+
 unsigned long str2size(const char *str);
 unsigned long str2nsecs(const char *str);
 

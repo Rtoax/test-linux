@@ -247,6 +247,7 @@ __printf(3, 4) void __plot_warning(int level, struct plot *p, char *fmt, ...);
 #define plot_info(p, fmt...) __plot_warning(LOG_INFO, p, fmt)
 #define plot_notice(p, fmt...) __plot_notice(LOG_NOTICE, p, fmt)
 #define plot_warning(p, fmt...) __plot_warning(LOG_WARNING, p, fmt)
+#define plot_error(p, fmt...) __plot_warning(LOG_ERR, p, fmt)
 
 void plot_free_warn_logs(struct plot *p);
 
