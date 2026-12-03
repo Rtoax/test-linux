@@ -411,7 +411,7 @@ run_examples() {
 	echo "#################################################################"
 	for example in ${!examples_rslt[@]}
 	do
-		printf "%-32s %-8s\n" ${example} ${examples_rslt[${example}]}
+		printf "%-48s %-8s\n" ${example} ${examples_rslt[${example}]}
 	done
 }
 
