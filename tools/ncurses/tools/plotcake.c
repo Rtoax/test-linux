@@ -63,6 +63,7 @@ enum {
 	ARG_BLACK_BACKGROUND,
 	ARG_DISABLE_SHOW_LOADS,
 	ARG_DISABLE_SHOW_FOOTER,
+	ARG_FIFO_PATH,
 };
 
 const char argp_prog_doc[] = ANSI_BOLD
@@ -174,6 +175,7 @@ static const struct argp_option opts[] = {
 	  " and 'auto' are supported." },
 	{ "stdin-buffer-size", ARG_STDIN_BUFFER_BYTES, "BYTES", 0,
 	  "Specify stdin buffer size to allocate" },
+	{ "fifo", ARG_FIFO_PATH, "PATH", 0, "Read data from fifo file." },
 	{ "disable-show-loads", ARG_DISABLE_SHOW_LOADS, NULL, 1,
 	  "Diable shows CPU loads in plot pane" },
 	{ "disable-show-footer", ARG_DISABLE_SHOW_FOOTER, NULL, 1,
@@ -186,6 +188,7 @@ static const struct argp_option opts[] = {
 
 static int epollfd = -1;
 static int stdinfd = -1;
+static int fifofd = -1;
 static int sig_rd_fd, sig_wr_fd;
 static int ram = false;
 static int verbose = false;
@@ -205,6 +208,7 @@ static bool black_background = false;
 static enum ln_x_type x_type = X_TIMEVAL;
 static enum draw_ops_type_enum axis_curve_type = DRAW_OPS_UNICODE_THIN_LINE;
 static enum win_border_type win_border_type = WIN_BORDER_TYPE_DEFAULT;
+static char *fifo_path = NULL;
 
 static struct plot plot = { 0 };
 static struct keyboard keyboard = { 0 };
@@ -309,6 +313,9 @@ static error_t parse_arg(int opt, char *arg, struct argp_state *state)
 				"ERROR: bad stdin buffer size, better >= 16\n");
 			err = -EINVAL;
 		}
+		break;
+	case ARG_FIFO_PATH:
+		fifo_path = strdup(arg);
 		break;
 	case ARG_DISABLE_SHOW_LOADS:
 		show_loads = false;
@@ -661,7 +668,7 @@ int main(int argc, char *argv[])
 	sig_rd_fd = sigpipe[0];
 	sig_wr_fd = sigpipe[1];
 
-	tmout_exit_fd = freshtimerfd = keyfd = stdinfd = -1;
+	tmout_exit_fd = freshtimerfd = keyfd = stdinfd = fifofd = -1;
 
 	loop_arg.redraw = false;
 	loop_arg.should_end = false;
@@ -803,6 +810,9 @@ end:
 	if (stdin_buffer) {
 		free(stdin_buffer);
 		stdin_buffer = NULL;
+	}
+	if (fifo_path) {
+		free(fifo_path);
 	}
 	if (freshtimerfd != -1)
 		close(freshtimerfd);
