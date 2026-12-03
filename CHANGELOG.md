@@ -15,6 +15,7 @@ and this project adheres to
 - glibc/pthread: add non-portable(`_np`) subdir;
 - glibc: add musl-libc subdir;
 #### Changed
+- plotcake: rename --stdin-buffer-size to --data-buffer-size;
 #### Deprecated
 #### Documentation
 #### Fixed

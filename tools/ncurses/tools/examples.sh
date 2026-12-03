@@ -69,7 +69,7 @@ common_args+=( ${@} )
 common_args=( -t ${TMOUT} --tmout ${TMOUT} )
 common_args+=( -v --verbose )
 # Give stdin buffer enough space to avoid truncated
-stdin_args+=( --stdin-buffer-size 4096 )
+stdin_args+=( --data-buffer-size 4096 )
 
 # plotcake will send SIGINT to every processes in it's group, thus, we just
 # catch SIGINT wo avoid this script execute failed, just for test in Build.mk's

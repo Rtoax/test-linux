@@ -57,7 +57,7 @@ enum {
 	ARG_X_AXIS_INDEX,
 	ARG_AXIS_CURVE_TYPE,
 	ARG_WIN_BORDER_TYPE,
-	ARG_STDIN_BUFFER_BYTES,
+	ARG_DATA_BUFFER_BYTES,
 	ARG_ENABLE_STACKED_LINE_CHART,
 	ARG_VERTICAL_PLOTTING,
 	ARG_BLACK_BACKGROUND,
@@ -173,8 +173,8 @@ static const struct argp_option opts[] = {
 	{ "win-border", ARG_WIN_BORDER_TYPE, "[utf8]", 0,
 	  "Sets the border type for the pop-up window; currently, only 'utf8'"
 	  " and 'auto' are supported." },
-	{ "stdin-buffer-size", ARG_STDIN_BUFFER_BYTES, "BYTES", 0,
-	  "Specify stdin buffer size to allocate" },
+	{ "data-buffer-size", ARG_DATA_BUFFER_BYTES, "BYTES", 0,
+	  "Specify data buffer size to allocate" },
 	{ "fifo", ARG_FIFO_PATH, "PATH", 0, "Read data from fifo file." },
 	{ "disable-show-loads", ARG_DISABLE_SHOW_LOADS, NULL, 1,
 	  "Diable shows CPU loads in plot pane" },
@@ -213,8 +213,8 @@ static char *fifo_path = NULL;
 static struct plot plot = { 0 };
 static struct keyboard keyboard = { 0 };
 
-static char *stdin_buffer = NULL;
-static unsigned long stdin_buffer_size = 512;
+static char *data_buffer = NULL;
+static unsigned long data_buffer_size = 512;
 
 void sig_handler(int signo)
 {
@@ -306,11 +306,11 @@ static error_t parse_arg(int opt, char *arg, struct argp_state *state)
 	case ARG_X_AXIS_INDEX:
 		x_type = X_INDEX;
 		break;
-	case ARG_STDIN_BUFFER_BYTES:
-		stdin_buffer_size = str2size(arg);
-		if (stdin_buffer_size == 0 || stdin_buffer_size < 16) {
+	case ARG_DATA_BUFFER_BYTES:
+		data_buffer_size = str2size(arg);
+		if (data_buffer_size == 0 || data_buffer_size < 16) {
 			fprintf(stderr,
-				"ERROR: bad stdin buffer size, better >= 16\n");
+				"ERROR: bad data buffer size, better >= 16\n");
 			err = -EINVAL;
 		}
 		break;
@@ -590,17 +590,17 @@ static int stdinfd_handler(long fd, void *arg)
 
 	a->redraw = false;
 
-	memset(stdin_buffer, 0, stdin_buffer_size);
-	ssize_t cnt = read(fd, stdin_buffer, stdin_buffer_size);
+	memset(data_buffer, 0, data_buffer_size);
+	ssize_t cnt = read(fd, data_buffer, data_buffer_size);
 	if (cnt > 0) {
-		if (stdin_buffer[0] == '\0') {
+		if (data_buffer[0] == '\0') {
 			pc_warning("Stdin read empty string.\n");
 			return 0;
 		}
-		pc_debug("stdin read: '%s'\n", stdin_buffer);
-		if (!strncmp("EOFQUIT", stdin_buffer, 7)) {
+		pc_debug("data read: '%s'\n", data_buffer);
+		if (!strncmp("EOFQUIT", data_buffer, 7)) {
 			pc_warning(
-				"stdin read: 'EOFQUIT' cause plotcake quit!\n");
+				"data read: 'EOFQUIT' cause plotcake quit!\n");
 			broadcast_signal(SIGINT);
 			a->should_end = true;
 		}
@@ -689,7 +689,7 @@ int main(int argc, char *argv[])
 			exit(EXIT_FAILURE);
 		}
 		stdinfd = STDIN_FILENO;
-		stdin_buffer = malloc(stdin_buffer_size);
+		data_buffer = malloc(data_buffer_size);
 
 		/**
 		 * The data in stdin may be completely different from the data
@@ -766,7 +766,7 @@ int main(int argc, char *argv[])
 	} else {
 		struct stdin_arg stdarg = {
 			.nline = 1, /* at least one line */
-			.line_buff = stdin_buffer,
+			.line_buff = data_buffer,
 		};
 		set_plot_title(&plot, title ?: "stdin");
 		set_plot_ylabel(&plot, ylabel ?: "Value");
@@ -807,9 +807,9 @@ int main(int argc, char *argv[])
 
 end:
 	close_stdinfd();
-	if (stdin_buffer) {
-		free(stdin_buffer);
-		stdin_buffer = NULL;
+	if (data_buffer) {
+		free(data_buffer);
+		data_buffer = NULL;
 	}
 	if (fifo_path) {
 		free(fifo_path);
