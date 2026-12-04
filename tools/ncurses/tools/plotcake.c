@@ -28,10 +28,10 @@
 #include <signal.h>
 #include <sys/time.h>
 #include <time.h>
-#include <ncurses.h>
 #include <unistd.h>
 #include <sys/epoll.h>
 #include <sys/stat.h>
+#include "compat.h"
 #include "color.h"
 #include "file.h"
 #include "loadavg.h"

@@ -5,8 +5,8 @@
 #include <float.h>
 #include <malloc.h>
 #include <math.h>
-#include <ncurses.h>
 #include <string.h>
+#include "compat.h"
 #include "line.h"
 #include "legend.h"
 

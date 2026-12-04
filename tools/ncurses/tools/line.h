@@ -2,12 +2,12 @@
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
 #pragma once
 #include <math.h>
-#include <ncurses.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <sys/time.h>
 #include <time.h>
 #include "config.h"
+#include "compat.h"
 #include "value.h"
 #include "lgroup.h"
 #include "axis.h"

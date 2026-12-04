@@ -2,12 +2,10 @@
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
 #pragma once
 #include <errno.h>
-#include <curses.h>
-#include <ncurses.h>
-#include <ncursesw/panel.h>
 #include <stdarg.h>
 #include <stdbool.h>
 #include "config.h"
+#include "compat.h"
 #include "keyboard.h"
 #include "line.h"
 #include "color.h"
