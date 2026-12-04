@@ -235,6 +235,7 @@ void release_id_handle(id_handle_t handle)
 }
 
 #ifdef TEST_MAIN
+#include <stdio.h>
 #include <time.h>
 
 static void for_each(const struct id_handler *h, void *arg)
