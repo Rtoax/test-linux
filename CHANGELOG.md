@@ -20,6 +20,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- plotcake: add some circle unicode support;
 - plotcake: support "❤" HEAVY BLACK HEART;
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;

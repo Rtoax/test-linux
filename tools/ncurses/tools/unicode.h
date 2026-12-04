@@ -134,6 +134,21 @@
 #define U25C4_AW L"\u25C4" /* "◄" BLACK LEFT-POINTING POINTER */
 #define U25C4_A "\xE2\x97\x84"
 
+#define U25CB_AW L"\u25CB" /* "○" WHITE CIRCLE */
+#define U25CB_A "\xE2\x97\x8B"
+
+#define U25CC_AW L"\u25CC" /* "◌" DOTTED CIRCLE */
+#define U25CC_A "\xE2\x97\x8C"
+
+#define U25CE_AW L"\u25CE" /* "◎" BULLSEYE (CONCENTRIC CIRCLES) */
+#define U25CE_A "\xE2\x97\x8E"
+
+#define U25CF_AW L"\u25CF" /* "●" BLACK CIRCLE */
+#define U25CF_A "\xE2\x97\x8F"
+
+#define U25EF_AW L"\u25EF" /* "◯" LARGE CIRCLE */
+#define U25EF_A "\xE2\x97\xAF"
+
 #define U2605_AW L"\u2605" /* "★" BLACK STAR */
 #define U2605_A "\xE2\x98\x85"
 

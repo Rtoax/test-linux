@@ -499,6 +499,12 @@ DRAW_DOT_TMPL_UNICODE(white-triangle, white_triangle, U25B3_A, U25B3_AW);
 DRAW_DOT_TMPL_UNICODE(small-triangle, small_triangle, U25B4_A, U25B4_AW);
 DRAW_DOT_TMPL_UNICODE(white-small-triangle, white_small_triangle, U25B5_A,
 		      U25B5_AW);
+DRAW_DOT_TMPL_UNICODE(circle, circle, U25CF_A, U25CF_AW);
+DRAW_DOT_TMPL_UNICODE(white-circle, white_circle, U25CB_A, U25CB_AW);
+DRAW_DOT_TMPL_UNICODE(concentric-circles, concentric_circles, U25CE_A,
+		      U25CE_AW);
+DRAW_DOT_TMPL_UNICODE(dotted-circle, dotted_circle, U25CC_A, U25CC_AW);
+DRAW_DOT_TMPL_UNICODE(large-circle, large_circle, U25EF_A, U25EF_AW);
 // clang-format on
 
 static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
@@ -526,6 +532,15 @@ static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
 		&unicode_small_triangle_dot_draw_ops,
 	[DRAW_OPS_UNICODE_WHITE_SMALL_TRANGLE_DOT] =
 		&unicode_white_small_triangle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_CIRCLR_DOT] = &unicode_circle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_WHITE_CIRCLR_DOT] =
+		&unicode_white_circle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_CONCENTRIC_CIRCLES_DOT] =
+		&unicode_concentric_circles_dot_draw_ops,
+	[DRAW_OPS_UNICODE_DOTTED_CIRCLR_DOT] =
+		&unicode_dotted_circle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_LARGE_CIRCLR_DOT] =
+		&unicode_large_circle_dot_draw_ops,
 
 	[DRAW_OPS_UTF8_LINE] = &utf8_line_draw_ops,
 	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,

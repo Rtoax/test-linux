@@ -67,6 +67,21 @@ elif [[ ${name} =~ unicode-small-triangle-dot ]]; then
 elif [[ ${name} =~ unicode-white-small-triangle-dot ]]; then
 	args+=( --draw unicode-white-small-triangle-dot )
 	args+=( --draw unicode-white-small-triangle-dot )
+elif [[ ${name} =~ unicode-circle-dot ]]; then
+	args+=( --draw unicode-circle-dot )
+	args+=( --draw unicode-circle-dot )
+elif [[ ${name} =~ unicode-white-circle-dot ]]; then
+	args+=( --draw unicode-white-circle-dot )
+	args+=( --draw unicode-white-circle-dot )
+elif [[ ${name} =~ unicode-concentric-circles-dot ]]; then
+	args+=( --draw unicode-concentric-circles-dot )
+	args+=( --draw unicode-concentric-circles-dot )
+elif [[ ${name} =~ unicode-dotted-circle-dot ]]; then
+	args+=( --draw unicode-dotted-circle-dot )
+	args+=( --draw unicode-dotted-circle-dot )
+elif [[ ${name} =~ unicode-large-circle-dot ]]; then
+	args+=( --draw unicode-large-circle-dot )
+	args+=( --draw unicode-large-circle-dot )
 else
 	echo >&2 "ERROR: could not parse '${name}'"
 	exit 1

@@ -40,6 +40,11 @@ readonly DRAW_OPS_TYPES_CONST=(
 	unicode-white-triangle-dot
 	unicode-small-triangle-dot
 	unicode-white-small-triangle-dot
+	unicode-circle-dot
+	unicode-white-circle-dot
+	unicode-concentric-circles-dot
+	unicode-dotted-circle-dot
+	unicode-large-circle-dot
 	utf8-line
 	utf8-dot
 	empty
