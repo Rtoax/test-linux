@@ -14,7 +14,8 @@ if [[ ${name} =~ vertical ]]; then
 fi
 
 if [[ ${name} =~ unicode-bold-line ]]; then
-	args+=( --draw unicode-bold-line --draw unicode-bold-line )
+	args+=( --draw unicode-bold-line )
+	args+=( --draw unicode-bold-line )
 elif [[ ${name} =~ unicode-bold-dashed ]]; then
 	args+=( --draw unicode-bold-dashed )
 	args+=( --draw unicode-bold-dashed )
@@ -36,6 +37,9 @@ elif [[ ${name} =~ unicode-heart-dot ]]; then
 elif [[ ${name} =~ unicode-white-heart-dot ]]; then
 	args+=( --draw unicode-white-heart-dot )
 	args+=( --draw unicode-white-heart-dot )
+elif [[ ${name} =~ unicode-heavy-heart-dot ]]; then
+	args+=( --draw unicode-heavy-heart-dot )
+	args+=( --draw unicode-heavy-heart-dot )
 elif [[ ${name} =~ unicode-star-dot ]]; then
 	args+=( --draw unicode-star-dot )
 	args+=( --draw unicode-star-dot )

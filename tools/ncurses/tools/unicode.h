@@ -142,3 +142,6 @@
 
 #define U2665_AW L"\u2665" /* "♥" BLACK HEART SUIT */
 #define U2665_A "\xE2\x99\xA5"
+
+#define U2764_AW L"\u2764" /* "❤" HEAVY BLACK HEART */
+#define U2764_A "\xE2\x9D\xA4"
