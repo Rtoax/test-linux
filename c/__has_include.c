@@ -5,6 +5,13 @@
 #  include <stdatomic.h>
 #  pragma message "found and include stdatomic.h"
 # endif
+# if __has_include (<panel.h>)
+#  include <panel.h>
+#  pragma message "found and include panel.h"
+# elif __has_include (<ncursesw/panel.h>)
+#  include <ncursesw/panel.h>
+#  pragma message "found and include ncursesw/panel.h"
+# endif
 #else
 # pragma message "compiler not support __has_include"
 #endif
