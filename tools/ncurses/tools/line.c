@@ -10,6 +10,7 @@
 #include "compat.h"
 #include "plot.h"
 #include "legend.h"
+#include "log.h"
 
 struct lgroup *plot_lgroup(const struct line_plotting *p, int idx)
 {
@@ -194,8 +195,16 @@ void line_add_value(struct line *l, double v, struct ln_x_value *x)
 
 static struct line *__create_line(const char *name, int color)
 {
-	struct line *new = malloc(sizeof(struct line));
-	const char *arg_name = dequeue_legend();
+	struct line *new;
+	const char *arg_name;
+
+	if (color >= C_MAX || color < C_GREEN) {
+		pc_error("__create_line() got invalid color %d.\n", color);
+		assert(0);
+	}
+
+	new = malloc(sizeof(struct line));
+	arg_name = dequeue_legend();
 
 	memset(new, 0, sizeof(struct line));
 

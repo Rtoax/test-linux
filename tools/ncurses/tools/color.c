@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
+#include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
 #include <malloc.h>
 #include "config.h"
 #include "color.h"
+#include "log.h"
 
 static chtype colors[C_MAX] = { 0 };
 
@@ -46,6 +48,10 @@ void init_flavor(bool transparent_bg)
 
 chtype getflavor(enum color_enum color)
 {
+	if (color >= C_MAX || color < C_GREEN) {
+		pc_error("getflavor() got invalid color %d.\n", color);
+		assert(0);
+	}
 	return colors[color];
 }
 
