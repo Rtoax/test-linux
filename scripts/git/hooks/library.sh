@@ -1,7 +1,9 @@
 #!/bin/bash
 # Copyright (C) 2026 Rong Tao. All rights reserved.
 
-readonly GIT_TOPDIR=$(git rev-parse --show-toplevel 2>/dev/null || :)
+export GIT_TOPDIR=$(git rev-parse --show-toplevel 2>/dev/null || :)
+export GIT_HOOKS_ROOT=$(dirname $(readlink -f ${BASH_SOURCE[0]}))
+export GIT_HOOKS_LIBRARY=${BASH_SOURCE[0]}
 
 declare -a try_add try_del try_modify try_rename try_rename2 try_all
 

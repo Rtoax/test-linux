@@ -146,4 +146,19 @@ fi
 test_linux_docs_check
 test_linux_template_check
 
+for dir in $(dirname ${try_all[@]} | sort -u)
+do
+	pc=${dir}/PRE_COMMIT
+	if [[ ! -f ${pc} ]]; then
+		continue
+	fi
+
+	if ! test -x ${pc}; then
+		fatal "'${pc}' do not have x permssion"
+	fi
+	GIT_HOOKS_ROOT=${GIT_HOOKS_ROOT} \
+	GIT_HOOKS_LIBRARY=${GIT_HOOKS_LIBRARY} \
+	${pc}
+done
+
 exit 0

@@ -1,0 +1,34 @@
+#!/bin/bash
+# Use to git/hooks pre-commit
+#
+# Usage: [VERBOSE=1] PRE_COMMIT
+set -e
+
+echo "[git-hooks] plotcake pre-commit"
+
+readonly PLOTCAKE_ROOT=$(realpath $(dirname $(realpath $0)))
+
+source ${GIT_HOOKS_LIBRARY}
+
+fatal() {
+	echo -e >&2 "\033[31mFATAL: ${@}\033[m"
+	exit 1
+}
+
+statistic_file_changes
+
+if [[ "${VERBOSE}" ]]; then
+	echo PLOTCAKE_ROOT=${PLOTCAKE_ROOT}
+	echo GIT_HOOKS_ROOT=${GIT_HOOKS_ROOT}
+	echo GIT_HOOKS_LIBRARY=${GIT_HOOKS_LIBRARY}
+	echo try_all=${try_all[@]}
+fi
+
+if [[ "${try_all[@]}" =~ "tools/ncurses/tools" ]]; then
+	conf=tools/ncurses/tools/config.h
+	conf_abs=${PLOTCAKE_ROOT}/config.h
+	if [[ ! " ${try_modify[@]} " =~ " ${conf} " ]] || \
+	   [[ "$(git diff --staged ${conf_abs} | grep -o '^+#define MY_VERSION')" != "+#define MY_VERSION" ]]; then
+		fatal "Must change version in ${conf}"
+	fi
+fi

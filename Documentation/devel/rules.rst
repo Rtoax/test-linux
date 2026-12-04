@@ -54,6 +54,18 @@ Private Tags
 - **Vers**: This tag indicates the software/hardware version of your system.
 
 
+Git Hooks
+---------
+
+Test-linux use git hooks in **scripts/git/hooks**. Specific hooks could has
+sub-hooks under each directory:
+
+- `pre-commit`: If a **PRE_COMMIT** file exists in a directory and the commit
+  includes changes to that directory, then this **PRE_COMMIT** file will be
+  executed during the `git commit` process. Additionally, the `GIT_HOOKS_ROOT`
+  environment variable can be used.
+
+
 Sub-Directories
 ---------------
 
@@ -97,25 +109,6 @@ Store all libraries of test-linux.
 
 Naming strategy **MODULE_NAME+_helpers**, for example, the **pthread** library
 is named **pthread_helpers**.
-
-
-Template of Test-Linux
-----------------------
-
-Store all template make files of test-linux.
-
-In the test-linux project, all Makefiles in the template directory have the
-`.mk` extension. The `.mk` extension better not be used in other directories.
-
-Template Syntax
-~~~~~~~~~~~~~~~
-
-If you want to check if a feature or software exists, you need to set `HAVE_`
-to either `n` or `y`, for example, in **cuda.mk** define `HAVE_CUDA=y` if cuda
-was installed in your system.
-
-`HAVE_` cannot be empty. For example, you cannot use `ifdef HAVE_CUDA` to
-determine whether CUDA is installed.
 
 
 Licenses
