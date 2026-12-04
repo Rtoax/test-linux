@@ -319,7 +319,7 @@ run_examples() {
 		fi
 
 		# Give enough time to finish drawing.
-		local sleep_new=${SLEEP_NEW:-0.5}
+		local sleep_new=${SLEEP_NEW:-0.6}
 		local sleep_keys=${SLEEP_KEYS:-0.1}
 		local sleep_resize=${SLEEP_RESIZE:-0.1}
 
