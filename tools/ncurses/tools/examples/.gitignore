@@ -1,2 +1,2 @@
-!/*.log
-/*.run.log
+!*.log
+*.run.log
