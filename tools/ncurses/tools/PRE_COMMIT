@@ -1,7 +1,7 @@
 #!/bin/bash
 # Use to git/hooks pre-commit
 #
-# Usage: [VERBOSE=1] PRE_COMMIT
+# Usage: [PCV=1] [PCF=1] PRE_COMMIT
 set -e
 
 echo "[git-hooks] plotcake pre-commit"
@@ -11,13 +11,15 @@ readonly PLOTCAKE_ROOT=$(realpath $(dirname $(realpath $0)))
 source ${GIT_HOOKS_LIBRARY}
 
 fatal() {
-	echo -e >&2 "\033[31mFATAL: ${@}\033[m"
-	exit 1
+	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try PCF=1 to force commit"
+	if [[ -z ${PCF} ]]; then
+		exit 1
+	fi
 }
 
 statistic_file_changes
 
-if [[ "${VERBOSE}" ]]; then
+if [[ "${PCV}" ]]; then
 	echo PLOTCAKE_ROOT=${PLOTCAKE_ROOT}
 	echo GIT_HOOKS_ROOT=${GIT_HOOKS_ROOT}
 	echo GIT_HOOKS_LIBRARY=${GIT_HOOKS_LIBRARY}
