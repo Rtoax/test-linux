@@ -2,7 +2,7 @@
 set -e
 
 readonly MYDIR=$(dirname $(realpath $0))
-. ${MYDIR}/../tools/lib-plotcake.sh
+. ${MYDIR}/../../tools/lib-plotcake.sh
 
 echo 1 2 3 | ${PLOTCAKE} \
 	--title "Dialog Help&Legend" \
