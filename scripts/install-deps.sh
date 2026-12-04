@@ -1390,9 +1390,11 @@ apk_add_packages()
 	pkgs_base+=( build-base )
 	pkgs_base+=( apk add git util-linux findutils grep less bash
 			pciutils vim usbutils make gcc jq ncurses musl-dev )
+	pkgs_base+=( ncurses-libs ncurses-static ncurses-doc libncursesw )
 	pkgs_base+=( clang22-extra-tools python3 )
 	pkgs_base+=( linux-headers )
 	pkgs_compiler+=( llvm ) # llc, etc.
+	pkgs_devel+=( ncurses-dev )
 }
 
 zypper_add_packages()
