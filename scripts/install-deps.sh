@@ -1388,6 +1388,7 @@ apt_add_packages()
 apk_add_packages()
 {
 	pkgs_base+=( build-base )
+	pkgs_base+=( argp-standalone )
 	pkgs_base+=( apk add git util-linux findutils grep less bash
 			pciutils vim usbutils make gcc jq ncurses musl-dev )
 	pkgs_base+=( ncurses-libs ncurses-static ncurses-doc libncursesw )
