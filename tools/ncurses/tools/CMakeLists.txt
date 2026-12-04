@@ -40,6 +40,8 @@ find_library(MATH m)
 find_library(NCURSESW ncursesw)
 find_library(NCURSES ncurses)
 find_library(PANEL panel)
+# Alpine musl-libc has no argp.h, use argp-standalone instead.
+find_library(ARGP_LIB argp)
 
 add_definitions("-D_GNU_SOURCE")
 add_definitions("-D__PLOTCAKE__")
@@ -56,6 +58,9 @@ endif()
 add_executable(plotcake ${SRC})
 target_link_libraries(plotcake PRIVATE ${MATH} ${NCURSESW} ${NCURSES} ${PANEL})
 target_link_libraries(plotcake PRIVATE ${JSON_C_LIBRARIES})
+if(ARGP_LIB)
+  target_link_libraries(plotcake PRIVATE ${ARGP_LIB})
+endif()
 
 install(TARGETS plotcake RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
 

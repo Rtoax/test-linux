@@ -1412,6 +1412,7 @@ apk_add_packages()
 	pkgs_base+=( util-linux )
 	pkgs_base+=( vim )
 	pkgs_compiler+=( llvm ) # llc, etc.
+	pkgs_devel+=( json-c-dev )
 	pkgs_devel+=( ncurses-dev )
 
 	if [[ ${force} ]]; then
