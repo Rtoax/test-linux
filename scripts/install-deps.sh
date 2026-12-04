@@ -541,9 +541,6 @@ while true; do
 	-f | --force)
 		shift
 		force=YES
-		dnf_args+=( --allowerasing )
-		dnf_args+=( --nobest )
-		dnf_args+=( --skip-broken )
 		;;
 	-v | --verbose)
 		shift
@@ -1149,8 +1146,12 @@ dnf_add_packages()
 	if [[ ${IS_DNF5} ]] && [[ ${force} ]]; then
 		dnf_args+=( --skip-unavailable )
 	fi
-	[[ ${force} ]] && dnf_args+=( --skip-broken )
-	[[ ${force} ]] && dnf_args+=( --nogpgcheck )
+	if [[ ${force} ]]; then
+		dnf_args+=( --skip-broken )
+		dnf_args+=( --nogpgcheck )
+		dnf_args+=( --allowerasing )
+		dnf_args+=( --nobest )
+	fi
 
 	return 0
 }
@@ -1412,6 +1413,11 @@ apk_add_packages()
 	pkgs_base+=( vim )
 	pkgs_compiler+=( llvm ) # llc, etc.
 	pkgs_devel+=( ncurses-dev )
+
+	if [[ ${force} ]]; then
+		apk_args+=( --force-broken-world )
+		apk_args+=( --no-cache )
+	fi
 }
 
 zypper_add_packages()
