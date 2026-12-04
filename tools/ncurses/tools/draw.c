@@ -4,6 +4,7 @@
 #include <malloc.h>
 #include <string.h>
 #include "config.h"
+#include "compat.h"
 #include "plot.h"
 #include "line.h"
 #include "unicode.h"

@@ -3,4 +3,12 @@
 #pragma once
 #include <curses.h>
 #include <ncurses.h>
+#ifdef __has_include
+#if __has_include(<panel.h>)
+#include <panel.h>
+#elif __has_include(<ncursesw/panel.h>)
 #include <ncursesw/panel.h>
+#endif
+#else /* not defined __has_include() */
+#include <ncursesw/panel.h>
+#endif

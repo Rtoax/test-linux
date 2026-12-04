@@ -1,14 +1,14 @@
 #include <stdio.h>
 
 #ifdef __has_include
-# if __has_include (<stdatomic.h>)
+# if __has_include(<stdatomic.h>)
 #  include <stdatomic.h>
 #  pragma message "found and include stdatomic.h"
 # endif
-# if __has_include (<panel.h>)
+# if __has_include(<panel.h>)
 #  include <panel.h>
 #  pragma message "found and include panel.h"
-# elif __has_include (<ncursesw/panel.h>)
+# elif __has_include(<ncursesw/panel.h>)
 #  include <ncursesw/panel.h>
 #  pragma message "found and include ncursesw/panel.h"
 # endif
