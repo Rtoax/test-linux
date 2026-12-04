@@ -36,12 +36,14 @@
 #endif
 #endif
 
+#if defined(__GLIBC_PREREQ) /* musl-libc not defined __GLIBC_PREREQ() */
 /**
  * glibc glibc-2.29.9000-225-g7b807a35a8dc
  * commit 7b807a35a8dc ("misc: Add twalk_r function")
  */
 #if __GLIBC_PREREQ(2, 29)
 #define USE_TWALK_R 1
+#endif
 #endif
 
 static int id_compare_ascend(const void *pa, const void *pb)
