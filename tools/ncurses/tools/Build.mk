@@ -3,6 +3,7 @@ include expect.mk
 include file.mk
 include json-c.mk
 include ncurses.mk
+include os.mk
 include tmux.mk
 
 subdir-y += tools
@@ -24,6 +25,9 @@ CFLAGS_id-handler.1 := -DTEST_MAIN
 LDFLAGS += -lm
 LDFLAGS += ${json-c-ldflags}
 LDFLAGS += ${ncurses-ldflags}
+ifeq ($(call is_os_any_of,alpine),y)
+  LDFLAGS += -largp
+endif
 
 SFX_MAX_N := 21
 
