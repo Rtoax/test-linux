@@ -20,6 +20,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
 

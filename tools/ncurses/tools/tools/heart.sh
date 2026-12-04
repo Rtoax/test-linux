@@ -26,6 +26,6 @@ do
 	sleep 0.01
 done | ${PLOTCAKE} --title "I love you!!" \
 	--draw unicode-heart-dot --color red --legend 'Rong Tao' \
-	--draw unicode-heart-dot --color red --legend 'Xue Yuehua' \
+	--draw unicode-white-heart-dot --color red --legend 'Xue Yuehua' \
 	--axis-curve-type empty \
 	-o heart "${@}"

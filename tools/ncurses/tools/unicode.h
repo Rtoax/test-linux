@@ -137,5 +137,8 @@
 #define U2605_AW L"\u2605" /* "★" BLACK STAR */
 #define U2605_A "\xE2\x98\x85"
 
+#define U2661_AW L"\u2661" /* "♡" WHITE HEART SUIT */
+#define U2661_A "\xE2\x99\xA1"
+
 #define U2665_AW L"\u2665" /* "♥" BLACK HEART SUIT */
 #define U2665_A "\xE2\x99\xA5"
