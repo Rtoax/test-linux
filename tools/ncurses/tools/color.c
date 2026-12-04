@@ -87,7 +87,7 @@ void reset_data_color_queue(void)
 	idx_data_colors = -1;
 }
 
-enum color_enum nextdata_color(enum color_enum c)
+enum color_enum next_data_color(enum color_enum c)
 {
 	enum color_enum color = dequeue_data_color();
 	if (color != C_UNKNOWN)

@@ -22,7 +22,7 @@ static int __add_scatter(struct scatter_plotting *sp, int i)
 {
 	char name[64] = { 0 };
 	snprintf(name, 64, "scatter%d", i);
-	enum color_enum color = nextdata_color(i);
+	enum color_enum color = next_data_color(i);
 
 	if (i < get_nr_draw_ops()) {
 		return new_scatter(sp, name, color) ? 0 : -EEXIST;
