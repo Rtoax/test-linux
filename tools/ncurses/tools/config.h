@@ -2,7 +2,7 @@
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
 #pragma once
 
-#define MY_VERSION "v1.16.15"
+#define MY_VERSION "v1.16.16"
 #define GIT_REPO "github.com/rtoax/plotcake"
 
 #define EXPIRED_USECS_SHIFT 60000000UL /* 60s, key left, right */
