@@ -210,6 +210,8 @@ AXIS_CURVE_NOT_SUPPORT_TYPES=(
 		unicode-thin-dashed
 		unicode-area-chart
 		unicode-heart-dot
+		unicode-white-heart-dot
+		unicode-heavy-heart-dot
 		unicode-star-dot
 		unicode-small-square-dot
 		unicode-white-small-square-dot
@@ -219,6 +221,11 @@ AXIS_CURVE_NOT_SUPPORT_TYPES=(
 		unicode-white-triangle-dot
 		unicode-small-triangle-dot
 		unicode-white-small-triangle-dot
+		unicode-circle-dot
+		unicode-white-circle-dot
+		unicode-concentric-circles-dot
+		unicode-dotted-circle-dot
+		unicode-large-circle-dot
 		utf8-dot
 )
 for axis in ${DRAW_OPS_TYPES[@]}
