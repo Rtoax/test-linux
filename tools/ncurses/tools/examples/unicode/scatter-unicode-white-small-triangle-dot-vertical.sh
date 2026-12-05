@@ -1,0 +1,1 @@
+unicode-white-small-triangle-dot-vertical.sh

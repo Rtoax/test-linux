@@ -1,0 +1,1 @@
+unicode-heart-dot-vertical.sh

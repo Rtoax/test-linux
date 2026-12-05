@@ -1,0 +1,1 @@
+unicode-large-circle-dot-vertical.sh

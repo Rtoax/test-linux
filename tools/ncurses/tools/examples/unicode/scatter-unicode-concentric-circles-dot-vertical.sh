@@ -1,0 +1,1 @@
+unicode-concentric-circles-dot-vertical.sh

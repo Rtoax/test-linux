@@ -1,0 +1,1 @@
+unicode-area-chart-vertical.sh

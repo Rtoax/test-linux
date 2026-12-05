@@ -1,0 +1,1 @@
+unicode-small-square-dot-vertical.sh

@@ -7,10 +7,15 @@ readonly MYDIR=$(dirname $(realpath $0))
 readonly name=$(basename ${0})
 declare -a args
 declare is_vertical=
+declare is_scatter=
 
 if [[ ${name} =~ vertical ]]; then
 	args+=( --vertical-plotting )
 	is_vertical=ON
+fi
+
+if [[ ${name} =~ scatter ]]; then
+	is_scatter=ON
 fi
 
 if [[ ${name} =~ unicode-bold-line ]]; then
@@ -107,7 +112,11 @@ fi
 
 for i in $(seq -10 1 10) $(seq 10 -1 -10)
 do
-	echo $i $(($i + 10))
+	if [[ ${is_scatter} ]]; then
+		echo "($i,$i)"
+	else
+		echo $i $(($i + 10))
+	fi
 	sleep 0.0001
 done | ${PLOTCAKE} \
 	--title "Multi Line${is_vertical:+ Vertical}" \

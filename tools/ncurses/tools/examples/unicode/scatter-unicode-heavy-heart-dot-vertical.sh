@@ -1,0 +1,1 @@
+unicode-heavy-heart-dot-vertical.sh

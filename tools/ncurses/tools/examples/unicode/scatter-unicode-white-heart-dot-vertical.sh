@@ -1,0 +1,1 @@
+unicode-white-heart-dot-vertical.sh
