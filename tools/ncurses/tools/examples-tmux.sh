@@ -421,9 +421,11 @@ run_examples() {
 	done
 
 	echo "#################################################################"
+	local idx=1
 	for example in ${!examples_rslt[@]}
 	do
-		printf "%-64s %-8s\n" ${example} ${examples_rslt[${example}]}
+		printf "%-4d %-64s %-8s\n" ${idx} ${example} ${examples_rslt[${example}]}
+		idx=$((idx + 1))
 	done
 }
 
