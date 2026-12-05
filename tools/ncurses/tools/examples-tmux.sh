@@ -260,7 +260,7 @@ check_legends_dialog() {
 
 run_examples() {
 	local EXAMPLES_DIR=${MYDIR}/examples
-	local scripts=( $(find ${EXAMPLES_DIR} -name '*.sh') )
+	local scripts=( $(find ${EXAMPLES_DIR} -name '*.sh' | sort) )
 	local script key
 
 	tmux_session="plotcake-test-examples"

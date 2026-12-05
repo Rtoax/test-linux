@@ -134,6 +134,22 @@
 #define U25C4_AW L"\u25C4" /* "◄" BLACK LEFT-POINTING POINTER */
 #define U25C4_A "\xE2\x97\x84"
 
+#define U25C6_AW L"\u25C6" /* "◆" BLACK DIAMOND */
+#define U25C6_A "\xE2\x97\x86"
+
+#define U25C7_AW L"\u25C7" /* "◇" WHITE DIAMOND */
+#define U25C7_A "\xE2\x97\x87"
+
+#define U25C8_AW \
+	L"\u25C8" /* "◈" WHITE DIAMOND CONTAINING BLACK SMALL DIAMOND */
+#define U25C8_A "\xE2\x97\x88"
+
+#define U25C9_AW L"\u25C9" /* "◉" FISHEYE */
+#define U25C9_A "\xE2\x97\x89"
+
+#define U25CA_AW L"\u25CA" /* "◊" LOZENGE */
+#define U25CA_A "\xE2\x97\x8A"
+
 #define U25CB_AW L"\u25CB" /* "○" WHITE CIRCLE */
 #define U25CB_A "\xE2\x97\x8B"
 
@@ -157,6 +173,9 @@
 
 #define U2665_AW L"\u2665" /* "♥" BLACK HEART SUIT */
 #define U2665_A "\xE2\x99\xA5"
+
+#define U2756_AW L"\u2756" /* "❖" BLACK DIAMOND MINUS WHITE X */
+#define U2756_A "\xE2\x9D\x96"
 
 #define U2764_AW L"\u2764" /* "❤" HEAVY BLACK HEART */
 #define U2764_A "\xE2\x9D\xA4"

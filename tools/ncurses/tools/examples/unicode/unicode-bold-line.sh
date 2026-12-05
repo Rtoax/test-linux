@@ -82,6 +82,24 @@ elif [[ ${name} =~ unicode-dotted-circle-dot ]]; then
 elif [[ ${name} =~ unicode-large-circle-dot ]]; then
 	args+=( --draw unicode-large-circle-dot )
 	args+=( --draw unicode-large-circle-dot )
+elif [[ ${name} =~ unicode-diamond-dot ]]; then
+	args+=( --draw unicode-diamond-dot )
+	args+=( --draw unicode-diamond-dot )
+elif [[ ${name} =~ unicode-white-diamond-dot ]]; then
+	args+=( --draw unicode-white-diamond-dot )
+	args+=( --draw unicode-white-diamond-dot )
+elif [[ ${name} =~ unicode-white-diamond-containing-small-diamond-dot ]]; then
+	args+=( --draw unicode-white-diamond-containing-small-diamond-dot )
+	args+=( --draw unicode-white-diamond-containing-small-diamond-dot )
+elif [[ ${name} =~ unicode-fisheye-dot ]]; then
+	args+=( --draw unicode-fisheye-dot )
+	args+=( --draw unicode-fisheye-dot )
+elif [[ ${name} =~ unicode-lozenge-dot ]]; then
+	args+=( --draw unicode-lozenge-dot )
+	args+=( --draw unicode-lozenge-dot )
+elif [[ ${name} =~ unicode-diamond-minus-white-x-dot ]]; then
+	args+=( --draw unicode-diamond-minus-white-x-dot )
+	args+=( --draw unicode-diamond-minus-white-x-dot )
 else
 	echo >&2 "ERROR: could not parse '${name}'"
 	exit 1

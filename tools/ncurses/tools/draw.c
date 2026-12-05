@@ -505,6 +505,15 @@ DRAW_DOT_TMPL_UNICODE(concentric-circles, concentric_circles, U25CE_A,
 		      U25CE_AW);
 DRAW_DOT_TMPL_UNICODE(dotted-circle, dotted_circle, U25CC_A, U25CC_AW);
 DRAW_DOT_TMPL_UNICODE(large-circle, large_circle, U25EF_A, U25EF_AW);
+DRAW_DOT_TMPL_UNICODE(diamond, diamond, U25C6_A, U25C6_AW);
+DRAW_DOT_TMPL_UNICODE(white-diamond, white_diamond, U25C7_A, U25C7_AW);
+DRAW_DOT_TMPL_UNICODE(white-diamond-containing-small-diamond,
+		      white_diamond_containing_small_diamond, U25C8_A,
+		      U25C8_AW);
+DRAW_DOT_TMPL_UNICODE(fisheye, fisheye, U25C9_A, U25C9_AW);
+DRAW_DOT_TMPL_UNICODE(lozenge, lozenge, U25CA_A, U25CA_AW);
+DRAW_DOT_TMPL_UNICODE(diamond-minus-white-x, diamond_minus_white_x, U2756_A,
+		      U2756_AW);
 // clang-format on
 
 static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
@@ -541,6 +550,15 @@ static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
 		&unicode_dotted_circle_dot_draw_ops,
 	[DRAW_OPS_UNICODE_LARGE_CIRCLR_DOT] =
 		&unicode_large_circle_dot_draw_ops,
+	[DRAW_OPS_UNICODE_DIAMOND_DOT] = &unicode_diamond_dot_draw_ops,
+	[DRAW_OPS_UNICODE_WHITE_DIAMOND_DOT] =
+		&unicode_white_diamond_dot_draw_ops,
+	[DRAW_OPS_UNICODE_WHITE_DIAMOND_CONTAINING_SMALL_DIAMOND_DOT] =
+		&unicode_white_diamond_containing_small_diamond_dot_draw_ops,
+	[DRAW_OPS_UNICODE_FISHEYE_DOT] = &unicode_fisheye_dot_draw_ops,
+	[DRAW_OPS_UNICODE_LOZENGE_DOT] = &unicode_lozenge_dot_draw_ops,
+	[DRAW_OPS_UNICODE_DIAMOND_MINUS_WHITE_X_DOT] =
+		&unicode_diamond_minus_white_x_dot_draw_ops,
 
 	[DRAW_OPS_UTF8_LINE] = &utf8_line_draw_ops,
 	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,

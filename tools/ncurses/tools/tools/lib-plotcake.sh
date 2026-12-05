@@ -45,6 +45,12 @@ readonly DRAW_OPS_TYPES_CONST=(
 	unicode-concentric-circles-dot
 	unicode-dotted-circle-dot
 	unicode-large-circle-dot
+	unicode-diamond-dot
+	unicode-white-diamond-dot
+	unicode-white-diamond-containing-small-diamond-dot
+	unicode-fisheye-dot
+	unicode-lozenge-dot
+	unicode-diamond-minus-white-x-dot
 	utf8-line
 	utf8-dot
 	empty
