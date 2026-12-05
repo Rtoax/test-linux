@@ -296,7 +296,7 @@ run_examples() {
 
 		if [[ -f ${conf} ]]; then
 			echo "# Conf: ${conf}"
-			source ${conf}
+			source ${conf} $(basename ${conf})
 
 			if [[ ${example_type} == plotting ]]; then
 				if [[ -z ${FIFO_PATH} ]]; then
@@ -322,6 +322,7 @@ run_examples() {
 		local sleep_new=${SLEEP_NEW:-0.8}
 		local sleep_keys=${SLEEP_KEYS:-0.1}
 		local sleep_resize=${SLEEP_RESIZE:-0.1}
+		local sleep_fifocmd=${SLEEP_FIFOCMD:-0.1}
 
 		if [[ -z ${update_examples} ]] && [[ ! -f ${expect_log} ]]; then
 			error "Not found ${expect_log}"
@@ -337,6 +338,7 @@ run_examples() {
 		echo "# SleepNew: ${sleep_new} seconds"
 		echo "# SleepKeys: ${sleep_keys} seconds"
 		echo "# SleepResize: ${sleep_resize} seconds"
+		echo "# SleepFIFOcmd: ${sleep_fifocmd} seconds"
 		echo "# SEND_KEYS: ( ${SEND_KEYS[@]} )"
 
 		rm -f ${run_log}
@@ -365,9 +367,19 @@ run_examples() {
 		if [[ ${FIFO_PATH} ]]; then
 			for cmd in "${FIFO_COMMANDS[@]}"
 			do
-				eval "${cmd}" | tee ${FIFO_PATH}
-				capture_pane | tee --append ${run_log}
+				if [[ "${cmd:0:10}" == "WINRESIZE:" ]]; then
+					local col=$(echo ${cmd} | tr ':' ' ' | awk '{print $2}')
+					local row=$(echo ${cmd} | tr ':' ' ' | awk '{print $3}')
+					resize_window ${col} ${row}
+					sleep ${sleep_resize}
+					capture_pane | tee --append ${run_log}
+				else
+					eval "${cmd}" | tee ${FIFO_PATH}
+					sleep ${sleep_fifocmd}
+					capture_pane | tee --append ${run_log}
+				fi
 			done
+			sleep 0.1
 			echo EOFQUIT | tee ${FIFO_PATH}
 		fi
 
@@ -402,6 +414,7 @@ run_examples() {
 		SLEEP_NEW=
 		SLEEP_KEYS=
 		SLEEP_RESIZE=
+		SLEEP_FIFOCMD=
 		SEND_KEYS=()
 		FIFO_PATH=
 		FIFO_COMMANDS=()
