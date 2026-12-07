@@ -3,7 +3,7 @@
 #
 # Copyright (C) 2025-2026 Rong Tao. All rights reserved.
 #
-# Usage: update-copyright [FILE...]
+# Usage: update-copyright [OPTIONS] [FILE...]
 #
 set -e
 
