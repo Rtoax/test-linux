@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <cuda_runtime.h>
+#include "cuda_helpers.h"
 
 extern "C" __global__ void assert_kernel(bool v)
 {
@@ -14,6 +15,6 @@ int main(void)
 {
 	assert_kernel<<<1, 1, 0>>>(false);
 	/* flush printf */
-	cudaDeviceSynchronize();
+	CUDA_RUNTIME_CHECK_EXIT(cudaDeviceSynchronize());
 	return 0;
 }
