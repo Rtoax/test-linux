@@ -6,6 +6,13 @@ ${OUTPUT}examples.sh.prog.log: plotcake
 ${OUTPUT}examples.exp.prog.log: plotcake
 ${OUTPUT}examples-tmux.sh.prog.log: plotcake
 ${OUTPUT}examples-tmux.sh.prog.log.1: plotcake
+${OUTPUT}examples-tmux.sh.prog.log.2: plotcake
+${OUTPUT}examples-tmux.sh.prog.log.3: plotcake
+${OUTPUT}examples-tmux.sh.prog.log.11: plotcake
+${OUTPUT}examples-tmux.sh.prog.log.12: plotcake
+${OUTPUT}examples-tmux.sh.prog.log.13: plotcake
+${OUTPUT}examples-tmux.sh.prog.log.14: plotcake
+${OUTPUT}examples-tmux.sh.prog.log.20: plotcake
 
 include make.mk
 

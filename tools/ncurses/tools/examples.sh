@@ -233,6 +233,8 @@ AXIS_CURVE_NOT_SUPPORT_TYPES=(
 		unicode-lozenge-dot
 		unicode-diamond-minus-white-x-dot
 		utf8-dot
+		utf8-plus-dot
+		utf8-star-dot
 )
 for axis in ${DRAW_OPS_TYPES[@]}
 do

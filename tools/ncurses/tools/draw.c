@@ -311,6 +311,18 @@ static void utf8_horizon_dot(const struct plot *p, WINDOW *win, int y, int x,
 	__utf8_horizon(p, win, y, x, n, ".");
 }
 
+static void utf8_horizon_plus_dot(const struct plot *p, WINDOW *win, int y,
+				  int x, int n)
+{
+	__utf8_horizon(p, win, y, x, n, "+");
+}
+
+static void utf8_horizon_star_dot(const struct plot *p, WINDOW *win, int y,
+				  int x, int n)
+{
+	__utf8_horizon(p, win, y, x, n, "*");
+}
+
 static void __utf8_vertical(const struct plot *p, WINDOW *win, int y, int x,
 			    int n, char ch)
 {
@@ -327,6 +339,18 @@ static void utf8_vertical_dot(const struct plot *p, WINDOW *win, int y, int x,
 			      int n)
 {
 	__utf8_vertical(p, win, y, x, n, '.');
+}
+
+static void utf8_vertical_plus_dot(const struct plot *p, WINDOW *win, int y,
+				   int x, int n)
+{
+	__utf8_vertical(p, win, y, x, n, '+');
+}
+
+static void utf8_vertical_star_dot(const struct plot *p, WINDOW *win, int y,
+				   int x, int n)
+{
+	__utf8_vertical(p, win, y, x, n, '*');
 }
 
 static void utf8_cross(const struct plot *p, WINDOW *win, int y, int x)
@@ -349,9 +373,19 @@ static void utf8_rarrow(const struct plot *p, WINDOW *win, int y, int x)
 	mvwprintw(win, y, x, ">");
 }
 
-static void utf8_point(const struct plot *p, WINDOW *win, int y, int x)
+static void utf8_dot(const struct plot *p, WINDOW *win, int y, int x)
 {
 	mvwprintw(win, y, x, ".");
+}
+
+static void utf8_plus_dot(const struct plot *p, WINDOW *win, int y, int x)
+{
+	mvwprintw(win, y, x, "+");
+}
+
+static void utf8_star_dot(const struct plot *p, WINDOW *win, int y, int x)
+{
+	mvwprintw(win, y, x, "*");
 }
 
 /**
@@ -453,21 +487,49 @@ static const struct draw_operations utf8_line_draw_ops = {
 	.uarrow = utf8_uarrow,
 	.darrow = utf8_darrow,
 	.rarrow = utf8_rarrow,
-	.point = utf8_point,
+	.point = utf8_dot,
 };
 
 static const struct draw_operations utf8_dot_draw_ops = {
 	.name = "utf8-dot",
 	.horizon = utf8_horizon_dot,
 	.vertical = utf8_vertical_dot,
-	.ulcorner = utf8_point,
-	.llcorner = utf8_point,
-	.urcorner = utf8_point,
-	.lrcorner = utf8_point,
-	.uarrow = utf8_point,
-	.darrow = utf8_point,
-	.rarrow = utf8_point,
-	.point = utf8_point,
+	.ulcorner = utf8_dot,
+	.llcorner = utf8_dot,
+	.urcorner = utf8_dot,
+	.lrcorner = utf8_dot,
+	.uarrow = utf8_dot,
+	.darrow = utf8_dot,
+	.rarrow = utf8_dot,
+	.point = utf8_dot,
+};
+
+static const struct draw_operations utf8_plus_dot_draw_ops = {
+	.name = "utf8-plus-dot",
+	.horizon = utf8_horizon_plus_dot,
+	.vertical = utf8_vertical_plus_dot,
+	.ulcorner = utf8_plus_dot,
+	.llcorner = utf8_star_dot,
+	.urcorner = utf8_star_dot,
+	.lrcorner = utf8_star_dot,
+	.uarrow = utf8_star_dot,
+	.darrow = utf8_star_dot,
+	.rarrow = utf8_star_dot,
+	.point = utf8_star_dot,
+};
+
+static const struct draw_operations utf8_star_dot_draw_ops = {
+	.name = "utf8-star-dot",
+	.horizon = utf8_horizon_star_dot,
+	.vertical = utf8_vertical_star_dot,
+	.ulcorner = utf8_star_dot,
+	.llcorner = utf8_star_dot,
+	.urcorner = utf8_star_dot,
+	.lrcorner = utf8_star_dot,
+	.uarrow = utf8_star_dot,
+	.darrow = utf8_star_dot,
+	.rarrow = utf8_star_dot,
+	.point = utf8_star_dot,
 };
 
 static const struct draw_operations empty_draw_ops = {
@@ -562,6 +624,8 @@ static const struct draw_operations *draw_ops[DRAW_OPS_MAX] = {
 
 	[DRAW_OPS_UTF8_LINE] = &utf8_line_draw_ops,
 	[DRAW_OPS_UTF8_DOT] = &utf8_dot_draw_ops,
+	[DRAW_OPS_UTF8_PLUS_DOT] = &utf8_plus_dot_draw_ops,
+	[DRAW_OPS_UTF8_STAR_DOT] = &utf8_star_dot_draw_ops,
 	[DRAW_OPS_EMPTY] = &empty_draw_ops,
 };
 

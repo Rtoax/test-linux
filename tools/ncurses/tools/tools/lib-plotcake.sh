@@ -53,6 +53,8 @@ readonly DRAW_OPS_TYPES_CONST=(
 	unicode-diamond-minus-white-x-dot
 	utf8-line
 	utf8-dot
+	utf8-plus-dot
+	utf8-star-dot
 	empty
 )
 
