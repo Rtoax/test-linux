@@ -42,6 +42,8 @@ __device__ void dev_func3(const char *name)
 __global__ void kern_func1(void *p)
 {
 	dev_func1("func1");
+	dev_func1("func1");
+
 	printf("%s: p = %p\n", __func__, p);
 
 	__syncthreads();
@@ -50,12 +52,14 @@ __global__ void kern_func1(void *p)
 __global__ void kern_func2(int a1)
 {
 	dev_func2("func2");
+	dev_func2("func2");
 
 	__syncthreads();
 }
 
 __global__ void kern_func3(int a1)
 {
+	dev_func3("func3");
 	dev_func3("func3");
 
 	__syncthreads();
