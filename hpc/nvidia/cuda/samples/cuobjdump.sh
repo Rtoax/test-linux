@@ -15,11 +15,12 @@ run --version
 run --help
 run --all-fatbin ${ELF}
 run --dump-elf -elf ${ELF}
-run --dump-sass -sass ${ELF}
+run --dump-sass -sass ${ELF} --sort-functions
 run --dump-elf-symbols -symbols ${ELF}
 run --dump-ptx -ptx ${ELF}
 run --dump-resource-usage -res-usage ${ELF}
 
 run --list-elf ${ELF}
 run --list-ptx ${ELF}
+run --list-text ${ELF}
 run --sort-functions ${ELF}

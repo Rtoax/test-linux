@@ -12,30 +12,49 @@
 
 #define CALL_KERNEL(func, ...) func<<<1, 1, 0>>>(__VA_ARGS__)
 
-__device__ int dev_a = 0;
-__constant__ __device__ int dev_const_a = 0;
+__device__ int dev_i1 = 0;
+__device__ int dev_i2 = 0;
+__device__ int dev_i3 = 0;
+__constant__ __device__ int dev_const_i1 = 0;
 char *g_p = NULL;
 
 /* call by kernel/device, run by device */
-__device__ void dev_foo(const char *name)
+__device__ void dev_func1(const char *name)
 {
 	/* warpSize is a constant in kernel */
 	printf("Hello from GPU %s, laneid=%d, warpSize = %d.\n", name,
 	       __laneid(), warpSize);
 }
 
-/* call by host, run by device */
-__global__ void kern_func(void *p)
+__device__ void dev_func2(const char *name)
 {
-	dev_foo("func");
+	dev_func1(name);
+}
+
+__device__ void dev_func3(const char *name)
+{
+	dev_func1(name);
+}
+
+/* call by host, run by device */
+__global__ void kern_func1(void *p)
+{
+	dev_func1("func1");
 	printf("%s: p = %p\n", __func__, p);
 
 	__syncthreads();
 }
 
-__global__ void kern_func1(int a1)
+__global__ void kern_func2(int a1)
 {
-	dev_foo("func1");
+	dev_func2("func2");
+
+	__syncthreads();
+}
+
+__global__ void kern_func3(int a1)
+{
+	dev_func3("func3");
 
 	__syncthreads();
 }
@@ -53,8 +72,9 @@ int main(void)
 
 	printf("g_p = %p\n", g_p);
 
-	CALL_KERNEL(kern_func, g_p);
-	CALL_KERNEL(kern_func1, 1);
+	CALL_KERNEL(kern_func1, g_p);
+	CALL_KERNEL(kern_func2, 1);
+	CALL_KERNEL(kern_func3, 1);
 	host_func();
 
 	cudaFree(g_p);
