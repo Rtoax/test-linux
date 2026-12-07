@@ -12,11 +12,9 @@
 #include "fatbin.hpp"
 #include "fatbin-hip.hpp"
 
-
 static unsigned __hipFatMAGIC2 = 0x48495046;	// "HIPF"
 static unsigned __cudaFatMAGIC2 = FATBINC_MAGIC;
 static unsigned __hcFatMAGIC2 = 0x48504343;	// "HPCC"
-
 
 /**
  * /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h

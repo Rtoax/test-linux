@@ -1,5 +1,7 @@
 libcuda.so.1 {
 	global:
+		cuInit;
+		cuGetErrorName;
 		cuDeviceGet;
 		cuDeviceSet;
 		cuDeviceComputeCapability;

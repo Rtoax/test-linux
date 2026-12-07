@@ -3,10 +3,8 @@
 #include <stdlib.h>
 #include "debug.h"
 
-
 bool fakecuda_debug = false;
 bool fakecuda_dump = false;
-
 
 void __attribute__((constructor)) __attribute__((visibility("default")))
 _fakecuda_start(void)

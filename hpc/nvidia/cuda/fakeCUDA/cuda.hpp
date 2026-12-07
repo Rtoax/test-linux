@@ -9,6 +9,10 @@
 extern "C" {
 #endif
 
+CUresult CUDAAPI cuInit(unsigned int Flags);
+
+CUresult cuGetErrorName(CUresult error, const char **pStr);
+
 CUresult cuDeviceGet(CUdevice *device, int ordinal);
 
 CUresult cuDeviceComputeCapability(int *major, int *minor, CUdevice dev);

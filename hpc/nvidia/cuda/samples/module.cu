@@ -9,17 +9,29 @@
 #elif defined(HAVE_HIP)
 #define MODULE_CUBIN	".output/parallel.hip_fatbin"
 #else
-#define MODULE_CUBIN	".output/hello.cubin"
+#define MODULE_CUBIN	".output/hello.cu.cubin"
 #endif
-#define MODULE_FUNC	"kern_func"
+#define MODULE_FUNC	"_Z10kern_func1Pv"
 
 int main(void)
 {
 	CUmodule mod;
+	CUdevice dev;
 	CUfunction func;
+	CUcontext ctx;
 
-	cuModuleLoad(&mod, MODULE_CUBIN);
-	cuModuleGetFunction(&func, mod, MODULE_FUNC);
+	CHECK_CUDA_ERROR_EXIT(cuInit(0));
+	CHECK_CUDA_ERROR_EXIT(cuDeviceGet(&dev, 0));
+	CHECK_CUDA_ERROR_EXIT(cuCtxCreate(&ctx, 0, 0, dev));
 
+	CHECK_CUDA_ERROR_EXIT(cuModuleLoad(&mod, MODULE_CUBIN));
+	CHECK_CUDA_ERROR_EXIT(cuModuleGetFunction(&func, mod, MODULE_FUNC));
+
+#if 0 // TODO
+	CHECK_CUDA_ERROR_EXIT(
+		cuLaunchKernel(func, 1, 1, 1, 1, 1, 1, 0, NULL, NULL, NULL));
+#endif
+
+	cuCtxDestroy(ctx);
 	return 0;
 }

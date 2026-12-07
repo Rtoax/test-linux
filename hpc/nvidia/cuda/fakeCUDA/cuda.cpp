@@ -2,7 +2,12 @@
 /* Copyright (C) 2025-2026 Rong Tao. All rights reserved. */
 #include "device.h"
 #include "cuda.hpp"
+#include "debug.h"
 
+CUresult CUDAAPI cuInit(unsigned int Flags)
+{
+	return CUDA_SUCCESS;
+}
 
 CUresult cuDeviceGet(CUdevice *device, int ordinal)
 {
@@ -25,5 +30,13 @@ CUresult cuDeviceComputeCapability(int *major, int *minor, CUdevice dev)
 	*major = devMajor(dev);
 	*minor = devMinor(dev);
 
+	return CUDA_SUCCESS;
+}
+
+CUresult cuGetErrorName(CUresult error, const char **pStr)
+{
+	DEBUG_WARN("GetErrorName: %d\n", error);
+	/* TODO: add more */
+	*pStr = "Success";
 	return CUDA_SUCCESS;
 }
