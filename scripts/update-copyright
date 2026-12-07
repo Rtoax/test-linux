@@ -49,8 +49,10 @@ gen_copyright() {
 }
 
 # $1: file path
-# $2: old copyright, format: "Copyright (C) Y-Y AUTHOR", etc.
-# $3: new copyright, format: "Copyright (C) Y-Y AUTHOR"
+# $2: old copyright
+# $3: new copyright
+#
+# Copyright format: "Copyright (C) Y-Y AUTHOR"
 replace_copyright() {
 	local file=$1
 	local old="$2"
