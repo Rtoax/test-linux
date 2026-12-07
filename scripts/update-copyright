@@ -136,6 +136,7 @@ do
 	[[ -L ${f} ]] && continue
 	[[ ${f:0:6} == ./.git ]] && continue
 	[[ "${f}" == *"Documentation/conf.py"* ]] && continue
+	[[ "${f}" == *"Documentation/build"* ]] && continue
 
 	__replace() {
 		if [[ "${old}" ]]; then
