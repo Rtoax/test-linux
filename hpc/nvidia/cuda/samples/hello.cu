@@ -4,6 +4,8 @@
  * elf sections of metax: commit 047883bd3538 ("metax: hello.hpcc: ELF section info")
  * elf sections of cuda:  commit bd1c08a6a95f ("cuda: hello.c: see elf sections")
  * elf dump PTX and SASS: commit 306555e1b4e6 ("nvidia: PTX and SASS")
+ *
+ * cuda: commit a247864c7623 ("cuda/samples: cuobjdump --dump-elf-symbols")
  */
 #include <stdio.h>
 #include <cuda_runtime.h>

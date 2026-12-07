@@ -16,6 +16,7 @@ run --help
 run --all-fatbin ${ELF}
 run --dump-elf -elf ${ELF}
 run --dump-sass -sass ${ELF} --sort-functions
+# CUDA: commit a247864c7623 ("cuda/samples: cuobjdump --dump-elf-symbols")
 run --dump-elf-symbols -symbols ${ELF}
 run --dump-ptx -ptx ${ELF}
 run --dump-resource-usage -res-usage ${ELF}
