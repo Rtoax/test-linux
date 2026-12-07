@@ -631,7 +631,7 @@ int get_nr_draw_ops(void)
 
 enum draw_ops_type_enum dequeue_draw_ops(void)
 {
-	if (nr_draws <= 0 || idx_draw >= nr_draws)
+	if (nr_draws <= 0 || idx_draw >= nr_draws - 1)
 		return DRAW_OPS_DEFAULT;
 	return draws[++idx_draw];
 }

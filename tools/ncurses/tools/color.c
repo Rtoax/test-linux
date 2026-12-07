@@ -77,7 +77,7 @@ int get_nr_data_colors(void)
  */
 enum color_enum dequeue_data_color(void)
 {
-	if (nr_data_colors <= 0 || idx_data_colors >= nr_data_colors)
+	if (nr_data_colors <= 0 || idx_data_colors >= nr_data_colors - 1)
 		return C_UNKNOWN;
 	return data_colors[++idx_data_colors];
 }
