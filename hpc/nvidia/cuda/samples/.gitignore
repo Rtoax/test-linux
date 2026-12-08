@@ -119,3 +119,7 @@
 /__STDC__-hip
 /__STDC__-hpcc
 /__STDC__-luca
+/__NVCC__
+/__NVCC__-hip
+/__NVCC__-hpcc
+/__NVCC__-luca

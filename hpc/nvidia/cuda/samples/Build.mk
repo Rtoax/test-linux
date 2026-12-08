@@ -13,7 +13,7 @@ common-exe += device
 common-exe += dim3
 common-exe += event
 common-exe += float
-common-exe += __GNUC__ __STDC__
+common-exe += __GNUC__ __STDC__ __NVCC__
 common-exe += hello
 common-exe += graph
 common-exe += stream
@@ -83,6 +83,7 @@ matrix-c-fp32-objs := matrix-fp32.o
 matrix-c-fp64-objs := matrix-fp64.o
 
 CFLAGS += -I..
+CFLAGS_NVCC___NVCC__ := -rdc=true
 CFLAGS_matrix-fp64 := -DTEST_FP64=1
 CFLAGS_matrix-fp32 := -DTEST_FP32=1
 CFLAGS_NVCC_matrix-fp64 := -DTEST_FP64=1
