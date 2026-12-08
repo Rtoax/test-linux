@@ -4,6 +4,8 @@
 # Copyright (C) 2026 Rong Tao. All rights reserved.
 #
 # Depends: tmux
+#          old version:
+#          - Centos8 tmux 2.7
 #
 # Envs:
 #
@@ -41,6 +43,10 @@ declare -A examples_rslt
 filter_examples=
 update_examples=
 enable_verbose_mode=
+
+readonly tmux_version=$(tmux -V | grep -Eo '[0-9]+\.[0-9]+')
+readonly tmux_major=$(echo ${tmux_version} | tr '.' ' ' | awk '{print $1}')
+readonly tmux_minor=$(echo ${tmux_version} | tr '.' ' ' | awk '{print $2}')
 
 readonly MYDIR=$(dirname $(realpath $0))
 . ${MYDIR}/tools/lib-plotcake.sh
@@ -174,9 +180,9 @@ resize_window() {
 	tmux resize-window -t ${tmux_session} -x ${1} -y ${2}
 }
 
-# env PLOTCAKE
-new_session() {
-	pc_logger "tmux: new session ${tmux_session}, prog: ${prog_plotcake}"
+# env PLOTCAKE NCURSES_NO_HARD_TABS
+new_session_new() {
+	# Centos8 tmux 2.7 not support '-e'
 	tmux new-session -d -s ${tmux_session} \
 		-e NCURSES_NO_HARD_TABS=1 -e PLOTCAKE=${PLOTCAKE} \
 		-x ${tmux_width} -y ${tmux_heigh}
@@ -187,6 +193,24 @@ new_session() {
 	PLOTCAKE="${PLOTCAKE}" \
 		tmux send-keys -t ${tmux_session} "${prog_plotcake}" \
 			Enter
+}
+
+new_session_old() {
+	export NCURSES_NO_HARD_TABS=1
+	export PLOTCAKE=${PLOTCAKE}
+	tmux new-session -d -s ${tmux_session} \
+		-x ${tmux_width} -y ${tmux_heigh} ${prog_plotcake}
+}
+
+new_session() {
+	pc_logger "tmux: new session ${tmux_session}, prog: ${prog_plotcake}"
+	# Centos8 tmux 2.7 not support '-e'
+	if [[ ${tmux_major} -gt 2 ]] || \
+	   [[ ${tmux_major} -eq 2 && ${tmux_minor} -gt 7 ]]; then
+		new_session_new
+	else
+		new_session_old
+	fi
 }
 
 list_sessions() {
