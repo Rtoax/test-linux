@@ -7,10 +7,38 @@
  * This program will be developed to resemble Nvidia's GDSIO tool as closely
  * as possible.
  *
+ *    +--------------+
+ *    |              |
+ *    |     CPU      |
+ *    |              |
+ *    +-------+------+
+ *            |
+ *    +-------+------+           read
+ *    |              |--------------------------+
+ *    |     RAM      |                          |
+ *    |              ◀-------------------+      |
+ *    +---^------+---+           write   |      |
+ *        |      |                       |      |
+ *    read|      |write                  |      |
+ *        |      |                       |      |
+ *    +---+------v---+     write     +---+------v---+
+ *    |              <===============|              |
+ *    |   Storage    |   GPUDirect   |     HBM      |
+ *    |              |===============>              |
+ *    +--------------+     read      +------+-------+
+ *                                          |
+ *                                   +------+-------+
+ *                                   |              |
+ *                                   |     GPU      |
+ *                                   |              |
+ *                                   +--------------+
+ *
  * See also /usr/local/cuda/gds/tools/gdsio
  *          commit 998aaea56a78 ("cufile: add gpsio.cu")
  *
  * Refs:
+ * - https://developer.nvidia.com/gpudirect
+ * - https://developer.nvidia.com/gpudirect-storage
  * - https://docs.nvidia.com/gpudirect-storage/getting-started/index.html
  */
 #include <assert.h>
@@ -26,7 +54,7 @@
 #include <cuda_runtime.h>
 #include "cuda_helpers.h"
 
-#define VERSION "v1.0.4"
+#define VERSION "v1.0.5"
 
 #define __stringify_1(x...)	#x
 #define __stringify(x...)	__stringify_1(x)

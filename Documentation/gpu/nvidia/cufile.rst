@@ -58,4 +58,6 @@ Examples
 Links
 -----
 
+- https://developer.nvidia.com/gpudirect
+- https://developer.nvidia.com/gpudirect-storage
 - https://docs.nvidia.com/gpudirect-storage/index.html
