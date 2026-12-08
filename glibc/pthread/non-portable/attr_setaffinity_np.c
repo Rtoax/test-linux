@@ -55,5 +55,5 @@ void *routine(void *arg)
 int main(void)
 {
 	pthread_t thread = start_thread(routine, 0, NULL);
-	pthread_json(thread, NULL);
+	pthread_join(thread, NULL);
 }
