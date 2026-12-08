@@ -64,10 +64,13 @@ ifeq (${__os_minor__},)
 endif
 
 # $1: distribution name, like fedora
-define define_os
+define __define_os
   $(eval OS_CFLAGS += -D__${1}__=1)
   $(eval OS_CFLAGS += -DOS_ID=${1})
   $(eval export __${1}__ = 1)
+endef
+define define_os
+$(strip $(call __define_os,${1}))
 endef
 
 # $1: distribution name list, like fedora debian

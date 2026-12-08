@@ -23,7 +23,7 @@ endef
 # Find command in env and define CMD=[/path/to/cmd] and HAVE_CMD=[y|n]
 # $1: command name, like qemu-nbd
 # $2: alias name, for example, if $1=clang++, $2 could be clangxx
-define find_cmd_and_def
+define ___find_cmd_and_def
 $(if ${DEBUG},$(info find_cmd_and_def,${1},${2}))
 $(if ${2},$(eval __Cmd_${1} := $(call underscore_non_alnum,$(call toupper_shell,${2}))))
 $(eval __Cmd_${1} ?= $(call underscore_non_alnum,$(call toupper_shell,${1})))
@@ -34,6 +34,9 @@ $(if ${${__Cmd_${1}}}, \
 )
 $(if ${DEBUG}, $(info __Cmd_${1} ${__Cmd_${1}} = ${${__Cmd_${1}}}))
 $(if ${DEBUG}, $(info HAVE_${__Cmd_${1}} = ${HAVE_${__Cmd_${1}}}))
+endef
+define find_cmd_and_def
+$(strip $(call ___find_cmd_and_def,${1},${2}))
 endef
 
 # Do some checks
