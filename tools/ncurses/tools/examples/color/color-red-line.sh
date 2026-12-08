@@ -7,10 +7,15 @@ readonly MYDIR=$(dirname $(realpath $0))
 readonly name=$(basename ${0})
 declare -a args
 declare is_vertical
+declare color_args
 
 if [[ ${name} =~ vertical ]]; then
 	args+=( --vertical-plotting )
 	is_vertical=ON
+fi
+
+if [[ ${name} =~ red ]]; then
+	color_args+=( --color red )
 fi
 
 for i in $(seq -10 1 10) $(seq 10 -1 -10)
@@ -19,7 +24,7 @@ do
 	sleep 0.0001
 done | ${PLOTCAKE} \
 	--title "Single Line${is_vertical:+ Vertical}" \
-	--axis-curve-type utf8-line --draw utf8-line --color red \
+	--axis-curve-type utf8-line --draw utf8-line ${color_args[@]} \
 	--x-index \
 	--disable-show-loads \
 	--disable-show-footer \
