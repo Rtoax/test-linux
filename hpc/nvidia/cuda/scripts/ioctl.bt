@@ -1,0 +1,19 @@
+#!/bin/env bpftrace
+
+/**
+ * https://github.com/NVIDIA/open-gpu-kernel-modules.git
+ * static long nvidia_unlocked_ioctl(struct file *, unsigned int, unsigned long);
+ *
+ * Examples:
+ * 1. On NVIDIA Spark DGX
+ */
+kprobe:nvidia:nvidia_unlocked_ioctl
+{
+	$file = (struct file *)arg0;
+	$cmd = arg1;
+	$i_arg = arg2;
+
+	printf("%s %lx\n", comm, $cmd);
+
+	@cmds[$cmd] = count();
+}

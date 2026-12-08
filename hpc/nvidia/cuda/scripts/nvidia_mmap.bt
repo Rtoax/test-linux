@@ -10,7 +10,7 @@
  */
 kprobe:nvidia:nvidia_mmap
 {
-	$file = (struct file *)arg1;
+	$file = (struct file *)arg0;
 	$vma = (struct vm_area_struct *)arg1;
 
 	printf("%s %lx~%lx\n", comm, $vma->vm_start, $vma->vm_end);
