@@ -39,6 +39,12 @@ declare -a enable_m32
 
 declare verbose dry_run force
 
+if [[ $(is_os_any_of centos:7) ]]; then
+	dnf() {
+		yum "${@}"
+	}
+fi
+
 readonly VIRT_TYPE=$(systemd-detect-virt 2>/dev/null || :)
 readonly IS_PHY=$( [[ ${VIRT_TYPE} == none ]] && echo YES || :)
 readonly IS_DNF5="$(dnf --version 2>/dev/null | grep -woi dnf5 | uniq)"
@@ -572,7 +578,9 @@ enable_auto
 # Install extra software package repo
 case ${OS} in
 centos|rhel|almalinux|rocky)
-	os_install epel-release
+	if [[ -z "$(is_os_any_of centos:7)" ]]; then
+		os_install epel-release
+	fi
 	;;
 fedora)
 	os_install apt
@@ -1149,8 +1157,10 @@ dnf_add_packages()
 	if [[ ${force} ]]; then
 		dnf_args+=( --skip-broken )
 		dnf_args+=( --nogpgcheck )
-		dnf_args+=( --allowerasing )
-		dnf_args+=( --nobest )
+		if [[ -z "$(is_os_any_of centos:7)" ]]; then
+			dnf_args+=( --allowerasing )
+			dnf_args+=( --nobest )
+		fi
 	fi
 
 	return 0

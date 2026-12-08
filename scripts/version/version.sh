@@ -18,7 +18,6 @@ else
 	JQ=jq
 fi
 
-
 # If symlink, just run actual command.
 readonly symlink=$(basename $0)
 if [[ ${symlink} != version.sh ]]; then

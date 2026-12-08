@@ -24,6 +24,7 @@ endef
 # $1: command name, like qemu-nbd
 # $2: alias name, for example, if $1=clang++, $2 could be clangxx
 define find_cmd_and_def
+$(if ${DEBUG},$(info find_cmd_and_def,${1},${2}))
 $(if ${2},$(eval __Cmd_${1} := $(call underscore_non_alnum,$(call toupper_shell,${2}))))
 $(eval __Cmd_${1} ?= $(call underscore_non_alnum,$(call toupper_shell,${1})))
 $(eval ${__Cmd_${1}} := $(shell which ${1} 2>/dev/null | grep -v ^alias))
