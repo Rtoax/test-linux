@@ -11,6 +11,7 @@ and this project adheres to
 
 #### Breaking Changes
 #### Added
+- cuda/scripts: add `nvidia_mmap.bt`;
 - gpu: add [GPUDirect RDMA](https://docs.nvidia.com/cuda/gpudirect-rdma);
 #### Changed
 #### Deprecated

@@ -1,0 +1,13 @@
+#!/bin/env bpftrace
+
+/**
+ * https://github.com/NVIDIA/open-gpu-kernel-modules.git
+ * int nvidia_mmap(struct file *file, struct vm_area_struct *vma);
+ */
+kprobe:nvidia:nvidia_mmap
+{
+	$file = (struct file *)arg1;
+	$vma = (struct vm_area_struct *)arg1;
+
+	printf("%s %lx~%lx\n", comm, $vma->vm_start, $vma->vm_end);
+}

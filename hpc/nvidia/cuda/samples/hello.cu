@@ -11,6 +11,14 @@
 #include <cuda_runtime.h>
 #include "cuda_helpers.h"
 #include "cuda_kernel_misc.h"
+#ifdef USE_PROC_HELPERS
+#include "proc_helpers.h"
+#define proc_mapping() proc_pid_maps_display()
+#else
+#define proc_mapping() \
+	do {           \
+	} while (0)
+#endif
 
 #define CALL_KERNEL(func, ...) func<<<1, 1, 0>>>(__VA_ARGS__)
 
@@ -73,6 +81,8 @@ __host__ void host_func(void)
 int main(void)
 {
 	gpu_init(0);
+
+	proc_mapping();
 
 	cudaMalloc(&g_p, 64);
 
