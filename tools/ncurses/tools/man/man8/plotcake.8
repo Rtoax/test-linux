@@ -191,6 +191,8 @@ $ seq -s ' ' 1 1 10 | plotcake
 
 # Work with tmux
 $ tmux new-session -d -s plotcake plotcake [options]
+$ tmux capture-pane -t plotcake -p -e
+# or
 $ tmux attach-session -t plotcake
 $ tmux detach-client -s plotcake # Anther terminal
 

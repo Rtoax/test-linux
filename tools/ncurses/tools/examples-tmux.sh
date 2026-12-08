@@ -177,9 +177,9 @@ resize_window() {
 # env PLOTCAKE
 new_session() {
 	pc_logger "tmux: new session ${tmux_session}, prog: ${prog_plotcake}"
-	NCURSES_NO_HARD_TABS=1 PLOTCAKE="${PLOTCAKE}" \
-		tmux new-session -d -s ${tmux_session} \
-			-x ${tmux_width} -y ${tmux_heigh}
+	tmux new-session -d -s ${tmux_session} \
+		-e NCURSES_NO_HARD_TABS=1 -e PLOTCAKE=${PLOTCAKE} \
+		-x ${tmux_width} -y ${tmux_heigh}
 	resize_window ${tmux_width} ${tmux_heigh}
 
 	tmux send-keys -t ${tmux_session} "clear" Enter
@@ -205,8 +205,10 @@ send_keys() {
 	pc_logger "tmux[${tmux_session}]: send key '${key}'"
 }
 
+# $1: "colorful"
 capture_pane() {
-	NCURSES_NO_HARD_TABS=1 tmux capture-pane -t ${tmux_session} -p
+	local color=$1
+	NCURSES_NO_HARD_TABS=1 tmux capture-pane -t ${tmux_session} -p ${color:+-e}
 }
 
 check_content() {
@@ -272,6 +274,7 @@ run_examples() {
 		local expect_log=${script%.*}.log
 		local conf=${script%.*}.conf
 		local run_log=${example_dir}/.${example_name}.run.log
+		local with_color=
 
 		if [[ ${filter_examples} ]]; then
 			local filter=$(echo ${example_name} | grep -E "${filter_examples}")
@@ -285,8 +288,12 @@ run_examples() {
 			example_type=base
 		fi
 
-		if ! [[ " base line scatter dialog plotting unicode warning " =~ " ${example_type} " ]]; then
+		if ! [[ " base color line scatter dialog plotting unicode warning " =~ " ${example_type} " ]]; then
 			error "Unknown example type '${example_type}'"
+		fi
+
+		if [[ ${example_type} == color ]]; then
+			with_color=colorful
 		fi
 
 		echo "#########################################################"
@@ -346,13 +353,13 @@ run_examples() {
 
 		new_session
 		sleep ${sleep_new}
-		capture_pane | tee --append ${run_log}
+		capture_pane ${with_color} | tee --append ${run_log}
 
 		for key in ${SEND_KEYS[@]}
 		do
 			send_keys ${key}
 			sleep ${sleep_keys}
-			capture_pane | tee --append ${run_log}
+			capture_pane ${with_color} | tee --append ${run_log}
 		done
 
 		for ((i=0;i<${#resize_cols[@]};i++))
@@ -361,7 +368,7 @@ run_examples() {
 			local row=${resize_rows[$i]}
 			resize_window ${col} ${row}
 			sleep ${sleep_resize}
-			capture_pane | tee --append ${run_log}
+			capture_pane ${with_color} | tee --append ${run_log}
 		done
 
 		if [[ ${FIFO_PATH} ]]; then
@@ -372,11 +379,11 @@ run_examples() {
 					local row=$(echo ${cmd} | tr ':' ' ' | awk '{print $3}')
 					resize_window ${col} ${row}
 					sleep ${sleep_resize}
-					capture_pane | tee --append ${run_log}
+					capture_pane ${with_color} | tee --append ${run_log}
 				else
 					eval "${cmd}" | tee ${FIFO_PATH}
 					sleep ${sleep_fifocmd}
-					capture_pane | tee --append ${run_log}
+					capture_pane ${with_color} | tee --append ${run_log}
 				fi
 			done
 			sleep 0.1
