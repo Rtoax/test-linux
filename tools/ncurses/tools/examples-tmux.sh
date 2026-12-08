@@ -41,6 +41,7 @@ declare -a sent_keys
 enable_run_examples=
 declare -A examples_rslt
 filter_examples=
+declare -a skip_examples
 update_examples=
 enable_verbose_mode=
 
@@ -67,6 +68,7 @@ ${BOLD}OPTIONS${RST}
     --skip-cleanup                skip cleanup
     --run-examples                run examples
     --filter-examples [PATTERN]   filter-in examples for --run-examples
+    --skip-examples [PATTERN]     filter-out examples for --run-examples
     --update-examples             update examples logs
     -h, --help                    show this information
     -v, --verbose                 enable verbose mode
@@ -84,6 +86,7 @@ OPTS=$(getopt --options hv \
 		--long skip-cleanup \
 		--long run-examples \
 		--long filter-examples: \
+		--long skip-examples: \
 		--long update-examples \
 		--name plotcake-examples-tmux -- "$@")
 
@@ -124,6 +127,11 @@ while true; do
 	--filter-examples)
 		shift
 		filter_examples=${1}
+		shift
+		;;
+	--skip-examples)
+		shift
+		skip_examples+=( ${1} )
 		shift
 		;;
 	--update-examples)
@@ -303,7 +311,25 @@ run_examples() {
 		if [[ ${filter_examples} ]]; then
 			local filter=$(echo ${example_name} | grep -E "${filter_examples}")
 			if [[ -z "${filter}" ]]; then
-				echo "SKIP: ${example_name}"
+				echo "SKIP: ${example_type}/${example_name}"
+				examples_rslt[${example_type}/${example_name}]="SKIP"
+				continue
+			fi
+		fi
+
+		if [[ ${skip_examples} ]]; then
+			local skip cont=
+			for skip in ${skip_examples[@]}
+			do
+				local match=$(echo ${example_name} | grep -E "${skip}")
+				if [[ ! -z "${match}" ]]; then
+					echo "SKIP: ${example_type}/${example_name}"
+					examples_rslt[${example_type}/${example_name}]="SKIP"
+					cont=YES
+					break
+				fi
+			done
+			if [[ ${cont} ]]; then
 				continue
 			fi
 		fi
