@@ -3,6 +3,10 @@
 /**
  * https://github.com/NVIDIA/open-gpu-kernel-modules.git
  * int nvidia_mmap(struct file *file, struct vm_area_struct *vma);
+ *
+ * Examples:
+ * 1. On NVIDIA Spark DGX
+ *    commit 85d54f543ed9 ("cuda/scripts: add nvidia_mmap.bt")
  */
 kprobe:nvidia:nvidia_mmap
 {
