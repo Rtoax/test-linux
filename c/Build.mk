@@ -2,7 +2,7 @@
 include kconfig.mk
 include compiler.mk
 
-SRC_SFX_LIST := $(shell seq 1 1 20)
+SFX_MAX_N := 20
 
 target-y += arg
 target-y += argv
