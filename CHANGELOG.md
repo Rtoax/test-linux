@@ -26,6 +26,7 @@ and this project adheres to
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- helpers.mk: add `add_helpers_prefix_ldflags()`;
 
 
 ## [v2.4.17] Visa 2026-12-03

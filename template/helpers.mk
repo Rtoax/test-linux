@@ -35,6 +35,7 @@
 # Functions:
 # - add_helpers_cflags()
 # - add_helpers_ldflags()
+# - add_helpers_prefix_ldflags()
 # - add_helper_target()
 # - target_link_helper()
 #
@@ -110,9 +111,17 @@ $(eval ${1} += ${helpers-cflags})
 endef
 
 # $1: ldflags's name, like LDFLAGS, LDFLAGS_SO
+# Only for gcc&clang, not for CUDA's nvcc
 define add_helpers_ldflags
 $(if ${DEBUG}, $(info Add helper ldflags to ${1}))
 $(eval ${1} += ${helpers-ldflags})
+endef
+
+# $1: prefix of each ldflag, like nvcc's -Xcompiler
+# $2: ldflags's name, like LDFLAGS, LDFLAGS_SO
+define add_helpers_prefix_ldflags
+$(if ${DEBUG}, $(info Add helper prefix ldflags to ${1}))
+$(eval ${2} += $(foreach ldflag,${helpers-ldflags},$(1) ${ldflag}))
 endef
 
 # $1 - helper library absolute path, like: /path/to/liba.so
