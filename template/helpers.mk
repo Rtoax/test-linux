@@ -134,10 +134,13 @@ endef
 # $1: target name, like: a.out
 # $2: helper library name without '${}' like: TLC_HELPERS
 # $3: cflags to append, like: CFLAGS, CFLAGS_SO, default: CFLAGS
-define target_link_helper
+define __target_link_helper
 $(if ${DEBUG}, $(info ${1} link helper ${2}))
 $(eval ${1}-objs += ${${2}})
 $(if ${3},$(eval ${3}_${1} += -DHAVE_${2}=1),$(eval CFLAGS_${1} += -DHAVE_${2}=1))
+endef
+define target_link_helper
+$(strip $(call __target_link_helper,$1,$2,$3))
 endef
 
 ifdef DEBUG
