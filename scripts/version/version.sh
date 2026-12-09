@@ -13,7 +13,9 @@ readonly CONFIG=${VERSION_DIR}/config.json
 source ${VERSION_DIR}/../liblog.sh
 
 if ! which jq 1>/dev/null 2>/dev/null; then
-	error "Not found command 'jq', please install first"
+	url="https://github.com/jqlang/jq/releases/latest/download/jq-linux-amd64"
+	hint="download with: $ sudo curl -L -o /usr/bin/jq ${url}"
+	error "Not found command 'jq', please install first.\nOr ${hint}"
 else
 	JQ=jq
 fi

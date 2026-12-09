@@ -3,9 +3,16 @@
 #
 # Output definitions:
 # - HAVE_LLVM=[y|n]
+# - HAVE_LLVM_CONFIG=[y|n]
+# - HAVE_LLVM_AS=[y|n]
+# - HAVE_LLVM_DIS=[y|n]
+# - HAVE_LLVM_OBJDUMP=[y|n]
+# - HAVE_LLC=[y|n]
+#
 # - LLVM_CONFIG=[/usr/bin/llvm-config]
 # - LLVM_AS=[/usr/bin/llvm-as]
 # - LLVM_DIS=[/usr/bin/llvm-dis]
+#
 # - LLVM_SRC_ROOT=
 # - CLANG_SRC_ROOT=
 # - llvm-cflags=

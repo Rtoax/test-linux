@@ -24,7 +24,7 @@ ifdef DEBUG
 endif
 
 ifeq ($(ZSTD),)
-  $(error "Not found zstd in anywhere, install first")
+  $(warning "Not found zstd in anywhere, install first")
 endif
 
 export ZSTD

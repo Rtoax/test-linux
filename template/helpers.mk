@@ -105,30 +105,42 @@ helpers-ldflags += -Wl,-rpath,${TOPDIR}/libs/
 helpers-ldflags += -Wl,-rpath,${TOPDIR}/bpf/insn/samples/
 
 # $1: cflags's name, like CFLAGS, CFLAGS_SO
-define add_helpers_cflags
+define __add_helpers_cflags
 $(if ${DEBUG}, $(info Add helper cflags to ${1}))
 $(eval ${1} += ${helpers-cflags})
+endef
+define add_helpers_cflags
+$(strip $(call __add_helpers_cflags,${1}))
 endef
 
 # $1: ldflags's name, like LDFLAGS, LDFLAGS_SO
 # Only for gcc&clang, not for CUDA's nvcc
-define add_helpers_ldflags
+define __add_helpers_ldflags
 $(if ${DEBUG}, $(info Add helper ldflags to ${1}))
 $(eval ${1} += ${helpers-ldflags})
+endef
+define add_helpers_ldflags
+$(strip $(call __add_helpers_ldflags,${1}))
 endef
 
 # $1: prefix of each ldflag, like nvcc's -Xcompiler
 # $2: ldflags's name, like LDFLAGS, LDFLAGS_SO
-define add_helpers_prefix_ldflags
+define __add_helpers_prefix_ldflags
 $(if ${DEBUG}, $(info Add helper prefix ldflags to ${1}))
 $(eval ${2} += $(foreach ldflag,${helpers-ldflags},$(1) ${ldflag}))
 endef
+define add_helpers_prefix_ldflags
+$(strip $(call __add_helpers_prefix_ldflags,${1},${2}))
+endef
 
 # $1 - helper library absolute path, like: /path/to/liba.so
-define add_helper_target
+define __add_helper_target
 $(if ${DEBUG}, $(info Add helper target ${1}))
 ${1}:
 	${Q}${MAKE} --no-print-directory --silent ${SUBMKFLAGS} -C $$(shell dirname ${1}) $$(shell basename ${1})
+endef
+define add_helper_target
+$(strip $(call __add_helper_target,${1}))
 endef
 
 # $1: target name, like: a.out

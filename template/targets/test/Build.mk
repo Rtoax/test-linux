@@ -91,11 +91,9 @@ target-llvm-ll-y := hello_ll
 
 hello_ll-objs := hello.llvm.ll
 
-llvmobj-ast := $(addsuffix .llvm.ast, $(llvm-target-y))
-llvmobj-ll := $(addsuffix .llvm.ll, $(llvm-target-y))
-llvmobj-ll.s-${HAVE_LLC} := $(addsuffix .llvm.ll.s, $(llvm-target-y))
-llvmobj-bc := $(addsuffix .llvm.bc, $(llvm-target-y))
-llvmobj-bc.dis := $(addsuffix .llvm.bc.dis, $(llvm-target-y))
-llvmobj-s := $(addsuffix .llvm.s, $(llvm-target-y))
-
-post-y += ${llvmobj-ast} ${llvmobj-ll} ${llvmobj-ll.s-y} ${llvmobj-bc} ${llvmobj-bc.dis} ${llvmobj-s}
+post-${HAVE_CLANG} := $(addsuffix .llvm.ast, $(llvm-target-y))
+post-${HAVE_CLANG} := $(addsuffix .llvm.ll, $(llvm-target-y))
+post-${HAVE_LLC} := $(addsuffix .llvm.ll.s, $(llvm-target-y))
+post-${HAVE_CLANG} := $(addsuffix .llvm.bc, $(llvm-target-y))
+post-${HAVE_LLVM_DIS} := $(addsuffix .llvm.bc.dis, $(llvm-target-y))
+post-${HAVE_CLANG} := $(addsuffix .llvm.s, $(llvm-target-y))
