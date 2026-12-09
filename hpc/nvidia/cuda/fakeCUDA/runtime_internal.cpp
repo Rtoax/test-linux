@@ -104,12 +104,12 @@ void **__cudaRegisterFatBinary(void *fatCubin)
 
 void __cudaRegisterFatBinaryEnd(void **fatCubinHandle)
 {
-	DEBUG_DBG("\n");
+	DEBUG_DBG("handle %p\n", fatCubinHandle);
 }
 
 void __cudaUnregisterFatBinary(void **fatCubinHandle)
 {
-	DEBUG_DBG("\n");
+	DEBUG_DBG("handle %p\n", fatCubinHandle);
 }
 
 /**

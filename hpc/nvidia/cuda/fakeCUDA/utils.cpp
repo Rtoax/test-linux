@@ -11,7 +11,6 @@
 #include "debug.h"
 #include "memshow.c"
 
-
 void debug_hexdump(const void *mem, size_t size)
 {
 	if (!fakecuda_debug)

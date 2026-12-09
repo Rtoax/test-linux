@@ -9,7 +9,6 @@
 #include <stdbool.h>
 #include <string.h>
 #include <sys/types.h>
-
 #include "memshow.h"
 
 #define LINE_LEN 128
@@ -34,7 +33,8 @@ void fhexdump(FILE *fp, const char *pfx, const void *mem, size_t size)
 		bool newline = (i + 1) % width == 0;
 
 		if (startline) {
-			fprintf(fp, "%s%#016lx | ", pfx, (uint64_t)mem + width * nr_newline);
+			fprintf(fp, "%s%#016lx | ", pfx,
+				(uint64_t)mem + width * nr_newline);
 		}
 
 		uint8_t u8 = *(uint8_t *)((uint8_t *)mem + i);

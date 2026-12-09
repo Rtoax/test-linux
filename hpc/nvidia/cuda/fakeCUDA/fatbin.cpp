@@ -11,7 +11,6 @@
 #include "fatbin-hip.hpp"
 #include "debug.h"
 
-
 void fakeCudaFatbinParser(const struct fatBinaryHeader *fatbin)
 {
 	const struct fatBinaryTextHeader *textHdr;
