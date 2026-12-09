@@ -6,8 +6,9 @@ include metax/hpcc.mk
 include compiler.mk
 include helpers.mk
 
-common-objs := blas
+common-objs += blas
 common-objs += blasLtMatmul
+common-objs += cublasSetMatrix
 
 target-nvcc-${HAVE_CUDA} := ${common-objs}
 target-hipcc-${HAVE_HIP} := $(patsubst %,%-hip,$(common-objs))

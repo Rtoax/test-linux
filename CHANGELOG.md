@@ -11,6 +11,7 @@ and this project adheres to
 
 #### Breaking Changes
 #### Added
+- cuda/blas: test cublasSetMatrix.cu;
 - cuda: add cuobjdump subdir;
 - clang: add clang-offload-bundler;
 - glibc/wchar: test wcwidth();

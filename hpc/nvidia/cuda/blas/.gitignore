@@ -6,3 +6,7 @@
 /blasLtMatmul-hip
 /blasLtMatmul-hpcc
 /blasLtMatmul-luca
+/cublasSetMatrix
+/cublasSetMatrix-hip
+/cublasSetMatrix-hpcc
+/cublasSetMatrix-luca
