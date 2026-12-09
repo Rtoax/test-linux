@@ -33,6 +33,7 @@
 		Pptr(pfx, dev_func3);  \
 		Pptr(pfx, dev_func4);  \
 		Pptr(pfx, dev_func5);  \
+		Pptr(pfx, dev_func6);  \
 		Pptr(pfx, kern_func1); \
 		Pptr(pfx, kern_func2); \
 		Pptr(pfx, kern_func3); \
@@ -52,6 +53,7 @@ __device__ void dev_func2(const char *name);
 __device__ void dev_func3(const char *name);
 __device__ dev_fn dev_func4;
 __device__ void dev_func5(const char *name);
+__device__ dev_fn dev_func6;
 __global__ void kern_func1(void *p);
 __global__ void kern_func2(int a1);
 __global__ void kern_func3(int a1);
@@ -85,10 +87,12 @@ __device__ void dev_func5(const char *name)
 __global__ void kern_func1(void *p)
 {
 	dev_func4 = dev_func1;
+	dev_func6 = (dev_fn)0x8; /* dev_func1=0x8 on NVIDIA CUDA V13.0.88 */
 
 	dev_func1("func1");
 	dev_func1("func1");
 	dev_func4("func1");
+	dev_func6("func1");
 
 	printf("%s: p = %p\n", __func__, p);
 
@@ -115,6 +119,7 @@ __global__ void kern_func4(int a1)
 {
 	dev_func4("func4");
 	dev_func5("func4");
+	dev_func6("func4");
 
 	PTRS("in kernel");
 
