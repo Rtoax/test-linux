@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-CUresult CUDAAPI cuInit(unsigned int Flags);
+CUresult cuInit(unsigned int Flags);
 
 CUresult cuGetErrorName(CUresult error, const char **pStr);
 

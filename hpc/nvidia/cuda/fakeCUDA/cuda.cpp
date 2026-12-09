@@ -4,7 +4,7 @@
 #include "cuda.hpp"
 #include "debug.h"
 
-CUresult CUDAAPI cuInit(unsigned int Flags)
+CUresult cuInit(unsigned int Flags)
 {
 	return CUDA_SUCCESS;
 }
