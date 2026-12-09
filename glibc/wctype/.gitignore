@@ -1,4 +1,5 @@
+/demo-1
+/iswctype
 /wchar_t
 /wcstol
-/iswctype
-/demo-1
+/wcwidth
