@@ -31,16 +31,29 @@
 		Pptr(pfx, dev_func1);  \
 		Pptr(pfx, dev_func2);  \
 		Pptr(pfx, dev_func3);  \
+		Pptr(pfx, dev_func4);  \
 		Pptr(pfx, kern_func1); \
 		Pptr(pfx, kern_func2); \
 		Pptr(pfx, kern_func3); \
+		Pptr(pfx, kern_func4); \
 	} while (0)
+
+typedef void (*dev_fn)(const char *);
 
 __device__ int dev_i1 = 0;
 __device__ int dev_i2 = 0;
 __device__ int dev_i3 = 0;
 __constant__ __device__ int dev_const_i1 = 0;
+__device__ dev_fn dev_func4;
 char *g_p = NULL;
+
+__device__ void dev_func1(const char *name);
+__device__ void dev_func2(const char *name);
+__device__ void dev_func3(const char *name);
+__global__ void kern_func1(void *p);
+__global__ void kern_func2(int a1);
+__global__ void kern_func3(int a1);
+__global__ void kern_func4(int a1);
 
 /* call by kernel/device, run by device */
 __device__ void dev_func1(const char *name)
@@ -58,13 +71,17 @@ __device__ void dev_func2(const char *name)
 __device__ void dev_func3(const char *name)
 {
 	dev_func1(name);
+	PTRS("in device");
 }
 
 /* call by host, run by device */
 __global__ void kern_func1(void *p)
 {
+	dev_func4 = dev_func1;
+
 	dev_func1("func1");
 	dev_func1("func1");
+	dev_func4("func1");
 
 	printf("%s: p = %p\n", __func__, p);
 
@@ -83,6 +100,13 @@ __global__ void kern_func3(int a1)
 {
 	dev_func3("func3");
 	dev_func3("func3");
+
+	__syncthreads();
+}
+
+__global__ void kern_func4(int a1)
+{
+	dev_func4("func4");
 
 	PTRS("in kernel");
 
@@ -114,8 +138,9 @@ int main(void)
 
 	CALL_KERNEL(kern_func1, g_p);
 	CALL_KERNEL(kern_func1_cb, g_p);
-	CALL_KERNEL(kern_func2, 1);
-	CALL_KERNEL(kern_func3, 1);
+	CALL_KERNEL(kern_func2, 2);
+	CALL_KERNEL(kern_func3, 3);
+	CALL_KERNEL(kern_func4, 4);
 
 	PTRS("on host");
 
