@@ -1,0 +1,37 @@
+#!/bin/env bpftrace
+
+/**
+ * https://github.com/NVIDIA/open-gpu-kernel-modules.git
+ *
+ * NV_STATUS NV_API_CALL nv_register_user_pages(
+ * 	nv_state_t *nv,
+ *	NvU64       page_count,
+ *	NvU64      *phys_addr,
+ *	void       *import_priv,
+ *	void      **priv_data,
+ *	NvBool      unencrypted);
+ *
+ * NV_STATUS NV_API_CALL nv_register_phys_pages(
+ * 	nv_state_t *nv,
+ *	NvU64      *phys_addr,
+ *	NvU64       page_count,
+ *	NvU32       cache_type,
+ *	void      **priv_data);
+ */
+kprobe:nvidia:nv_register_user_pages
+{
+	$page_count = arg1;
+
+	printf("USER: %s %ld\n", comm, $page_count);
+
+	@nv_register_user_pages[kstack] = count();
+}
+
+kprobe:nvidia:nv_register_phys_pages
+{
+	$page_count = arg2;
+
+	printf("PHYS: %s %ld\n", comm, $page_count);
+
+	@nv_register_phys_pages[kstack] = count();
+}
