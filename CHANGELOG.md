@@ -11,6 +11,7 @@ and this project adheres to
 
 #### Breaking Changes
 #### Added
+- cuda: add cuobjdump subdir;
 - clang: add clang-offload-bundler;
 - glibc/wchar: test wcwidth();
 - cuda/scripts: add `ioctl.bt`;

@@ -6,6 +6,7 @@ include cestc/luca.mk
 
 subdir-y += samples
 subdir-y += blas
+subdir-y += cuobjdump
 subdir-y += dnn
 subdir-y += fft
 subdir-y += file

@@ -123,4 +123,4 @@ CFLAGS_LSCC_matrix-fp32 := -DTEST_FP32=1
 CFLAGS_LSCC_matrix-fp16 := -DTEST_FP16=1
 CFLAGS_LSCC_matrix-int8 := -DTEST_INT8=1
 
-prog-y += cuobjdump.sh
+prog-y += dump.sh
