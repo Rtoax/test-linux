@@ -2,7 +2,7 @@
 # Copyright (C) 2025-2026 Rong Tao. All rights reserved.
 # Test all template mk
 #
-# Usage: $ make {mk|MK}=<os.mk> [DEBUG=1]
+# Usage: $ make {mk|MK}=<os.mk> [DEBUG=1] [{SKIP|skip}=<%helper%>]
 #
 OUTPUT := .output/
 
@@ -10,6 +10,7 @@ V ?= 1
 TEST ?= 1
 
 $(if ${mk}, $(eval MK := ${mk}))
+$(if ${skip}, $(eval SKIP := ${skip}))
 
 ifdef MK
   MK_ALL := ${MK}
@@ -17,6 +18,11 @@ ifdef MK
   DEBUG := 1
 else
   MK_ALL := $(shell find -name '*.mk')
+endif
+
+# Skip some makefile
+ifneq (${SKIP},)
+  MK_ALL := $(filter-out ${SKIP},${MK_ALL})
 endif
 
 MK_TGT := $(filter ./targets/%,${MK_ALL})
