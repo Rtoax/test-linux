@@ -5,7 +5,6 @@
 #include "utils.h"
 #include "pthread_helpers.h"
 
-
 struct clock_test {
 	struct clock *clock;
 	pthread_t r, w;
@@ -15,7 +14,6 @@ struct clock_test {
 	void (*start)(struct clock_test *);
 	void (*stop)(struct clock_test *);
 };
-
 
 void *reader(void *arg)
 {
@@ -170,4 +168,3 @@ int main(void)
 
 	return 0;
 }
-

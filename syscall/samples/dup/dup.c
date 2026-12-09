@@ -6,7 +6,6 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 
-
 int main(void)
 {
 	int fd = open("a.txt", O_RDWR | O_CREAT, 0644);

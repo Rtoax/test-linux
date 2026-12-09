@@ -5,7 +5,6 @@
 #include <stdint.h>
 #include <arm_sve.h>
 
-
 int main(void)
 {
 	uint64_t lanes;

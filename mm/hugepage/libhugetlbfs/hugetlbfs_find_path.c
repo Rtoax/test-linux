@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <hugetlbfs.h>
 
-
 int main(void)
 {
 	const char *path = hugetlbfs_find_path();

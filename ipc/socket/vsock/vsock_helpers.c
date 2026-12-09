@@ -11,7 +11,6 @@
 
 #include "vsock_helpers.h"
 
-
 char *vsock_cid_name(unsigned int cid)
 {
 	switch (cid) {

@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <jemalloc/jemalloc.h>
 
-
 //stats.arenas.<i>.bins.<j>.nmalloc (uint64_t) r- [--enable-stats]
 //	Cumulative number of times a bin region of the corresponding size class was allocated from the arena, whether to fill
 //	the relevant tcache if opt.tcache is enabled, or to directly satisfy an allocation request otherwise.
@@ -25,7 +24,6 @@ void jemalloc_arenas_nbins(unsigned *pnbins)
 	printf("arenas.nbins = %d.\n", *pnbins);
 
 }
-
 
 void jemalloc_stats_arenas_i_bins_j_nmalloc()
 {
@@ -60,14 +58,12 @@ void jemalloc_stats_arenas_i_bins_j_nmalloc()
 	}
 }
 
-
 void jemalloc_test()
 {
 	char *str1 = je_malloc(1234);
 	char *str2 = je_malloc(12121234);
 	char *str3 = je_malloc(1234);
 }
-
 
 int main()
 {

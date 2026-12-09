@@ -22,7 +22,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_confirm_conf(&enable);
 	printf("enable = %d\n", enable);
 }
-
-
-
-

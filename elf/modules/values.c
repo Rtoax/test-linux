@@ -3,7 +3,6 @@
 #include <linux/version.h>
 #include <asm/elf.h>
 
-
 static int __init kernel_init(void)
 {
 #ifdef ELF_ET_DYN_BASE

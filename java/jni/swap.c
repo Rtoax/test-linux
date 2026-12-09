@@ -3,7 +3,6 @@
 #include <unistd.h>
 #include "swap.h"
 
-
 void swap_float_4(float *tnf4)
 {
 	int *tni4=(int *)tnf4;

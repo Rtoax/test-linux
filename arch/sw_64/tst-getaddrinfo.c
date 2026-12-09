@@ -68,4 +68,3 @@ do_test (void)
 #define TEST_FUNCTION do_test ()
 
 #include "./test-skeleton.c"
-

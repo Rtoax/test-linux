@@ -194,7 +194,6 @@ static void stack_trace_skip_hardirq_init(void)
 	struct kprobe kp;
 	unsigned long (*kallsyms_lookup_name_fun)(const char *name);
 
-
 	ret = -1;
 	kp.symbol_name = "kallsyms_lookup_name";
 	kp.pre_handler = noop_pre_handler;

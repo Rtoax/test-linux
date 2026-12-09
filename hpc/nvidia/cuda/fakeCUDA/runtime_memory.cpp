@@ -6,7 +6,6 @@
 
 #include "runtime.hpp"
 
-
 cudaError_t cudaMalloc(void **devPtr, size_t size)
 {
 	void *mem;
@@ -68,7 +67,6 @@ cudaError_t cudaMemAdvise_v2(const void *devPtr, size_t count,
 {
 	return cudaSuccess;
 }
-
 
 cudaError_t cudaMemset(void *devPtr, int value, size_t count)
 {

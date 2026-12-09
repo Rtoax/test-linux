@@ -66,4 +66,3 @@ int main(int argc, char **argv)
 	printf("main dies [%d]\n", gettid());
 	return 0;
 }
-

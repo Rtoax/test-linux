@@ -4,7 +4,6 @@
 #include <linux/list.h>
 #include "os.h"
 
-
 static LIST_HEAD(os_release_list);
 
 static void fill_list(void)

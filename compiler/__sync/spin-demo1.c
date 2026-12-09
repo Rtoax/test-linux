@@ -6,4 +6,3 @@ void *worker(void *arg)
 	/* critical section */
 	__sync_lock_release(&lock);
 }
-

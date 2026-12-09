@@ -47,4 +47,3 @@ typedef enum VhostUserRequest {
     VHOST_USER_GET_STATUS = 40,
     VHOST_USER_MAX
 } VhostUserRequest;
-

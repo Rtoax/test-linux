@@ -3,7 +3,6 @@
 #include <seccomp.h>
 #include <linux/seccomp.h>
 
-
 int main(void)
 {
 	int sysno;

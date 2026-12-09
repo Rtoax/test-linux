@@ -27,8 +27,6 @@ unsigned jemalloc_arenas_nlextents()
 	return nlextents;
 }
 
-
-
 void jemalloc_stats_arenas_i_lextents_j_nmalloc()
 {
 	unsigned narenas, i, j;
@@ -62,7 +60,6 @@ void jemalloc_stats_arenas_i_lextents_j_nmalloc()
 	}
 }
 
-
 void jemalloc_test()
 {
 	char *str1 = je_malloc(1234);
@@ -81,7 +78,6 @@ void jemalloc_test()
 
 }
 
-
 int main()
 {
 	unsigned narenas;
@@ -89,6 +85,3 @@ int main()
 	jemalloc_stats_arenas_i_lextents_j_nmalloc();
 
 }
-
-
-

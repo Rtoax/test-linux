@@ -25,7 +25,6 @@ void get_jemalloc_bg_thread(bool *enable) {
 	je_mallctl("background_thread", enable, &size, NULL, 0);
 }
 
-
 int main(int argc,char **argv)
 {
 	size_t value = 0;
@@ -37,7 +36,6 @@ int main(int argc,char **argv)
 
 	enable = true;
 	set_jemalloc_bg_thread(enable);
-
 
 	get_jemalloc_max_bg_thread(&value);
 	printf("value = %d\n", value);
@@ -51,4 +49,3 @@ int main(int argc,char **argv)
 	while(1)sleep(1);
 
 }
-

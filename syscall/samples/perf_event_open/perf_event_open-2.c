@@ -22,7 +22,6 @@
 
 #include "perf_helpers.h"
 
-
 struct read_format {
 	uint64_t nr;
 	struct {

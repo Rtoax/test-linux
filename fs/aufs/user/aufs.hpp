@@ -27,7 +27,6 @@ static inline uint32_t & ASB_ROOT_INODE(struct aufs_super_block *asb)
 static inline uint32_t & ASB_INODE_BLOCKS(struct aufs_super_block *asb)
 { return asb->asb_inode_blocks; }
 
-
 struct aufs_inode {
 	uint32_t	ai_first;
 	uint32_t	ai_blocks;
@@ -58,7 +57,6 @@ static inline uint32_t & AI_MODE(struct aufs_inode *ai)
 
 static inline uint64_t & AI_CTIME(struct aufs_inode *ai)
 { return ai->ai_ctime; }
-
 
 struct aufs_dir_entry {
 	char 		ade_name[AUFS_NAME_MAXLEN];

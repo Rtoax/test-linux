@@ -1,6 +1,5 @@
 #include <gtk/gtk.h>
 
-
 gint delete_event(GtkWidget *widget, GdkEvent *event, gpointer data)
 {
 	g_print("delete event occurred\n");

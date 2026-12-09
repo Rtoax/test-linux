@@ -37,7 +37,6 @@ static int demo_list_1_add_del_swap_for_each(void)
 		printf("%d - ", iter->a);
 	}printf("\n");
 
-
 	return 0;
 }
 

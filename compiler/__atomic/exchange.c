@@ -6,7 +6,6 @@
  */
 #include <stdio.h>
 
-
 int main(void)
 {
 	int a, val, ret;

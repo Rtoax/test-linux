@@ -6,7 +6,6 @@
 
 #include "common.h"
 
-
 void bubble_sort(int *a, int n)
 {
 	int i, s = 1;
@@ -39,4 +38,3 @@ int main(void)
 	stop();
 	return 0;
 }
-

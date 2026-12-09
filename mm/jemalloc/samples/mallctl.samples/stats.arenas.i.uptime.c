@@ -46,9 +46,3 @@ int main()
 	jemalloc_stats_arenas_i_uptime();
 
 }
-
-
-
-
-
-

@@ -8,7 +8,6 @@
 #include <time.h>
 #include <pthread.h>
 
-
 const int SERV_PORT = 6000;
 const int MAXLINE = 2048;
 volatile size_t recvcnt, recvbytes;

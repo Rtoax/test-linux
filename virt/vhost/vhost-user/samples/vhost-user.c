@@ -22,7 +22,6 @@ typedef struct VhostUserMsg {
 	};
 } __attribute__((packed)) VhostUserMsg;
 
-
 int main(int argc, char *argv[])
 {
 	int sockfd, clientfd;
@@ -93,4 +92,3 @@ int main(int argc, char *argv[])
 
 	return 0;
 }
-

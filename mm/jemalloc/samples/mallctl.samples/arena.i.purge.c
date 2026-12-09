@@ -4,7 +4,6 @@
 //arena.<i>.purge(purging 净化，清理) (void) --
 //	Purge all unused dirty pages for arena <i>, or for all arenas if <i> equals MALLCTL_ARENAS_ALL.
 
-
 void jemalloc_arena_i_purge()
 {
 	unsigned narenas, i;
@@ -33,5 +32,3 @@ int main()
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arena_i_purge();
 }
-
-

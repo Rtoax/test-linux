@@ -12,7 +12,6 @@
 
 #include "config.h"
 
-
 void *recv_message(void *fd)
 {
 	int sockfd = *(int *)fd;

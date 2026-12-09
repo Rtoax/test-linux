@@ -5,7 +5,6 @@
 #include <string.h>
 #include <errno.h>
 
-
 int main(void)
 {
 	struct mq_attr attr;
@@ -36,4 +35,3 @@ int main(void)
 	mq_unlink(filename);
 	return 0;
 }
-

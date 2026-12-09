@@ -12,7 +12,6 @@
 
 #include "libxdp_helpers.h"
 
-
 const char *strxdpaction(int action)
 {
 	switch (action) {
@@ -42,7 +41,6 @@ int kick_rx(int xdp_fd)
 	fprintf(stderr, "kick_rx %m\n");
 	return 0;
 }
-
 
 /**
  * Also, when XDP_USE_NEED_WAKEUP is set, the sending of packets queued in the

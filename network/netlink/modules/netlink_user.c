@@ -12,7 +12,6 @@
 
 #include "common.h"
 
-
 int main(int args, char *argv[])
 {
 	struct sockaddr_nl src_addr, dest_addr;
@@ -20,7 +19,6 @@ int main(int args, char *argv[])
 	struct msghdr msg;
 	struct iovec iov;
 	int sock_fd;
-
 
 	sock_fd = socket(PF_NETLINK, SOCK_RAW, NETLINK_USER);
 	if (sock_fd < 0) {

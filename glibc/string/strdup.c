@@ -9,7 +9,6 @@
 #include <ctype.h>
 #include <stddef.h>
 
-
 const char path[] = _PATH_STDPATH;
 
 int main(void)

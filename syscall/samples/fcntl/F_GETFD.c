@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-
 int main(void)
 {
 	/* F_GETFD, F_SETFD */

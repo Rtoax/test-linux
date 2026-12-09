@@ -8,7 +8,6 @@
 //	default unless --enable-debug is specified during configuration, in which case it is enabled by default.
 //	abort功能
 
-
 void get_jemalloc_opt_abort(bool *enable) {
 	size_t size = sizeof(bool);
 	je_mallctl("opt.abort", enable, &size, NULL, 0);
@@ -21,6 +20,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_abort(&enable);
 	printf("enable = %d\n", enable);
 }
-
-
-

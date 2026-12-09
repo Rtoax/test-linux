@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "alt.h"
 
-
 void __attribute__((constructor)) do_alt(void)
 {
 	struct alt_instr *alt;

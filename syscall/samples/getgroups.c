@@ -4,7 +4,6 @@
 #include <sys/types.h>
 #include <grp.h>
 
-
 int main(void)
 {
 	int i, nr;

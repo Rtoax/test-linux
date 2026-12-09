@@ -3,7 +3,6 @@
 #include <unistd.h>
 #include <getopt.h>
 
-
 void stty_sane(void)
 {
 	system("stty sane");

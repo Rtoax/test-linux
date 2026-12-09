@@ -11,7 +11,6 @@ int main(int argc, char *argv[])
 	struct stat statbuf;
 	const char *file = "tmp.dat";
 
-
 	len = 1024 * 1024 * 10;
 
 	create_file(file, 'a', len);

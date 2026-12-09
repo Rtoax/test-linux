@@ -7,7 +7,6 @@
 #include <stdint.h>
 #include "currentel.h"
 
-
 int main(void)
 {
 	/**

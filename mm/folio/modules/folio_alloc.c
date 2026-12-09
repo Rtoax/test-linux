@@ -10,7 +10,6 @@
 #include <linux/cacheflush.h>
 #include <linux/highmem.h>
 
-
 static int order = 2;
 
 static struct folio* test__alloc(void)

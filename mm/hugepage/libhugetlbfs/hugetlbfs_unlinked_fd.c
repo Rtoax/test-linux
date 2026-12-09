@@ -7,7 +7,3 @@ int main(void)
 	printf("hugetlbfs_unlinked_fd fd=%d.\n", fd);
 	return 0;
 }
-
-
-
-

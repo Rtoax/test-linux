@@ -80,4 +80,3 @@ int main(int argc, char *argv[])
 	test("vdso    PROCESS_CPUTIME_ID", vdso_nsecs, CLOCK_PROCESS_CPUTIME_ID);
 	return 0;
 }
-

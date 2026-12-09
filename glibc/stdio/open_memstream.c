@@ -8,7 +8,6 @@
 # define PRId   PRId64
 #endif
 
-
 int main(void)
 {
 	char *bp;

@@ -22,13 +22,11 @@ static const char *counter_string[] = {
 //	max_num_thds	  6
 };
 
-
 #define CNT_STRING(basic, cnt_name) ({\
 	char str[256] = {0};\
 	sprintf(str, "%s", basic);\
 	strcat(str, cnt_name);\
 	str;\
 })
-
 
 #endif /*<__jemalloc_counter_h>*/

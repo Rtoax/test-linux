@@ -25,6 +25,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_dirty_decay_ms(&value);
 	printf("value = %ld milliseconds\n", value);
 }
-
-
-

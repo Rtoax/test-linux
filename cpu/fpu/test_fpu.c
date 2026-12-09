@@ -94,4 +94,3 @@ module_exit(test_fpu_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Rong Tao, someday");
-

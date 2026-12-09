@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include "common.h"
 
-
 int main(void)
 {
 	void *dp;

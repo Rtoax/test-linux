@@ -9,7 +9,6 @@
 #include <wait.h>
 #include <errno.h>
 
-
 /**
  * never should compile with -pg cflag, because copy text to exec-mem will
  * change the address.

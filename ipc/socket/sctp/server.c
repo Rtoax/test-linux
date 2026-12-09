@@ -17,7 +17,6 @@
 
 int sock, conSock;
 
-
 void handle_signal(int signum)
 {
 	printf(" Cerrando...\n");
@@ -149,4 +148,3 @@ int main(void)
 
 	return 0;
 }
-

@@ -13,7 +13,6 @@
 
 #define BFD_ERR	bfd_errmsg(bfd_get_error())
 
-
 void usage(const char *prog)
 {
 	fprintf(stderr, "\n"

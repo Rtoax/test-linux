@@ -6,7 +6,6 @@
 //Return the current epoch. This is useful for detecting whether another thread caused a refresh.
 //如果参数提供了，刷新从mallctl函数上报的值的数据，并且epoch递减。返回当前的epoch值，用于检测是否另一个线程刷新过。
 
-
 void set_jemalloc_epoch(uint64_t epoch)
 {
 	size_t size = sizeof(uint64_t);
@@ -26,7 +25,6 @@ int main(int argc,char **argv)
 	printf("epoch = %ld\n", epoch);
 	get_jemalloc_epoch(&epoch);
 	printf("epoch = %ld\n", epoch);
-
 
 	set_jemalloc_epoch(epoch);
 

@@ -5,7 +5,6 @@
 //	Control whether sampling is currently active. See the opt.prof_active option for additional information, as well as
 //	the interrelated thread.prof.active mallctl.
 
-
 void set_jemalloc_prof_active(bool enable) {
 	char val = !!enable;
 	je_mallctl("prof.active", NULL, 0, &val, 1);
@@ -28,5 +27,3 @@ int main(int argc,char **argv)
 	get_jemalloc_prof_active(&enable);
 	printf("enable = %d\n", enable);
 }
-
-

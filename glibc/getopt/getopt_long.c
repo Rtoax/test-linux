@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include <getopt.h>
 
-
 int command(int argc, char *argv[])
 {
 	int c;

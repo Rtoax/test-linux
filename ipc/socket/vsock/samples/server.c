@@ -8,7 +8,6 @@
 #include "config.h"
 #include "../vsock_helpers.h"
 
-
 int main(int argc, char *argv[])
 {
 	unsigned int cid, remote_cid;

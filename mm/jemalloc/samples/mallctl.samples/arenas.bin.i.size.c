@@ -4,7 +4,6 @@
 //arenas.bin.<i>.size (size_t) r-
 //	Maximum size supported by size class.
 
-
 void jemalloc_arenas_bin_i_size()
 {
 	unsigned nbins, i;
@@ -27,10 +26,8 @@ void jemalloc_arenas_bin_i_size()
 	}
 }
 
-
 int main()
 {
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arenas_bin_i_size();
 }
-

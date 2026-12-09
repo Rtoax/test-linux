@@ -244,7 +244,6 @@ int main(int argc , char* argv[])
 		G_CALLBACK(on_suan_clicked),(gpointer)4);
 	gtk_box_pack_start(GTK_BOX(hbox4),button,TRUE,TRUE,5);
 
-
 	gtk_widget_show_all(window);
 	gtk_main();
 

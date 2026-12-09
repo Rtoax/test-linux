@@ -6,7 +6,6 @@
 #include <sched.h>
 #include <linux/sched.h>
 
-
 int main(void)
 {
 	printf("%-16s %-8s %-8s %-8s\n", "POLICY", "NUM", "MIN", "MAX");

@@ -16,7 +16,6 @@ void get_jemalloc_opt_oversize_threshold(size_t *value) {
 	je_mallctl("opt.oversize_threshold", value, &size, NULL, 0);
 }
 
-
 int main(int argc,char **argv)
 {
 	size_t value = 0;
@@ -24,5 +23,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_oversize_threshold(&value);
 	printf("value = %ld, %ld, %ld MiB\n", value, value/1024, value/1024/1024);
 }
-
-

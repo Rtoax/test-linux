@@ -71,7 +71,6 @@ bool my_extent_merge(extent_hooks_t *extent_hooks,
 							  bool committed,
 							  unsigned arena_ind){PRINT_FUNC();return true;}
 
-
 extent_hooks_t arena0_extent_hooks;
 extent_hooks_t my_extent_hooks = {
 	.alloc = &my_extent_alloc,
@@ -84,7 +83,6 @@ extent_hooks_t my_extent_hooks = {
 	.purge_lazy = &my_extent_purge_lazy,
 	.split = &my_extent_split,
 };
-
 
 void jemalloc_arena_i_extent_hooks()
 {
@@ -101,7 +99,6 @@ void jemalloc_arena_i_extent_hooks()
 	je_mallctlnametomib("arena.0.extent_hooks", mib, &miblen);
 	for (i = 0; i < narenas; i++) {
 		extent_hooks_t extent_hooks;
-
 
 		mib[1] = i;
 		len = sizeof(extent_hooks);
@@ -136,8 +133,3 @@ int main()
 
 	printf("str = %s\n", str);
 }
-
-
-
-
-

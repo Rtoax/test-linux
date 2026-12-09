@@ -23,7 +23,6 @@ int t2()
 	printf("a= %d, b = %d\n", a, b);
 }
 
-
 int t3()
 {
 	int a = 12;

@@ -8,7 +8,6 @@
 
 #define AUDIT_BUF_SIZE 20
 
-
 DECLARE_WAIT_QUEUE_HEAD(buffer_wait);
 
 static struct  syscall_buf  audit_buf[AUDIT_BUF_SIZE];

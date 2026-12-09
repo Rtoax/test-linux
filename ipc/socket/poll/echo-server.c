@@ -25,7 +25,6 @@
 #define MAX_LINE 2048
 #define LISTENQ 20
 
-
 int main(int argc, char **argv)
 {
 	int i, maxi, listenfd, connfd, sockfd;
@@ -39,7 +38,6 @@ int main(int argc, char **argv)
 	socklen_t clilen;
 
 	struct sockaddr_in servaddr, cliaddr;
-
 
 	listenfd = socket(AF_INET, SOCK_STREAM, 0);
 

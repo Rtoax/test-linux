@@ -18,4 +18,3 @@ int main(int argc,char **argv)
 
 	printf("value = %ld\n", value);
 }
-

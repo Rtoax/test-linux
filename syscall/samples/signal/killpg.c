@@ -4,7 +4,6 @@
 #include <signal.h>
 #include <unistd.h>
 
-
 void handler(int signum)
 {
 	printf("Get signal %s\n", strsignal(signum));

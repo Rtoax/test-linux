@@ -9,4 +9,3 @@
 		___n += fprintf(stdout, fmt);	\
 		___n;	\
 	})
-

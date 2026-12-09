@@ -9,4 +9,3 @@ int main(int argc, char *argv[])
 	P(GLIB_SIZEOF_SIZE_T);
 	return 0;
 }
-

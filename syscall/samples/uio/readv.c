@@ -3,7 +3,6 @@
 #include<stdlib.h>
 #include<sys/uio.h>
 
-
 int main(void)
 {
 	char buf1[3] = {0};
@@ -24,4 +23,3 @@ int main(void)
 
 	return 0;
 }
-

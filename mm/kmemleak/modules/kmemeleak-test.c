@@ -100,4 +100,3 @@ static void __exit kmemleak_test_exit(void)
 module_init(kmemleak_test_init);
 module_exit(kmemleak_test_exit);
 MODULE_LICENSE("GPL");
-

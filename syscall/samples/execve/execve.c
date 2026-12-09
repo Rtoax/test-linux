@@ -1,7 +1,6 @@
 #include <unistd.h>
 #include <stdio.h>
 
-
 int ls(void)
 {
 	char *argv[] = {"ls", "-al", "/etc/passwd", NULL};
@@ -17,4 +16,3 @@ int main(void)
 	execve("/bin/date", argv, envp);
 	return 0;
 }
-

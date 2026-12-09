@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <malloc.h>
 
-
 int main(void)
 {
 	char *p1 = malloc(1039);
@@ -10,4 +9,3 @@ int main(void)
 
 	free(p1);
 }
-

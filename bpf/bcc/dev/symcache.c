@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include <bcc/bcc_syms.h>
 
-
 int pid;
 unsigned long addr;
 int verbose = 0;

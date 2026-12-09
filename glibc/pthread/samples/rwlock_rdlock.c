@@ -6,7 +6,6 @@
 pthread_rwlock_t rwlock2;
 int sum_count = 0;
 
-
 void *test_task_write_fn(void *unused)
 {
 	pthread_rwlock_wrlock(&rwlock2);

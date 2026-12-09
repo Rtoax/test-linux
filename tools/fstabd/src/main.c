@@ -28,7 +28,6 @@
 #include <string.h>
 #include <syslog.h>
 
-
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
 #define FSTAB_INOTIFY_EVENT \
@@ -79,7 +78,6 @@ static bool daemonize = false;
 		stdio_log(fmt); \
 		syslog(LOG_ERR, fmt); \
 	} while (0)
-
 
 int fstab_verify(const char *fstab);
 
@@ -658,4 +656,3 @@ int main(int argc, char *argv[])
 
 	return 0;
 }
-

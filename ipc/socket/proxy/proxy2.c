@@ -231,7 +231,6 @@ int create_socket(int port)
 		return SERVER_SOCKET_ERROR;
 	}
 
-
 	if (setsockopt(server_sock, SOL_SOCKET, SO_REUSEADDR, &optval, sizeof(optval)) < 0) {
 		return SERVER_SETSOCKOPT_ERROR;
 	}
@@ -314,7 +313,6 @@ void proxy_server_loop(void)
 	}
 
 }
-
 
 /* Handle client connection */
 void handle_client(int client_sock, struct sockaddr_storage client_addr)

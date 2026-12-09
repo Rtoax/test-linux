@@ -7,4 +7,3 @@ struct student {
 	char name[32];
 	char sex;
 };
-

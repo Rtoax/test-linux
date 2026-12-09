@@ -5,7 +5,6 @@
 
 #include "mask.h"
 
-
 static int kernel_init(void)
 {
 #define Print(v32) \

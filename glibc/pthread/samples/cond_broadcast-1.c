@@ -13,7 +13,6 @@ pthread_cond_t cond = PTHREAD_COND_INITIALIZER;
 pthread_mutex_t mutex1 = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex2 = PTHREAD_MUTEX_INITIALIZER;
 
-
 void *thread_task1(void *arg)
 {
 	pthread_mutex_lock(&mutex1);

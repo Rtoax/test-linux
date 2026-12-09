@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <unistd.h>
 
-
 void ddd(int n)
 {
 	if (n == 0)

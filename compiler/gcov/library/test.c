@@ -107,4 +107,3 @@ int main(int argc, char *argv[])
 	printf("Thread2 ret %ld\n", a2.ret);
 	printf("Done.\n");
 }
-

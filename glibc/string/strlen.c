@@ -3,7 +3,6 @@
 #include <string.h>
 #include <wchar.h>
 
-
 int main(void)
 {
 	wchar_t str[] = L"Rong Tao say hello\n";

@@ -3,7 +3,6 @@
 #endif
 #include <sys/mman.h>
 
-
 int main(void)
 {
 	int pkey;

@@ -19,7 +19,6 @@
 #include <poll.h>
 #include <fcntl.h>
 
-
 #define MYPORT	8888
 #define BACKLOG	10
 #define MAXDATASIZE	1024

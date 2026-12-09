@@ -40,7 +40,6 @@ static int sharelist_fn(void *data);
 static void start_kthread(void);
 static void kthread_launcher(struct work_struct *q);
 
-
 static int sharelist_fn(void *data)
 {
 	int err = 0;

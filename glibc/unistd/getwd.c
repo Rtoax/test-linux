@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include <errno.h>
 
-
 char *gnu_getcwd(void)
 {
 	size_t size = 100;

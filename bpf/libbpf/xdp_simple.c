@@ -30,7 +30,6 @@
 #define NAME xdp_simple
 #include "skel_defs.h"
 
-
 static int ifindex = -1;
 static const char *ifname;
 

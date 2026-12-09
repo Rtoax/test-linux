@@ -7,7 +7,6 @@
 #define REAL 0
 #define IMAG 1
 
-
 /* Generate two sine waves of different frequencies and amplitudes. */
 void acquire_from_somewhere(fftw_complex* signal)
 {

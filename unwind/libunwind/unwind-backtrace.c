@@ -3,7 +3,6 @@
 #include <unwind.h>
 #include <execinfo.h>
 
-
 struct trace_arg
 {
 	void **array;

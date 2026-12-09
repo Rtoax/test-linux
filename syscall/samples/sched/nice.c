@@ -5,7 +5,6 @@
 #include <linux/sched.h>
 #include <sys/resource.h>
 
-
 int nice_self(int increment)
 {
 	int err, old;

@@ -3,7 +3,6 @@
 #include <stdarg.h>
 #include <sys/types.h>
 
-
 int main(void)
 {
 	size_t cnt = 100000;

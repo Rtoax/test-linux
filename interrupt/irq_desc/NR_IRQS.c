@@ -7,7 +7,6 @@
 #include <linux/module.h>
 #include <linux/interrupt.h>
 
-
 static int hello_init(void)
 {
 	printk(KERN_ALERT "Hi.\n");

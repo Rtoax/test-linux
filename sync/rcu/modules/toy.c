@@ -4,7 +4,6 @@
 #include <linux/kernel.h>
 #include <linux/rwlock.h>
 
-
 static DEFINE_RWLOCK(rcu_gp_mutex);
 
 void rcu_read_lock(void)

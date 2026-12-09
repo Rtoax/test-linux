@@ -30,7 +30,6 @@
 #include "pkt_stream.h"
 #include "log.h"
 
-
 #define BATCH_SIZE	64
 
 static int ifindex = 0;

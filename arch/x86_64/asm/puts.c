@@ -3,7 +3,6 @@
 #include <errno.h>
 #include <time.h>
 
-
 void puts_stack(void)
 {
 	char msg[] = {"1234567890"};

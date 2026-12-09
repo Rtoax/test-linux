@@ -105,7 +105,6 @@ void dump_mm(const struct mm_struct *mm)
 #endif
 }
 
-
 static void dump_init_mm(void)
 {
 	/**

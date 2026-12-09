@@ -19,9 +19,7 @@ static int ___a6_s[4];
 static const int ___a7_csi[4] = {0};
 static const int ___a8_cs[4];
 
-
 int main(void)
 {
 	return 0;
 }
-

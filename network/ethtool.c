@@ -29,7 +29,6 @@
 #define offsetof(type, number) __builtin_offsetof(type, number)
 #endif
 
-
 /* Context for sub-commands */
 struct cmd_context {
 	const char *devname;	/* net device name */

@@ -33,4 +33,3 @@ __attribute__((section(".text.internal")))
 #endif
 
 #endif /* _RTE_COMPAT_H_ */
-

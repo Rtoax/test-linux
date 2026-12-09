@@ -9,7 +9,6 @@
 
 #include "resource_helpers.h"
 
-
 void sig_handler(int sig)
 {
 	switch (sig) {

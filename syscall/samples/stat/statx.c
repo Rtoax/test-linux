@@ -9,7 +9,6 @@
 
 #include "stat_helpers.h"
 
-
 int do_statx(int dfd, const char *path, int flags, unsigned mask,
 	     struct statx *statxbuf)
 {

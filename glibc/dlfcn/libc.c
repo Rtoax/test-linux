@@ -17,7 +17,6 @@
 #include "common.h"
 #include "libc.h"
 
-
 #define LIBC_SO	"libc.so.6" /* /usr/lib64/libc.so.6 */
 
 static __thread bool override = false;
@@ -49,7 +48,6 @@ static calloc_fn_t      g_libc_real_calloc_func = NULL;
 static realloc_fn_t     g_libc_real_realloc_func = NULL;
 static strdup_fn_t      g_libc_real_strdup_func = NULL;
 static strndup_fn_t     g_libc_real_strndup_func = NULL;
-
 
 #define HOOK_SYS_FUNC(name) \
 	if (!g_sys_##name##_func) { \

@@ -51,7 +51,6 @@ int main(int argc,  char *argv[])
 	GtkWidget* check3;
 	GtkWidget* check4;
 
-
 	gtk_init(&argc, &argv);
 
 	window = gtk_window_new(GTK_WINDOW_TOPLEVEL);

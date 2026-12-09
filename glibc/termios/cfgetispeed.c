@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <termios.h>
 
-
 int main(void)
 {
 	struct termios t;

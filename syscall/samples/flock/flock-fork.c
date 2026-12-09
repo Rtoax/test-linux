@@ -10,7 +10,6 @@
 
 #include "flock_helpers.h"
 
-
 int main(void)
 {
 	int fd;

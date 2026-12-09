@@ -5,7 +5,6 @@
 #include <unistd.h>
 #include <errno.h>
 
-
 int tl_setnonblock(int fd)
 {
 	int flags;

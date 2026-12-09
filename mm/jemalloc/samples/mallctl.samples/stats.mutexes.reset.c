@@ -13,5 +13,3 @@ int main(int argc,char **argv)
 {
 	get_jemalloc_stats_mutexes_reset();
 }
-
-

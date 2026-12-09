@@ -3,7 +3,6 @@
 #include <pthread.h>
 #include <gperftools/tcmalloc.h>
 
-
 void *task_routine(void *arg)
 {
 #define ALLOC_SIZE	(1024 * 1024 * 64)

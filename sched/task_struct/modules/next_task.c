@@ -5,7 +5,6 @@
 #include <linux/init_task.h>
 #include <linux/version.h>
 
-
 static int init_test(void)
 {
 	struct task_struct *task = &init_task;

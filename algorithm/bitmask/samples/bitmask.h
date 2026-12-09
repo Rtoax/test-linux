@@ -72,8 +72,4 @@ int bitmask_parselist(const char *buf, struct bitmask *bmp);
  */
 int bitmask_displaylist(char *buf, int len, const struct bitmask *bmp);
 
-
-
 #endif /*__BITS_BITMASK__ */
-
-

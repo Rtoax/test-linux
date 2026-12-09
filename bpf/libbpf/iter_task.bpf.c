@@ -7,7 +7,6 @@
 #include <bpf/bpf_core_read.h>
 #include "iter.h"
 
-
 struct {
 	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
 	__uint(max_entries, 1);

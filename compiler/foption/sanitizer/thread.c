@@ -21,7 +21,6 @@ pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 #define my_unlock()
 #endif
 
-
 struct data_t {
 	char *str;
 	size_t len;

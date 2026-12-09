@@ -30,4 +30,3 @@ close:
 	closedir(dir);
 	return 0;
 }
-

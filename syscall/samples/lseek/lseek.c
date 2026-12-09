@@ -3,7 +3,6 @@
 #include <unistd.h>
 #include <string.h>
 
-
 int main(int argc, char *argv[])
 {
 	off_t pos;

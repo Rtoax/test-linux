@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-
 #define DEV_NAME	"/dev/hello"
 
 int main(void)

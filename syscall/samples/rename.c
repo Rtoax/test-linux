@@ -16,4 +16,3 @@ int main(void)
 	rename("mkdir.out", "mkmkmkmk.out");
 	return 0;
 }
-

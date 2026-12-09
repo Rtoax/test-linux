@@ -10,4 +10,3 @@ int main(void)
 		printf("factorial(%2u) = %u\n", i, factorial(i));
 	return 0;
 }
-

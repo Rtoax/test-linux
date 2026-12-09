@@ -1,6 +1,5 @@
 #include <gtk/gtk.h>
 
-
 void on_menu_activate(GtkMenuItem* item,gpointer data)
 {
 	g_print("Menuitem %s is pressed.\n",(gchar*)data);

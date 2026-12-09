@@ -2,7 +2,6 @@
 #include "list.h"
 #include "llist.h"
 
-
 struct list_test {
 	struct list_head list;
 	int a;
@@ -14,7 +13,6 @@ struct hlist_test {
 	int a;
 #define HLIST_TEST_INITIALIZER(v)   {{NULL}, v}
 };
-
 
 int demo_list_1_add_del_swap_for_each(void)
 {
@@ -140,7 +138,6 @@ int demo_list_3_bulk_move(void)
 		printf("%d - ", iter->a);
 	}printf("\n");
 
-
 	return 0;
 }
 
@@ -169,7 +166,6 @@ int demo_list_4_is_first_is_last_is_empty_is_singular(void)
 
 	list_add_tail(&lt1.list, &lhead);
 
-
 	if(list_is_singular(&lhead))
 	{
 		printf("is list_is_singular.\n");
@@ -179,7 +175,6 @@ int demo_list_4_is_first_is_last_is_empty_is_singular(void)
 	list_add_tail(&lt3.list, &lhead);
 	list_add_tail(&lt4.list, &lhead);
 	list_add_tail(&lt5.list, &lhead);
-
 
 	if(list_empty(&lhead))
 	{
@@ -289,11 +284,9 @@ int demo_list_6_cut(void)
 		printf("%d - ", iter->a);
 	}printf("\n");
 
-
 	list_for_each_entry(iter, &lhead2, list) {
 		printf("%d - ", iter->a);
 	}printf("\n");
-
 
 	return 0;
 }
@@ -329,7 +322,6 @@ int demo_list_7_splice(void)
 	list_for_each_entry(iter, &lhead2, list) {
 		printf("%d - ", iter->a);
 	}printf("\n");
-
 
 #if 1
 	list_splice(&lhead2, &lhead);
@@ -373,7 +365,6 @@ int demo_list_8_for_each_and_entry(void)
 
 	INIT_LIST_HEAD(&lhead);
 
-
 	list_add_tail(&lt1.list, &lhead);
 	list_add_tail(&lt2.list, &lhead);
 	list_add_tail(&lt3.list, &lhead);
@@ -390,13 +381,11 @@ int demo_list_8_for_each_and_entry(void)
 	iter = list_last_entry(&lhead, struct list_test, list);
 	printf("list_last_entry:    %d - \n", iter->a);
 
-
 	iter = list_first_entry_or_null(&lhead, struct list_test, list);
 	printf("list_first_entry_or_null:   %d - \n", iter->a);
 
 	iter = list_next_entry(iter, list);
 	printf("list_next_entry:   %d - \n", iter->a);
-
 
 	iter = list_prev_entry(iter, list);
 	printf("list_prev_entry:   %d - \n", iter->a);
@@ -423,7 +412,6 @@ int demo_list_8_for_each_and_entry(void)
 	list_for_each_prev_safe(lh_iter, lh_n, &lhead){
 		printf("%p - ", lh_iter);
 	}printf("\n");
-
 
 	list_for_each_entry(iter, &lhead, list) {
 		printf("%d - ", iter->a);
@@ -528,7 +516,6 @@ void demo_list_9_list_sort(void)
 
 	INIT_LIST_HEAD(&lhead);
 
-
 	list_add_tail(&lt2.list, &lhead);
 	list_add_tail(&lt4.list, &lhead);
 	list_add_tail(&lt5.list, &lhead);
@@ -545,7 +532,6 @@ void demo_list_9_list_sort(void)
 		printf("%d - ", iter->a);
 	}printf("\n");
 }
-
 
 struct llist_test {
 	int a;

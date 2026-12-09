@@ -25,4 +25,3 @@ int main(void)
 	ASN1_STRING_free(c);
 	return 0;
 }
-

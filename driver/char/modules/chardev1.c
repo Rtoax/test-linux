@@ -5,7 +5,6 @@
 #include <asm/uaccess.h>
 #include <linux/cdev.h>
 
-
 #define MYCDEV_MAJOR 231 /*the predefined mycdev's major devno*/
 #define MYCDEV_SIZE 100
 
@@ -91,4 +90,3 @@ module_exit(mycdev_exit);
 
 MODULE_AUTHOR("Rong Tao");
 MODULE_LICENSE("GPL");
-

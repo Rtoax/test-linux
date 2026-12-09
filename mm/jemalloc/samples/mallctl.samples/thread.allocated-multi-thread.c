@@ -44,6 +44,3 @@ int main(int argc,char **argv)
 		pthread_join(threadids[ithread], NULL);
 	}
 }
-
-
-

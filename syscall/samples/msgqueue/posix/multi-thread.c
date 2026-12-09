@@ -35,7 +35,6 @@ void *task1_fn(void *arg)
 	dmsg.msg_seq = 11;
 	dmsg.msg_ack = 0;
 
-
 	while (1) {
 		ret = mq_send(mqd, (char*)&dmsg, sizeof(struct dbg_msg), max_prio);
 		if (ret == -1) {

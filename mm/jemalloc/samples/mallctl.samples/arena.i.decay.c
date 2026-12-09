@@ -11,7 +11,6 @@
 //
 //export MALLOC_CONF="dirty_decay_ms:1000,muzzy_decay_ms:1000,tcache_max:1024"
 
-
 void jemalloc_arena_i_decay()
 {
 	unsigned narenas, i;
@@ -40,4 +39,3 @@ int main()
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arena_i_decay();
 }
-

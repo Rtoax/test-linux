@@ -3,7 +3,6 @@
 #include "sparse.hpp"
 #include "debug.h"
 
-
 cusparseStatus_t cusparseGetProperty(libraryPropertyType type, int *value)
 {
 	DEBUG_DBG("type %d\n", type);

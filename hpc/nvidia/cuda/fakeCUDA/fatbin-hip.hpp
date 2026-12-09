@@ -37,5 +37,4 @@ struct ClangOffloadBundleCompressedHeader {
 	const char compressedBinarydesc[1];
 };
 
-
 void fakeHipFatbinParserWithUncompressedHdr(const struct ClangOffloadBundleUncompressedHeader *offload);

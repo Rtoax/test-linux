@@ -19,7 +19,6 @@ typedef unsigned char u8;
 #include <linux/ethtool.h>
 #include <linux/sockios.h>
 
-
 static void usage(void)
 {
 	printf("usage: ipconfig [interface]\n");

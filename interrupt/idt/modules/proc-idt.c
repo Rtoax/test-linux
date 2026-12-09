@@ -15,7 +15,6 @@
 #include <asm/io.h>           // ioremap(), iounmap()
 #include <asm/desc.h>         // struct desc_ptr, struct gate_desc, store_idt()
 
-
 MODULE_DESCRIPTION("Interrupt Descriptor Table viewer.");
 MODULE_AUTHOR("Nikita Edward Baruzdin <nebaruzdin@gmail.com>");
 MODULE_LICENSE("GPL");
@@ -29,7 +28,6 @@ MODULE_LICENSE("GPL");
 struct desc_ptr dtr;
 int num_idt_entries;
 static gate_desc *idt;
-
 
 static void idt_setup(struct seq_file *sf)
 {

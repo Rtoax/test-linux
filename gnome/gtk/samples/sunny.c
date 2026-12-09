@@ -74,7 +74,6 @@ static void show_about(GSimpleAction *action, GVariant *parameter,
 			NULL);
 }
 
-
 static void quit_app(GSimpleAction *action, GVariant *parameter,
 		     gpointer user_data)
 {
@@ -175,4 +174,3 @@ int main(int argc, char **argv)
 
 	return status;
 }
-

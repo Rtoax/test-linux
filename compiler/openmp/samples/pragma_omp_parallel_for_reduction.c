@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <omp.h>
 
-
 static long num_steps = 10000;
 double step, pi;
 
@@ -36,7 +35,6 @@ int main(void)
 	}
 	printf("sum = %d\n",sum);
 	printf("#########################################################\n");
-
 
 	double xx, ss = 0.0;
 

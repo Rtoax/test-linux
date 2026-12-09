@@ -6,7 +6,6 @@
 #include <signal.h>
 #include <stdlib.h>
 
-
 void sig_handler(int signum)
 {
 	printf("catch ctrl+c\n");
@@ -67,4 +66,3 @@ int main(int argc, char *argv[])
 
 	return 0;
 }
-

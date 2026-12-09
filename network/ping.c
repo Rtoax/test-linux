@@ -17,7 +17,6 @@
 #include <sys/utsname.h>
 #include <unistd.h>
 
-
 /* Define the Packet Constants ping packet size */
 #define PING_PKT_S 64
 
@@ -32,7 +31,6 @@
 
 /* Define the Ping Loop */
 volatile sig_atomic_t pingloop = 1;
-
 
 /* ping packet structure */
 struct ping_pkt {

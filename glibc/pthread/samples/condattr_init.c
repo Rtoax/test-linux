@@ -1,7 +1,6 @@
 #include <pthread.h>
 #include <stdio.h>
 
-
 pthread_cond_t cond2;
 pthread_condattr_t cond2attr;
 
@@ -35,5 +34,3 @@ int main(void)
 
 	return 0;
 }
-
-

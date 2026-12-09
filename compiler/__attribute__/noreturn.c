@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 __attribute__((noreturn)) void fun(char *str)
 {
 	if (str != NULL)

@@ -112,7 +112,6 @@ static void shadow_free_all(unsigned long id, klp_shadow_dtor_t dtor)
 	pr_info("klp_%s(id=0x%lx, dtor=PTR%d)\n", __func__, id, ptr_id(dtor));
 }
 
-
 /* Shadow variable constructor - remember simple pointer data */
 static int shadow_ctor(void *obj, void *shadow_data, void *ctor_data)
 {

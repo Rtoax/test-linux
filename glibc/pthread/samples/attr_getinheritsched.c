@@ -8,7 +8,6 @@
 
 #include "libs/memshow.h"
 
-
 static void print_policy(int policy)
 {
 	switch (policy) {

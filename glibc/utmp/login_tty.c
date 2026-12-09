@@ -2,7 +2,6 @@
 #include <utmp.h>
 #include <errno.h>
 
-
 int main(void)
 {
 	FILE *fp;
@@ -16,4 +15,3 @@ int main(void)
 
 	return 0;
 }
-

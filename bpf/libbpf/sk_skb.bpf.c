@@ -32,7 +32,6 @@ struct {
 	__type(value, __u64);
 } sock_map SEC(".maps");
 
-
 SEC("sk_skb")
 int prog_skb_drop(struct __sk_buff *skb)
 {

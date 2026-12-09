@@ -62,7 +62,6 @@ void jemalloc_arenas_nbins(unsigned *pnbins)
 
 }
 
-
 void jemalloc_stats_arenas_i_bins_j_mutex_counter()
 {
 	unsigned narenas, i, j, k;
@@ -117,14 +116,12 @@ void jemalloc_stats_arenas_i_bins_j_mutex_counter()
 	}
 }
 
-
 void jemalloc_test()
 {
 	char *str1 = je_malloc(1234);
 	char *str2 = je_malloc(12121234);
 	char *str3 = je_malloc(1234);
 }
-
 
 int main()
 {

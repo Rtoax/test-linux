@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include <sys/capability.h>
 
-
 int main(void)
 {
 	int ret;

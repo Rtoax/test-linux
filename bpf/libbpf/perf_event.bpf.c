@@ -20,14 +20,12 @@
 #include "stack_helpers.bpf.h"
 #include "task.bpf.h"
 
-
 struct {
 	__uint(type, BPF_MAP_TYPE_HASH);
 	__type(key, u64);
 	__type(value, u32);
 	__uint(max_entries, MAX_IPS);
 } vaddr_map SEC(".maps");
-
 
 SEC("perf_event")
 int do_sample(struct bpf_perf_event_data *ctx)

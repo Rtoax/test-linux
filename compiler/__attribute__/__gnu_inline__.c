@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-
 #define __gnu_inline __attribute__((__gnu_inline__))
 
 inline __gnu_inline

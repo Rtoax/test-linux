@@ -16,7 +16,6 @@
 #include <unistd.h>
 #include "socket_helpers.h"
 
-
 #define BUFFER_MAX 2048
 
 static const char *interface = NULL;

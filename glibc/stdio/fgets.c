@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-
 int fgets_file(const char *file)
 {
 	char str[123] = {0};

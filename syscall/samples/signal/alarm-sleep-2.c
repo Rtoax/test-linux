@@ -4,7 +4,6 @@
 #include<signal.h>
 #include<errno.h>
 
-
 void catch_fun(int signo)
 {
 	/* no need to do anything */
@@ -60,4 +59,3 @@ int main(void)
 	}
 	return 0;
 }
-

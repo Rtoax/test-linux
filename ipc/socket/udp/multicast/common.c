@@ -4,7 +4,6 @@
 
 #include "common.h"
 
-
 void error_handling(const char* message)
 {
 	fputs(message,stderr);

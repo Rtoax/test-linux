@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <sys/wait.h>
 
-
 int main(void)
 {
 	int status = 0;

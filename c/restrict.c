@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-
 int foo(int * restrict p)
 {
 	int *ip = p;

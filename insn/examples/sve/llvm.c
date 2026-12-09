@@ -101,4 +101,3 @@ double foo_9(double * __restrict a, double * __restrict b, double * __restrict c
 		res += b[i] * i;
 	return res;
 }
-

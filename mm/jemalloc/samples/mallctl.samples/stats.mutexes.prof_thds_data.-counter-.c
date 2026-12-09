@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <jemalloc/jemalloc.h>
 
-
 ----------------------------------------------------------------------------------------------------------------------------
 stats.mutexes.prof_thds_data.{counter} (counter specific type) r- [--enable-stats]
 	Statistics on prof threads data mutex (global scope; profiling related). {counter} is one of the counters in mutex
@@ -12,29 +11,22 @@ stats.mutexes.prof_thds_data.{counter} (counter specific type) r- [--enable-stat
 		be acquired immediately, a short period of spin-retry within jemalloc will be performed. Acquired through spin
 		generally means the contention was lightweight and not causing context switches.
 
-
 	num_wait (uint64_t): Number of times the mutex was wait-acquired, which means the mutex contention was not solved by
 		spin-retry, and blocking operation was likely involved in order to acquire the mutex. This event generally implies
 		higher cost / longer delay, and should be investigated if it happens often.
 
-
 	max_wait_time (uint64_t): Maximum length of time in nanoseconds spent on a single wait-acquired lock operation. Note
 		that to avoid profiling overhead on the common path, this does not consider spin-acquired cases.
-
 
 	total_wait_time (uint64_t): Cumulative time in nanoseconds spent on wait-acquired lock operations. Similarly, spin-
 		acquired cases are not considered.
 
-
 	max_num_thds (uint32_t): Maximum number of threads waiting on this mutex simultaneously. Similarly, spin-acquired
 		cases are not considered.
-
 
 	num_owner_switch (uint64_t): Number of times the current mutex owner is different from the previous one. This event
 		does not generally imply an issue; rather it is an indicator of how often the protected data are accessed by
 		different threads.
-
-
 
 void get_jemalloc_stats_mutexes_prof_thds_data_counter()
 {
@@ -64,7 +56,6 @@ void get_jemalloc_stats_mutexes_prof_thds_data_counter()
 
 	je_mallctl("stats.mutexes.prof_thds_data.num_owner_switch", &value64, &size64, NULL, 0);
 	printf("num_owner_switch = %ld\n", value64);
-
 
 }
 

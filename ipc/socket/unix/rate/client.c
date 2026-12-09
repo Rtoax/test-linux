@@ -1,6 +1,5 @@
 #include "common.h"
 
-
 int main(void)
 {
 	int connect_fd;
@@ -10,7 +9,6 @@ int main(void)
 	unsigned long send_bytes = 0;
 	int val = 1;
 	char buf[MSG_LENGTH];
-
 
 	connect_fd  = unsocket_client(UNIX_DOMAIN);
 	setsockopt(connect_fd, SOL_TCP, TCP_NODELAY, &val, sizeof(val));

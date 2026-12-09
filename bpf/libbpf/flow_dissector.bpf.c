@@ -6,7 +6,6 @@
 #include "vmlinux.h"
 #include <bpf/bpf_helpers.h>
 
-
 SEC("flow_dissector")
 int _dissect(struct __sk_buff *skb)
 {

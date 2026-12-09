@@ -19,4 +19,3 @@ void print_mallinfo(void)
 	printf("mallinfo.fordblks	= %d.\n", mf1.fordblks);
 	printf("mallinfo.keepcost	= %d.\n", mf1.keepcost);
 }
-

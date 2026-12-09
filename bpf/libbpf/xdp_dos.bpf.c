@@ -56,7 +56,6 @@ struct {
 	__uint(value_size, sizeof(u32));
 } events SEC(".maps");
 
-
 SEC("xdp")
 int xdp_dummy_prog(struct xdp_md *ctx)
 {
@@ -77,7 +76,6 @@ int xdp_dummy_prog(struct xdp_md *ctx)
 	struct user_config *user_config;
 	const int key_user_config = MAP_KEY_USER_CONFIG;
 	u64 delta, sec = bpf_ktime_get_ns() / 1000000000UL;
-
 
 	event.rx_ifindex = ctx->ingress_ifindex;
 	event.xdp_action = XDP_PASS;

@@ -5,7 +5,6 @@
 //	Control whether sampling is currently active for the calling thread. This is an activation mechanism in addition to
 //	prof.active; both must be active for the calling thread to sample. This flag is enabled by default.
 
-
 void set_jemalloc_thread_perf_active(bool enable)
 {
 	char val = !!enable;
@@ -27,5 +26,3 @@ int main(int argc,char **argv)
 	set_jemalloc_thread_perf_active(enable);
 	printf("enable = %d\n", enable);
 }
-
-

@@ -15,7 +15,6 @@
 #define FATBINC_VERSION 1
 #define FATBINC_LINK_VERSION 2
 
-
 /**
  * CUDA ELF .nvFatBinSegment section
  * HPCC ELF .hcFatBinSegment section
@@ -74,6 +73,5 @@ struct fatBinaryTextHeader {
 	 * than size. */
 	uint64_t decompressed_size;
 };
-
 
 void fakeCudaFatbinParser(const struct fatBinaryHeader *fatbin);

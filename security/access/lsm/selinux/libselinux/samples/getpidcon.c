@@ -2,7 +2,6 @@
 #include <unistd.h>
 #include <selinux/selinux.h>
 
-
 int main(void)
 {
 	char *context;

@@ -7,12 +7,10 @@
 //	opt.stats_interval). See available options in malloc_stats_print(). Has no effect unless opt.stats_interval is enabled
 //	. The default is “”.
 
-
 void get_jemalloc_opt_stats_interval_opts(char *value) {
 	size_t size = 32;
 	je_mallctl("opt.stats_interval_opts", value, &size, NULL, 0);
 }
-
 
 int main(int argc,char **argv)
 {
@@ -21,7 +19,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_stats_interval_opts(value);
 	printf("value = %s\n", value);
 }
-
-
-
-

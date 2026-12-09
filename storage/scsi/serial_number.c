@@ -12,7 +12,6 @@
 #include <scsi/sg.h> /* glibc-headers */
 #include <scsi/scsi.h>
 
-
 #define SCSI_VPD_UNIT_SERIAL_NUMBER     0x80
 
 int main(void)

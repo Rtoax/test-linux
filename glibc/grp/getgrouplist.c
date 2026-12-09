@@ -4,7 +4,6 @@
 #include <pwd.h>
 #include <grp.h>
 
-
 gid_t *supplementary_groups(char *user)
 {
 	int igroups, ngroups = 16;

@@ -3,7 +3,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-
 int main(void)
 {
 	int fd = fcntl(fileno(stdout), F_DUPFD);

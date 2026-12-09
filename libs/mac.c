@@ -46,4 +46,3 @@ int main(void)
 		printf("%02x\n", mac[i]);
 }
 #endif
-

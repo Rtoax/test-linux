@@ -40,4 +40,3 @@ int main(void)
 	fftw_free(out);
 	return 0;
 }
-

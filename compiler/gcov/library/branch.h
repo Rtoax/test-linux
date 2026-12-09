@@ -19,7 +19,6 @@
 # error Must define COMPILE_LIB or COMPILE_TEST
 #endif
 
-
 DEFINE_FN1(1)
 DEFINE_FN1(2)
 DEFINE_FN1(3)

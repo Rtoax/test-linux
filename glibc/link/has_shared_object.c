@@ -9,7 +9,6 @@
 #include <ctype.h>
 #include <limits.h>
 
-
 static int check_so_cb(struct dl_phdr_info *info, size_t size, void *data)
 {
 	const char *soname = data;

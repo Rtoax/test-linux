@@ -11,7 +11,6 @@
 #include <errno.h>
 #include <stdbool.h>
 
-
 enum {
 	BREAK_EXEC = 0x0,
 	BREAK_WRITE = 0x1,

@@ -24,5 +24,3 @@ int main(int argc,char **argv)
 	get_jemalloc_thread_allocated(&value);
 	printf("value = %ld\n", value);
 }
-
-

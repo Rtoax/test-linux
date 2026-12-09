@@ -7,5 +7,3 @@ int main(void)
 	printf("%s\n", str);
 	tc_free(str);
 }
-
-

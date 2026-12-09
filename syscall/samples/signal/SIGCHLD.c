@@ -17,7 +17,6 @@
 
 #include "../wait/wait_helpers.c"
 
-
 sig_atomic_t child_exit_status = 0;
 
 void clean_up_child_process(int signal_number)

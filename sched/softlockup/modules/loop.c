@@ -1,7 +1,6 @@
 #include <linux/module.h>
 #include <linux/kthread.h>
 
-
 struct task_struct *kt;
 
 static int sched = 0;

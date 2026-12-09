@@ -5,7 +5,6 @@
 #include <immintrin.h>
 #include <x86intrin.h>
 
-
 unsigned int rdseed32(void)
 {
 	unsigned int value;

@@ -11,7 +11,6 @@
 #include <openssl/pem.h>
 #include <openssl/err.h>
 
-
 #define CERTSERVER "serverCert.cer"
 #define KEYSERVER "serverKey.pem"
 
@@ -91,4 +90,3 @@ int main(void)
 
         return 0;
 }
-

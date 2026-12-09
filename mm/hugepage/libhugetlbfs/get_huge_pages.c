@@ -12,4 +12,3 @@ int main(void)
 	free_hugepage_region(hugepage);
 	return 0;
 }
-

@@ -4,7 +4,6 @@
 
 #include "libs/memshow.h"
 
-
 void *test_task_fn(void *unused)
 {
 	printf("test_task_fn.\n");

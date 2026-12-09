@@ -4,7 +4,6 @@
 #include <netinet/in.h>
 #include <netinet/sctp.h>
 
-
 int main(void)
 {
 	int sctp_socket1 = socket(PF_INET, SOCK_STREAM, IPPROTO_SCTP);

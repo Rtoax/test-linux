@@ -5,7 +5,6 @@ typedef struct {
 	int (*getValue)(void);
 } text_t;
 
-
 int __getValue(void)
 {
 	/**

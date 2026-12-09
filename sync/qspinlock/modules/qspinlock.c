@@ -8,7 +8,6 @@
 
 #include "mask.h"
 
-
 #define NR_SPINNER 3
 #define NR_PRINTER 1
 #define NR_KTHREAD (NR_SPINNER + NR_PRINTER)

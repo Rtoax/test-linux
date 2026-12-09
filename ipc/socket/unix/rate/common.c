@@ -1,6 +1,5 @@
 #include "common.h"
 
-
 int unsocket_server(const char *PATH)
 {
 	struct sockaddr_un srv_addr;

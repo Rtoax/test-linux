@@ -4,7 +4,6 @@
 #include <errno.h>
 #include <unistd.h>
 
-
 #define test(clk_id) { \
 	printf("%s: %d\n", #clk_id, clk_id);\
 }
@@ -42,5 +41,3 @@ int main(void)
 	test(CLOCK_THREAD_CPUTIME_ID);
 	return 0;
 }
-
-

@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <gperftools/tcmalloc.h>
 
-
 int main(void)
 {
 	char *str = tc_calloc(1024, 1);
@@ -14,6 +13,3 @@ int main(void)
 	tc_free(str);
 	return 0;
 }
-
-
-

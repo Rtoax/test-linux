@@ -2,7 +2,6 @@
 #include <malloc.h>
 #include <string.h>
 
-
 int main(void)
 {
 	char *str1 = malloc(64);

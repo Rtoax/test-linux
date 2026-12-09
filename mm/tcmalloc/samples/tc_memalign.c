@@ -10,7 +10,3 @@ int main(void)
 	printf("%ld\n", tc_malloc_size(str));
 	tc_free(str);
 }
-
-
-
-

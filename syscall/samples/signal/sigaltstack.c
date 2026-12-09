@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 int main(void)
 {
 	stack_t oss;
@@ -23,4 +22,3 @@ int main(void)
 
 	return 0;
 }
-

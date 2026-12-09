@@ -19,4 +19,3 @@ int main(void)
 	printf("%d\n", maxofthree(2, 4, 6));
 	return 0;
 }
-

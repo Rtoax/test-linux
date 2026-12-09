@@ -16,7 +16,6 @@ int f1(void)
 }
 #endif
 
-
 int main(void)
 {
 	f1();

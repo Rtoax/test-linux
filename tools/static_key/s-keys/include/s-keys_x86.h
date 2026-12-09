@@ -55,4 +55,3 @@ static bool __always_inline arch_static_branch(struct static_key *key)
 l_yes:
 	return true;
 }
-

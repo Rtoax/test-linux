@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <malloc.h>
 
-
 int main(void)
 {
 	time_t t = 12;
@@ -18,4 +17,3 @@ int main(void)
 
 	return 0;
 }
-

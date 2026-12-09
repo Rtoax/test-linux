@@ -42,7 +42,6 @@ int gettid(void)
 /* We indeed have inlined functions.  */
 #define HP_TIMING_INLINE	(1)
 
-
 /* We keep thread specific data in a special data structure, a two-level
 	 array.  The top-level array contains pointers to dynamically allocated
 	 arrays of a certain number of data pointers.  So we can implement a
@@ -56,7 +55,6 @@ int gettid(void)
 	((PTHREAD_KEYS_MAX + PTHREAD_KEY_2NDLEVEL_SIZE - 1) \
 	 / PTHREAD_KEY_2NDLEVEL_SIZE)
 
-
 /* We use 64bit values for the times.  */
 typedef unsigned long long int hp_timing_t;
 
@@ -67,7 +65,6 @@ typedef struct list_head {
 	struct list_head *next;
 	struct list_head *prev;
 } list_t;
-
 
 /* Data structure used by the kernel to find robust futexes.  */
 struct robust_list_head {
@@ -144,7 +141,6 @@ typedef struct
 	void *eventdata;      /* Data associated with event.  */
 } td_eventbuf_t;
 
-
 /* @@@ The IA-64 ABI uses a 64-bit word to identify the producer and
  * consumer of an exception.  We'll go along with this for now even on
  * 32-bit machines.  We'll need to provide some other option for
@@ -190,7 +186,6 @@ struct _Unwind_Exception
 	 * provide the maximum alignment required by any type for the machine.  */
 } __attribute__((__aligned__));
 
-
 /* Data strcture used to handle thread priority protection.  */
 struct priority_protection_data {
 	int priomax;
@@ -201,7 +196,6 @@ struct tls_internal_t {
 	char *strsignal_buf;
 	char *strerror_l_buf;
 };
-
 
 /* Thread descriptor data structure.  */
 struct pthread {
@@ -247,7 +241,6 @@ struct pthread {
 	/* Ununsed.  */
 	pid_t pid_ununsed;
 
-
 	/* List of robust mutexes the thread is holding.  */
 #if __PTHREAD_MUTEX_HAVE_PREV
 	void *robust_prev;
@@ -268,7 +261,6 @@ struct pthread {
 
 	/* Flags determining processing of cancellation.  */
 	int cancelhandling;
-
 
 	/* Flags.  Including those copied from the thread attribute.  */
 	int flags;

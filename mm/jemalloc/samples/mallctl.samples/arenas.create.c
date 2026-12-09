@@ -2,7 +2,6 @@
 #include <string.h>
 #include <jemalloc/jemalloc.h>
 
-
 //arenas.create (unsigned, extent_hooks_t *) rw
 //	Explicitly create a new arena outside the range of automatically managed arenas, with optionally specified extent
 //	hooks, and return the new arena index.
@@ -70,7 +69,6 @@ bool my_extent_merge(extent_hooks_t *extent_hooks,
 							  bool committed,
 							  unsigned arena_ind){PRINT_FUNC();return true;}
 
-
 extent_hooks_t my_extent_hooks = {
 	.alloc = &my_extent_alloc,
 	.commit = &my_extent_commit,
@@ -82,7 +80,6 @@ extent_hooks_t my_extent_hooks = {
 	.purge_lazy = &my_extent_purge_lazy,
 	.split = &my_extent_split,
 };
-
 
 void set_jemalloc_arena_i_extent_hooks(unsigned iarena)
 {
@@ -103,7 +100,6 @@ void set_jemalloc_arena_i_extent_hooks(unsigned iarena)
 		printf("Set extent_hooks of %d arena.\n", iarena);
 
 		extent_hooks_t extent_hooks;
-
 
 		mib[1] = i;
 		len = sizeof(extent_hooks);
@@ -128,7 +124,6 @@ void get_jemalloc_arenas_create_with_extent_hooks(unsigned *value, extent_hooks_
 	printf(">>value = %d\n", *value);
 }
 
-
 int main()
 {
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
@@ -141,11 +136,8 @@ int main()
 
 	value = 1;
 
-
 	get_jemalloc_arenas_create_with_extent_hooks(&value, &my_extent_hooks);
 	printf("value = %d\n", value);
 	set_jemalloc_arena_i_extent_hooks(value);
 
-
 }
-

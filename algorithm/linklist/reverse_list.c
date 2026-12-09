@@ -46,7 +46,6 @@ int main(void)
 	for (i = 0; i < sizeof(nodes) / sizeof(nodes[0]) - 1; i++)
 		nodes[i].next = &nodes[i+1];
 
-
 	struct list_node *list = &nodes[0];
 
 	print_list(list);

@@ -14,7 +14,6 @@ struct limits {
 	#endif
 };
 
-
 static struct limits limits = {
 	.cudaLimitStackSize = 1024,
 	.cudaLimitPrintfFifoSize = 1024,
@@ -26,7 +25,6 @@ static struct limits limits = {
 	.cudaLimitPersistingL2CacheSize = 1024,
 	#endif
 };
-
 
 cudaError_t cudaSetDevice(int device)
 {

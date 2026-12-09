@@ -3,7 +3,6 @@
 #include <dlfcn.h>
 #include <stdlib.h>
 
-
 int main(void)
 {
 	int (*p1)(const char *restrict format, ...);

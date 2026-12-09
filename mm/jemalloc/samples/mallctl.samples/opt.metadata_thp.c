@@ -10,12 +10,10 @@
 //	当其为 “always”时，允许使用
 //	当其为 “auto”时，初始化时期没有THP，后续当元数据用到中期水平后，将使用大页内存
 
-
 void get_jemalloc_opt_metadata_thp(char *value) {
 	size_t size = 256;
 	je_mallctl("opt.metadata_thp", value, &size, NULL, 0);
 }
-
 
 int main(int argc,char **argv)
 {

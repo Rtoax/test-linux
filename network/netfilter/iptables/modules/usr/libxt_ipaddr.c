@@ -57,7 +57,6 @@ static int ipaddr_mt4_parse(int c, char **argv, int invert,
 		memcpy(&info->src.in, addrs, sizeof(*addrs));
 		return true;
 
-
 	case '2': /* --ipdst */
 		if (*flags & XT_IPADDR_DST)
 			xtables_error(PARAMETER_PROBLEM, "xt_ipaddr: "

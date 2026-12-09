@@ -3,7 +3,6 @@
 #include "bpf_load.h"
 #include "trace_helpers.h"
 
-
 void sig_handler(int sig)
 {
 	read_trace_pipe_stop();

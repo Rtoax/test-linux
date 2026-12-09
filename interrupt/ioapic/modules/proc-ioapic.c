@@ -21,7 +21,6 @@
 #include <linux/stat.h>       // file permissions
 #include <asm/io.h>           // ioremap(), iounmap()
 
-
 MODULE_DESCRIPTION("IO-APIC Redirection Table viewer.");
 MODULE_AUTHOR("Nikita Edward Baruzdin <nebaruzdin@gmail.com>");
 MODULE_LICENSE("GPL");
@@ -66,7 +65,6 @@ void __iomem *ioapic_addr;
 uint32_t id;
 uint32_t version;
 uint32_t max_entries;
-
 
 static inline uint32_t ioapic_read(void *ioapic_addr, const uint8_t reg)
 {

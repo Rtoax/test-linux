@@ -7,11 +7,9 @@
 
 #include "libdev.h"
 
-
 #define ORIG_LIBDEV	"libdev.so.1"
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
-
 
 struct symbol {
 	const char *name;
@@ -38,7 +36,6 @@ static int dev_memuse = 0;
 
 static pthread_once_t init_once = PTHREAD_ONCE_INIT;
 static pthread_rwlock_t dev_rwlock;
-
 
 static inline void *find_fptr(const char *name)
 {

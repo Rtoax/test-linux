@@ -79,4 +79,3 @@ int main(int argc, const char* argv[])
 	ListAVX512Features();
 	return 0;
 }
-

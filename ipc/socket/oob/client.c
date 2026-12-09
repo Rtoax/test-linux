@@ -9,7 +9,6 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-
 /**
  * Whenever out-of-band data is received, there is an associated out-of-band mark.
  * This is the position in the normal stream of data at the sender when the sending
@@ -69,4 +68,3 @@ int main(int argc, char* argv[])
 	close(sockfd);
 	return 0;
 }
-

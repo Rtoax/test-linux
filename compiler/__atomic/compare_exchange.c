@@ -24,7 +24,6 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-
 int main(void)
 {
 	int val, expected, desired;

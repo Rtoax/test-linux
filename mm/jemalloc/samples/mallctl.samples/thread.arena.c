@@ -30,4 +30,3 @@ int main(int argc,char **argv)
 	get_jemalloc_thread_arena(&value);
 	printf("value = %d\n", value);
 }
-

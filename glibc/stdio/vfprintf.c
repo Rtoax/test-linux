@@ -5,7 +5,6 @@
 #include <stdarg.h>
 #include <malloc.h>
 
-
 void test_vfprintf(char *fmt, ...)
 {
 	int ret;

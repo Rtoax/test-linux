@@ -17,6 +17,3 @@ int main(int argc,char **argv)
 	printf("value = %ld 0x%x\n", value, value);
 
 }
-
-
-

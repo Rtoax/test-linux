@@ -27,8 +27,6 @@ unsigned jemalloc_arenas_nlextents()
 	return nlextents;
 }
 
-
-
 void jemalloc_stats_arenas_i_lextents_j_ndalloc()
 {
 	unsigned narenas, i, j;
@@ -62,7 +60,6 @@ void jemalloc_stats_arenas_i_lextents_j_ndalloc()
 	}
 }
 
-
 void jemalloc_test()
 {
 	char *str1 = je_malloc(1234);
@@ -82,7 +79,6 @@ void jemalloc_test()
 	je_dallocx(huge, MALLOCX_ARENA(arena1));
 }
 
-
 int main()
 {
 	unsigned narenas;
@@ -90,8 +86,3 @@ int main()
 	jemalloc_stats_arenas_i_lextents_j_ndalloc();
 
 }
-
-
-
-
-

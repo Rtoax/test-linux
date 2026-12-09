@@ -7,8 +7,6 @@
 //	Resets the counter for net bytes allocated in the calling thread to zero. This affects subsequent calls to thread.peak
 //	.read, but not the values returned by thread.allocated or thread.deallocated.
 
-
-
 void get_jemalloc_thread_peak_reset()
 {
 	je_mallctl("thread.peak.reset", NULL, NULL, NULL, 0);
@@ -59,8 +57,3 @@ int main(int argc,char **argv)
 		pthread_join(threadids[ithread], NULL);
 	}
 }
-
-
-
-
-

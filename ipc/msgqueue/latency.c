@@ -45,7 +45,6 @@
 		printf("\033[m"); \
 	} while (0)
 
-
 struct dbg_msg {
 	unsigned long msg_seq;
 	unsigned long msg_ack;
@@ -246,4 +245,3 @@ int main(void)
 	}
 	return 0;
 }
-

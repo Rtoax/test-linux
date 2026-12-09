@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <jemalloc/jemalloc.h>
 
-
 //config.fill (bool) r-
 //	--enable-fill was specified during build configuration.
 
@@ -17,6 +16,3 @@ int main(int argc,char **argv)
 	get_jemalloc_config_fill(&enable);
 	printf("enable = %d\n", enable);
 }
-
-
-

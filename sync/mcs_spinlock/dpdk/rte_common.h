@@ -15,7 +15,6 @@
 
 #define RTE_MAX_LCORE 4
 
-
 /** C extension macro for environments lacking C11 features. */
 #if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201112L
 #define RTE_STD_C11 __extension__

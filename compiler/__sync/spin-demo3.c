@@ -2,12 +2,10 @@
 #include <pthread.h>
 #include <emmintrin.h> // _mm_pause()
 
-
 typedef struct {
 	/* 1:locked 0:unlocked */
 	volatile int locked;
 } cus_spinlock_t;
-
 
 static inline void cus_pause(void)
 {
@@ -33,7 +31,6 @@ void cus_spinlock_init(cus_spinlock_t *lock)
 {
 	lock->locked = 0;
 }
-
 
 #define NR_NUM	50000
 #define NR_THREADS	10

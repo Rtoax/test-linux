@@ -4,7 +4,6 @@
  * Author Rong Tao <rtoax@foxmail.com>
  */
 
-
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/livepatch.h>

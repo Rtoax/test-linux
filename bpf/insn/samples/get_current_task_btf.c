@@ -15,7 +15,6 @@ static struct bpf_insn insns[] = {
 	BPF_EXIT_INSN(),
 };
 
-
 BPF_INSN_SAMPLE_FUNC_PROTO(get_current_task_btf)
 {
 	*cnt = sizeof(insns) / sizeof(struct bpf_insn);

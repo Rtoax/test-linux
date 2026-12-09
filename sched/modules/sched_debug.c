@@ -8,7 +8,6 @@
 #include <linux/mm_types.h>
 #include <linux/version.h>
 
-
 static int __init sched_debug(void)
 {
 	/**

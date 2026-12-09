@@ -130,4 +130,3 @@ static inline int atomic_add_negative( int i, atomic_t *v )
 }
 
 #endif
-

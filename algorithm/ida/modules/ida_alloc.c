@@ -26,7 +26,7 @@ static int test_init(void)
 	}
 	for (i = 0; i < 5000; i++)
 		ida_free(ida, i);
-	
+
 	ida_destroy(ida);
 
 	return 0;
@@ -34,7 +34,7 @@ static int test_init(void)
 
 static void test_exit(void)
 {
-	
+
 }
 
 module_init(test_init);

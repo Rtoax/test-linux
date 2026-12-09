@@ -4,7 +4,6 @@
 #include <seccomp.h>
 #include <linux/seccomp.h>
 
-
 int main(void)
 {
 	uint32_t arch;

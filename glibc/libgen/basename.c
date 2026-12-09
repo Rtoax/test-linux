@@ -3,7 +3,6 @@
 #include <string.h>
 #include <libgen.h>
 
-
 const char *get_basename(const char *name)
 {
 	const char *base = name ? strrchr(name, '/') : name;

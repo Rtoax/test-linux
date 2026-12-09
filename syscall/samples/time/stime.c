@@ -2,7 +2,6 @@
 #include <time.h>
 #include <stdio.h>
 
-
 int main(void)
 {
 #if 0 /* FIXME: deprecated stime(2) */
@@ -20,4 +19,3 @@ int main(void)
 #endif
 	return 0;
 }
-

@@ -2,7 +2,6 @@
 #include <security/pam_appl.h>
 #include <security/pam_misc.h>
 
-
 int main(void)
 {
 	pam_handle_t *pamh;
@@ -26,4 +25,3 @@ int main(void)
 
 	return 0;
 }
-

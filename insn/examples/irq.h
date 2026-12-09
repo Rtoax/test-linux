@@ -8,4 +8,3 @@ static inline void native_irq_enable(void)
 {
 	asm volatile("sti": : :"memory");
 }
-

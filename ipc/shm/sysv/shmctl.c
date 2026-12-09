@@ -8,7 +8,6 @@
 #include <sys/ipc.h>
 #include <sys/shm.h>
 
-
 int main(void)
 {
 #define P(v) printf("%-32s : %d\n", #v, v);

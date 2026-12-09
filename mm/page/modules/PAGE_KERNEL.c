@@ -9,7 +9,6 @@
 #include <asm/pgtable.h>
 #include <linux/pgtable.h>
 
-
 static int kernel_init(void)
 {
 	printk("PAGE_KERNEL = 0x%lx\n", PAGE_KERNEL);

@@ -30,4 +30,3 @@ int main(int argc,char **argv)
 	get_jemalloc_stats_zero_reallocs(&value);
 	printf("value = %ld\n", value);
 }
-

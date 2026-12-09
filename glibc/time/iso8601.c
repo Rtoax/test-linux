@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <string.h>
 
-
 char *iso8601(char local_time[32])
 {
 	time_t t_time;

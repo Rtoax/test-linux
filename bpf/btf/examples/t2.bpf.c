@@ -6,4 +6,3 @@ struct t2 {
 } g2;
 int main(void) { return 0; }
 int test(void) { return 0; }
-

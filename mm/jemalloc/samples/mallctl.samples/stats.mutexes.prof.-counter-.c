@@ -36,7 +36,6 @@
 //		different threads.
 //
 
-
 void get_jemalloc_stats_mutexes_prof_counter()
 {
 	uint64_t value64 = 1;
@@ -66,17 +65,9 @@ void get_jemalloc_stats_mutexes_prof_counter()
 	je_mallctl("stats.mutexes.prof.num_owner_switch", &value64, &size64, NULL, 0);
 	printf("num_owner_switch = %ld\n", value64);
 
-
 }
 
 int main(int argc,char **argv)
 {
 	get_jemalloc_stats_mutexes_prof_counter();
 }
-
-
-
-
-
-
-

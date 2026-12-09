@@ -4,7 +4,6 @@
 //arenas.bin.<i>.nregs (uint32_t) r-
 //	Number of regions per slab.
 
-
 void jemalloc_arenas_bin_i_nregs()
 {
 	unsigned nbins, i;
@@ -27,11 +26,8 @@ void jemalloc_arenas_bin_i_nregs()
 	}
 }
 
-
 int main()
 {
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arenas_bin_i_nregs();
 }
-
-

@@ -1,6 +1,5 @@
 #include <gtk/gtk.h>
 
-
 /* Surface to store current scribbles */
 static cairo_surface_t *surface = NULL;
 

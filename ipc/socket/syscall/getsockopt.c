@@ -4,7 +4,6 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 
-
 void test(int domain, int type)
 {
 	int sockfd;
@@ -35,4 +34,3 @@ int main(void)
 	test(AF_UNIX, SOCK_DGRAM);
 	return 0;
 }
-

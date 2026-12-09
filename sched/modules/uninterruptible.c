@@ -76,7 +76,6 @@ static struct kobj_attribute uninter_attr = {
 	.show    = uninter_show,
 };
 
-
 /**
  * works bad
  */
@@ -191,7 +190,6 @@ static struct attribute_group mytest_attr_group = {
 	.name = "mytest",
 	.attrs = mytest_attrs,
 };
-
 
 static int mytest_device_file_init(void)
 {

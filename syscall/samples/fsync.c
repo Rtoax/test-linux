@@ -4,7 +4,6 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-
 void write_journal_entry(char *entry)
 {
 	const char *flog = "journal.log";
@@ -23,5 +22,3 @@ int main(void)
 	write_journal_entry("rongtao");
 	return 0;
 }
-
-

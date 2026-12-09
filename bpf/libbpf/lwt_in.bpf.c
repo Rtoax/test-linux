@@ -23,7 +23,6 @@
 #define __failure               __attribute__((btf_decl_tag("comment:test_expect_failure")))
 #define __success               __attribute__((btf_decl_tag("comment:test_expect_success")))
 
-
 SEC("lwt_in")
 __description("invalid direct packet write for LWT_IN")
 __failure __msg("cannot write into packet")

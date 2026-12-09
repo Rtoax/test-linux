@@ -7,4 +7,3 @@ int main(void)
 	printf("size %ld.\n", malloc_usable_size(p1));
 	return 0;
 }
-

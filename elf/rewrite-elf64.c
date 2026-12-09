@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 int main(int argc, char *argv[])
 {
 	Elf64_Ehdr ehdr;
@@ -14,7 +13,6 @@ int main(int argc, char *argv[])
 
 	FILE *fpin = fopen(argv[1], "r");
 	FILE *fpout = fopen(argv[2], "w");
-
 
 	fread(&ehdr, sizeof(ehdr), 1, fpin);
 

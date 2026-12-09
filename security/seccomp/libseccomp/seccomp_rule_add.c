@@ -9,7 +9,6 @@
 #include <seccomp.h>
 #include <linux/seccomp.h>
 
-
 int main(void)
 {
 	char *str = "/bin/sh";

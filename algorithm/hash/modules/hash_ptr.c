@@ -28,7 +28,7 @@ static int kernel_init(void)
 	unsigned int bits = 3;
 
     printk(KERN_INFO "my init.\n");
-	
+
 	while((s = docs[i++])) {
 		printk("%d\n", hash_ptr((void*)s, bits));
 	}

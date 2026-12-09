@@ -76,7 +76,6 @@ __check_eq_uint(const char *srcfile, unsigned int line,
 	return true;
 }
 
-
 static bool __init
 __check_eq_bitmap(const char *srcfile, unsigned int line,
 		  const unsigned long *exp_bmap, const unsigned long *bmap,
@@ -657,7 +656,7 @@ static int __init selftest_init(void)
 
 static void __exit selftest_exit(void)
 {
-	
+
 }
 
 //KSTM_MODULE_LOADERS(test_bitmap);
@@ -666,4 +665,3 @@ module_exit(selftest_exit);
 
 MODULE_AUTHOR("david decotigny <david.decotigny@googlers.com>");
 MODULE_LICENSE("GPL");
-

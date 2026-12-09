@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <unistd.h>
 
-
 int write_temp_file(char *buffer, size_t length)
 {
 	char temp_filename[] = "tmp-XXXXXX";

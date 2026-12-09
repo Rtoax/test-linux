@@ -3,7 +3,6 @@
 #include <mlinklist.h>
 #include <common.h>
 
-
 void foreach(struct ll_node *node)
 {
 	printf("foreach: %d %ld.\n", node->i, node->offset);

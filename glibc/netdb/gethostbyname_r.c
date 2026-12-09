@@ -20,7 +20,6 @@
 
 #include "netdb_helpers.h"
 
-
 struct hostent *tl_gethostname(char *host)
 {
 	struct hostent hostbuf, *hp;

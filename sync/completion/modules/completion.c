@@ -6,10 +6,8 @@
 #include <linux/delay.h>
 #include <linux/completion.h>
 
-
 struct task_struct *tasks[2];
 static DECLARE_COMPLETION(cpu_running);
-
 
 static int thread1(void *data)
 {

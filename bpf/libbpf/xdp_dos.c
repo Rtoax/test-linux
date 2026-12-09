@@ -35,7 +35,6 @@
 #define NAME xdp_dos
 #include "skel_defs.h"
 
-
 static int ifindex = -1;
 static const char *ifname;
 

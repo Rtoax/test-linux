@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <sys/types.h>
 
-
 static inline
 void *__memset_generic(void *s, char c, size_t count)
 {

@@ -11,7 +11,6 @@
 #include <linux/slab.h>
 #include <linux/gfp.h>
 
-
 static int kernel_init(void)
 {
 	printk(KERN_INFO "my init.\n");

@@ -9,7 +9,6 @@
 #include <mlinklist.h>
 #include <common.h>
 
-
 void create_mll(mll_t *mll, const char *file, size_t size, int write)
 {
 	int flag;

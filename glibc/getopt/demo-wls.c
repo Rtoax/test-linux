@@ -4,7 +4,6 @@
 #include <malloc.h>
 #include <stdlib.h>
 
-
 #define TRUE 1
 #define FALSE 0
 
@@ -147,7 +146,6 @@ int app_ParseArgs(int argc, char ** argv, PAPP_PARAMS params)
 	}
 	return cnt;
 }
-
 
 int main(int argc, char *argv[])
 {

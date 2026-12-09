@@ -10,5 +10,3 @@ int main(void)
 	tc_free(str);
 	return 0;
 }
-
-

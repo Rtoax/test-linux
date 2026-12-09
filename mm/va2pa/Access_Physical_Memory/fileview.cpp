@@ -46,7 +46,6 @@
 #define KB_END  0x00345B1B
 #define KB_DEL  0x00335B1B
 
-
 char progname[] = "FILEVIEW";
 char filename[ MAXNAME + 1 ];
 char buffer[ BUFSIZE ];
@@ -285,4 +284,3 @@ int main( int argc, char *argv[] )
 	tcsetattr( STDIN_FILENO, TCSAFLUSH, &tty_orig );
 	printf( "\e[%d;%dH\e[0J\n", 23, 0 );
 }
-

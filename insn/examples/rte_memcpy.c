@@ -7,7 +7,6 @@
 #define likely(exp) __builtin_expect(!!(exp), 1)
 #endif
 
-
 void rte_mov16(uint8_t *dst, const uint8_t *src)
 {
 	__uint128_t *dst128 = (__uint128_t *)dst;

@@ -45,7 +45,6 @@ int lib_f1(void)
 #undef LAYOUT_FN_I
 #undef LAYOUT_FN_J
 
-
 void bubble_sort(int *a, int n)
 {
 	int i, t, s = 1;
@@ -69,7 +68,6 @@ void sort_array(void)
 	char buf[256];
 	int data[ARRAY_LEN], i;
 
-
 	for (i = 0; i < ARRAY_LEN; ++i) {
 		data[i] = ARRAY_LEN - i;
 	}
@@ -82,4 +80,3 @@ void sort_array(void)
 		}
 	}
 }
-

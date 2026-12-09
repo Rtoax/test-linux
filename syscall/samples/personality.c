@@ -13,4 +13,3 @@ int main(void)
 	printf("ret = %d, persona = %#010lx\n", ret, persona);
 	return 0;
 }
-

@@ -10,13 +10,11 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-
 int main(int argc, char* argv[])
 {
 	int nbytes;
 	int socket_pair[2];
 	pid_t pid;
-
 
 	if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_SEQPACKET, 0, socket_pair) == -1 ) {
 		printf("Error, socketpair create failed, errno(%d): %s\n",

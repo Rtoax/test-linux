@@ -78,7 +78,6 @@ static const struct argp argp = {
 	.doc = argp_prog_doc,
 };
 
-
 static const char *ipproto_mapping[IPPROTO_MAX] = {
 	[IPPROTO_IP] = "IP",	   [IPPROTO_ICMP] = "ICMP",	  [IPPROTO_IGMP] = "IGMP",
 	[IPPROTO_IPIP] = "IPIP",   [IPPROTO_TCP] = "TCP",	  [IPPROTO_EGP] = "EGP",

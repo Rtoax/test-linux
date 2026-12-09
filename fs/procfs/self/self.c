@@ -8,7 +8,6 @@
 
 #include "proc_helpers.h"
 
-
 /* FIXME: In some glibc, there is no gettid() */
 int sys_gettid(void)
 {

@@ -39,7 +39,6 @@ struct gdtEntry {
 
 } __attribute__((packed));
 
-
 void createGdtTable(void *mem)
 {
 	struct gdtNullEntry nullEntry = {};

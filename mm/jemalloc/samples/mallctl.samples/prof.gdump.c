@@ -6,7 +6,6 @@
 //	Profiles are dumped to files named according to the pattern <prefix>.<pid>.<seq>.u<useq>.heap, where <prefix> is
 //	controlled by the opt.prof_prefix and prof.dump_prefix options.
 
-
 void set_jemalloc_prof_gdump(bool enable) {
 	char val = !!enable;
 	je_mallctl("prof.gdump", NULL, 0, &val, 1);
@@ -29,6 +28,3 @@ int main(int argc,char **argv)
 	get_jemalloc_prof_gdump(&enable);
 	printf("enable = %d\n", enable);
 }
-
-
-

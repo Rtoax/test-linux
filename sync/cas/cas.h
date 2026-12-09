@@ -31,7 +31,6 @@
 #define _fetch_and_xor(ptr, v)  __sync_fetch_and_xor(ptr, v)
 #define _fetch_and_nand(ptr, v)  __sync_fetch_and_nand(ptr, v)
 
-
 #if defined(__x86_64__)
 static uint64_t __cas(uint64_t* addr, uint64_t nval, uint64_t cmp)
 {
@@ -45,4 +44,3 @@ static uint64_t __cas(uint64_t* addr, uint64_t nval, uint64_t cmp)
 	);
 }
 #endif
-

@@ -6,7 +6,6 @@
 #include <string.h>
 #include "md5.h"
 
-
 int main(void)
 {
 	int read_len;

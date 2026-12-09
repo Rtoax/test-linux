@@ -3,7 +3,6 @@
 #include <signal.h>
 #include <stdlib.h>
 
-
 void sig_alarm_timeout(int signo)
 {
 	if (signo == SIGALRM) {

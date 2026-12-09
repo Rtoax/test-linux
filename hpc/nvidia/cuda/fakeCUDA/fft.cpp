@@ -3,7 +3,6 @@
 #include "fft.hpp"
 #include "debug.h"
 
-
 cufftResult cufftGetProperty(libraryPropertyType type, int *value)
 {
 	DEBUG_DBG("type %d\n", type);

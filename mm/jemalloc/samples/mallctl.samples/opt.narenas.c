@@ -11,7 +11,6 @@ void get_jemalloc_opt_narenas(unsigned *value) {
 	je_mallctl("opt.narenas", value, &size, NULL, 0);
 }
 
-
 int main(int argc,char **argv)
 {
 	unsigned value = 0;
@@ -19,4 +18,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_narenas(&value);
 	printf("value = %d\n", value);
 }
-

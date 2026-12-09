@@ -14,4 +14,3 @@ struct ll_node {
 		size_t offset;
 	};
 };
-

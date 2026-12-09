@@ -4,7 +4,6 @@
 #include <linux/kallsyms.h>
 #include "call.h"
 
-
 extern int int_1;
 
 static int call_print(const char *fname)

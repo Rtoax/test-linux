@@ -114,7 +114,6 @@ union addr_args {
 	int need_prot;
 };
 
-
 static unsigned int perms2prot(char *perms)
 {
 	unsigned int prot = PROT_NONE;

@@ -32,7 +32,6 @@ bool llist_add_batch(struct llist_node *new_first, struct llist_node *new_last,
 	return !first;
 }
 
-
 /**
  * llist_del_first - delete the first entry of lock-less list
  * @head:	the head for your lock-less list
@@ -65,7 +64,6 @@ struct llist_node *llist_del_first(struct llist_head *head)
 
 	return entry;
 }
-
 
 /**
  * llist_reverse_order - reverse order of a llist chain

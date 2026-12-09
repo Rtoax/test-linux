@@ -25,8 +25,6 @@ void jemalloc_tcache_flush()
 	je_mallctl("tcache.flush", NULL, NULL, NULL, 0);
 }
 
-
-
 int main(int argc,char **argv)
 {
 	unsigned value = 1;
@@ -56,6 +54,3 @@ int main(int argc,char **argv)
 	printf("value = %d\n", value);
 
 }
-
-
-

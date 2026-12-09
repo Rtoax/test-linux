@@ -8,7 +8,6 @@
 
 #include "memfd_helpers.h"
 
-
 int anonyexec(const char *path, char *argv[])
 {
 	int fd, fdm, filesize;

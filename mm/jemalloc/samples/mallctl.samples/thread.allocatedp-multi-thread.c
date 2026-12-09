@@ -13,7 +13,6 @@ void get_jemalloc_thread_allocatedp(uint64_t **value)
 	je_mallctl("thread.allocatedp", value, &size, NULL, 0);
 }
 
-
 void *thread_routine(void *arg)
 {
 	uint64_t *value = NULL;
@@ -45,7 +44,3 @@ int main(int argc,char **argv)
 		pthread_join(threadids[ithread], NULL);
 	}
 }
-
-
-
-

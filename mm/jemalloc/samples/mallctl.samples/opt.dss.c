@@ -9,12 +9,10 @@
 //	“disabled” is supported. The default is “secondary” if sbrk(2) is supported by the operating system;
 //	“disabled” otherwise.
 
-
 void get_jemalloc_opt_dss(char *value) {
 	size_t size = 32;
 	je_mallctl("opt.dss", value, &size, NULL, 0);
 }
-
 
 int main(int argc,char **argv)
 {
@@ -23,4 +21,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_dss(value);
 	printf("value = %s\n", value);
 }
-

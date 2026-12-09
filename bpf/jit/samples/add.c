@@ -3,7 +3,6 @@
 #include <string.h>
 #include <sys/mman.h>
 
-
 long add(long num)
 {
 	return num + 4;

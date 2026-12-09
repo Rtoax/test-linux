@@ -8,8 +8,6 @@ int main (int argc, char *argv[])
 {
 	jump_label_init();
 
-
-
 	if (static_key_false(&key))
 		printf("...\n");
 	else
@@ -32,5 +30,3 @@ int main (int argc, char *argv[])
 
 	return 0;
 }
-
-

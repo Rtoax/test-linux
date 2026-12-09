@@ -27,4 +27,3 @@ int main(void)
 	mq_unlink(filename);
 	return 0;
 }
-

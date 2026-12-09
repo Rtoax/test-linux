@@ -12,4 +12,3 @@ struct syscall_buf {
 	uid_t uid;
 	u8 comm[COMM_SIZE];
 };
-

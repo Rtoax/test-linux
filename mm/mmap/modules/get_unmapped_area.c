@@ -8,7 +8,6 @@
 #include <linux/mm.h>
 #include <linux/mm_types.h>
 
-
 static void test__get_unmapped_area(void)
 {
 	unsigned long addr;

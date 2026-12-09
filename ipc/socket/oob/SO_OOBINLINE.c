@@ -12,4 +12,3 @@ int main(void)
 	printf("SO_OOBINLINE = %d\n", SO_OOBINLINE);
 	return 0;
 }
-

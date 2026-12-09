@@ -4,7 +4,6 @@
 #define FFT_WINSZ_IN 	1024
 #define FFT_WINSZ_OUT	(FFT_WINSZ_IN / 2) + 1
 
-
 int main(void)
 {
 	int i;

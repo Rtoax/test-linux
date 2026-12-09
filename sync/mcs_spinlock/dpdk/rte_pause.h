@@ -20,4 +20,3 @@ static inline void rte_pause(void)
 #endif
 
 #endif /* _RTE_PAUSE_X86_H_ */
-

@@ -20,7 +20,6 @@
 
 #include "netdb_helpers.h"
 
-
 int main(int argc, char* argv[])
 {
 	struct hostent *host, hostbuf;

@@ -3,12 +3,10 @@
 #pragma once
 #include <sys/types.h>
 
-
 enum devError_t {
 	devSuccess,
 	devErrorInvalidValue,
 };
-
 
 int devCount(void);
 int devMajor(int device);

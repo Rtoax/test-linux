@@ -89,4 +89,3 @@ int main(void)
 	pthread_join(tid1, NULL);
 	return 0;
 }
-

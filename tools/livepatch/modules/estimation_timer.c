@@ -7,8 +7,6 @@
 #include <linux/seq_file.h>
 #include <linux/version.h>
 
-
-
 #if LINUX_VERSION_CODE < KERNEL_VERSION(6, 1, 0)
 static void livepatch_estimation_timer(struct timer_list *t)
 {

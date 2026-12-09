@@ -11,7 +11,6 @@
 //	). Therefore, this option should only be used with care; it is primarily intended as a performance tuning aid during
 //	application development. This option is disabled by default.
 
-
 void get_jemalloc_opt_stats_print(bool *enable) {
 	size_t size = sizeof(bool);
 	je_mallctl("opt.stats_print", enable, &size, NULL, 0);
@@ -24,5 +23,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_stats_print(&enable);
 	printf("enable = %d\n", enable);
 }
-
-

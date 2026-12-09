@@ -4,7 +4,6 @@
 
 #include "rte_mcslock.h"
 
-
 rte_mcslock_t *pmcslock;
 
 void *task1(void *arg)

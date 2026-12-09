@@ -11,7 +11,6 @@
 //	stops allocating/deallocating to retain its cache indefinitely, in which case the developer may find manual flushing
 //	useful.
 
-
 void get_jemalloc_thread_tcache_flush()
 {
 	je_mallctl("thread.tcache.flush", NULL, NULL, NULL, 0);
@@ -62,9 +61,3 @@ int main(int argc,char **argv)
 		pthread_join(threadids[ithread], NULL);
 	}
 }
-
-
-
-
-
-

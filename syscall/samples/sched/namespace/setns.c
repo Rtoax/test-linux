@@ -89,7 +89,6 @@ static const struct argp argp = {
 	.doc = argp_prog_doc,
 };
 
-
 int sys_setns(int fd, int nstype)
 {
 	return syscall(SYS_setns, fd, nstype);
@@ -100,7 +99,6 @@ int main(int argc, char *argv[])
 	int i, fd, err;
 	char buf[128] = "/proc/999999999/ns/cgroup";
 	struct extra_args extra_args = {0};
-
 
 	err = argp_parse(&argp, argc, argv, 0, NULL, &extra_args);
 	if (err) {

@@ -15,7 +15,6 @@
 #include "trace_helpers.h"
 #include "libbpf_wrapper.h"
 
-
 const char *cgroup_path;
 
 const char argp_prog_doc[] =

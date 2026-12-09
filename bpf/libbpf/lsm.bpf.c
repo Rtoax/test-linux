@@ -20,7 +20,6 @@
 #include <bpf/bpf_tracing.h>
 #include "bpf_helpers.bpf.h"
 
-
 #define EPERM  1
 
 /**

@@ -11,7 +11,6 @@ struct test __data t2 = {
 		.i = 2,
 	};
 
-
 void __attribute__((constructor)) do_init(void)
 {
 	init_call *call_ptr = &init_start;

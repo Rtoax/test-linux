@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 
-
 void demo1(void)
 {
 	char source[] = "hello, world! welcome to china!";

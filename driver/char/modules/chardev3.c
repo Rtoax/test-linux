@@ -10,7 +10,6 @@ static dev_t dev;
 static struct cdev *demo_cdev;
 static signed count = 1;
 
-
 static int demodrv_open(struct inode *inode, struct file *file)
 {
 	int major = MAJOR(inode->i_rdev);
@@ -21,14 +20,12 @@ static int demodrv_open(struct inode *inode, struct file *file)
 	return 0;
 }
 
-
 static ssize_t demodrv_read(struct file *file, char __user *buf,size_t lbuf,loff_t *ppos)
 {
 	printk("%s enter\n",__func__);
 
 	return 0;
 }
-
 
 static ssize_t demodrv_write(struct file *file, const char __user *buf,size_t count,loff_t *f_pos)
 {
@@ -37,14 +34,12 @@ static ssize_t demodrv_write(struct file *file, const char __user *buf,size_t co
 	return 0;
 }
 
-
 static const struct file_operations demodrv_fops = {
 	.owner = THIS_MODULE,
 	.open = demodrv_open,
 	.read = demodrv_read,
 	.write = demodrv_write
 };
-
 
 static int __init simple_char_init(void)
 {
@@ -85,7 +80,6 @@ unregister_chrdev:
 
 	return ret;
 }
-
 
 static void __exit simple_char_exit(void)
 {

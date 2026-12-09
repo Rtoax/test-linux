@@ -2,7 +2,6 @@
 #include <stdio_ext.h>
 #include <stdlib.h>
 
-
 int main(void)
 {
 	FILE *fp1 = fopen("rongtao.out", "w");

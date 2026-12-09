@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 int main(void)
 {
 	struct if_nameindex *head, *ifni;

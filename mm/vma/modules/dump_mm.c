@@ -6,7 +6,6 @@
 #include <linux/version.h>
 #include <asm/uaccess.h>
 
-
 void dump_mm(const struct mm_struct *mm)
 {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
@@ -104,7 +103,6 @@ void dump_mm(const struct mm_struct *mm)
 	);
 #endif
 }
-
 
 static void dump_current_mm(void)
 {

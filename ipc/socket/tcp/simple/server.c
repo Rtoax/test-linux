@@ -12,7 +12,6 @@
 #include "config.h"
 #include "tcp_helpers.h"
 
-
 int main(int argc, char *argv[])
 {
 	struct sockaddr_in servaddr, cliaddr;

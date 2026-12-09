@@ -267,7 +267,6 @@ void usage(char *prog)
 	printf("  $ fdisk --blk blk.bin\n");
 }
 
-
 int main(int argc, char *argv[])
 {
 	char *path = NULL;

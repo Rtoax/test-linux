@@ -17,7 +17,6 @@ enum {
 #define log_error(fmt...) ___debug_log(__LV_ERR, __FILE__, __func__ ,__LINE__, fmt)
 #define log_debg(fmt...) ___debug_log(__LV_DEBUG, __FILE__, __func__ ,__LINE__, fmt)
 
-
 int gettimeval(struct timeval *tv);
 
 double statistic_throughput(char *description, struct timeval *before,

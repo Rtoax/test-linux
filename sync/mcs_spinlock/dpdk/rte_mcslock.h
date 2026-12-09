@@ -186,4 +186,3 @@ rte_mcslock_is_locked(rte_mcslock_t *msl)
 }
 
 #endif /* _RTE_MCSLOCK_H_ */
-

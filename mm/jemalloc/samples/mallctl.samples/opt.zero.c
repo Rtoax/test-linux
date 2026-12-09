@@ -22,8 +22,4 @@ int main(int argc,char **argv)
 	unsigned char *str = je_malloc(1);
 	printf("%x\n", *str);
 
-
 }
-
-
-

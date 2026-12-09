@@ -4,7 +4,6 @@
 
 #include "libdev.h"
 
-
 int main(void)
 {
 	int totalmem, allocatedmem;
@@ -22,4 +21,3 @@ int main(void)
 	printf("Memory usage %d/%d\n", allocatedmem, totalmem);
 	return 0;
 }
-

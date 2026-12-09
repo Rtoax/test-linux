@@ -36,7 +36,6 @@ int nr_thread_write = 1;
 int max_pkg_size = 10000;
 int pkg_size_interval = 20;
 
-
 int mysendto(void *buf, size_t size)
 {
 	return write(fileno(pipe_in_fp), buf, size);

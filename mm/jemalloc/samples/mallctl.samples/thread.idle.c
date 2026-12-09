@@ -9,8 +9,6 @@
 //	operations will be performed; currently this flushes the caller's tcache and may (according to some heuristic) purge
 //	its associated arena.
 
-
-
 void get_jemalloc_thread_idle()
 {
 	je_mallctl("thread.idle", NULL, NULL, NULL, 0);
@@ -61,10 +59,3 @@ int main(int argc,char **argv)
 		pthread_join(threadids[ithread], NULL);
 	}
 }
-
-
-
-
-
-
-

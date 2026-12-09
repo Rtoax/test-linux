@@ -6,7 +6,6 @@
 #include <sys/syscall.h>
 #include <sys/mman.h>
 
-
 int sys_memfd_create(const char *name, unsigned int flags)
 {
 	int fd;

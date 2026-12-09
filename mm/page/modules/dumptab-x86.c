@@ -26,7 +26,6 @@ static inline u64 bitmask_numbits(int numbits)
 	return (1LL << numbits) - 1;
 }
 
-
 /* A 4k intel page table with 512 64bit entries. */
 struct page_table{
 	void* entry[512];
@@ -105,13 +104,11 @@ struct dumptbl_state {
 	int skipped;
 };
 
-
 static inline u64 entry_extract_flags(u64 entry)
 {
 	// TODO dump more flags?
 	return entry & (_PAGE_NX | _PAGE_RW | _PAGE_USER | _PAGE_PWT | _PAGE_PCD | _PAGE_ACCESSED);
 }
-
 
 /* The part of the virtual address defined by the page table entry at index for
  * the page table level indicated by bitpos*/
@@ -299,7 +296,6 @@ static int dump_pagetable(struct seq_file *s)
 		seq_printf(s, "No IA32_EFER.NXE?????\n");
 	}
 
-
 	seq_printf(s, "cr3: 0x%llx\n", cr3);
 	if (cr3 & 0xfe7 /*ignored*/ || (cr3 & (0xffffffffffffffffLL << state.maxphyaddr) /*reserved*/))
 		seq_printf(s, "cr3 looks shady\n");
@@ -376,7 +372,6 @@ static int pagetbl_seq_show(struct seq_file *s, void *v)
         return 0;
 }
 
-
 static int pagetbl_open(struct inode *inode, struct file *file)
 {
 	return single_open(file, pagetbl_seq_show, NULL);
@@ -389,7 +384,6 @@ static const struct file_operations pagetbl_file_ops = {
     .llseek  = seq_lseek,
     .release = single_release // not seq_release because we use single_open
 };
-
 
 struct dentry *pagetbl_debug_root;
 

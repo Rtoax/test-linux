@@ -6,7 +6,6 @@
 #include <bpf/bpf_core_read.h>
 #include "memory.h"
 
-
 #if defined(DEBUG)
 #define BPF_DEBUG(fmt...) bpf_printk(fmt)
 #else
@@ -18,7 +17,6 @@ struct {
 	__uint(type, BPF_MAP_TYPE_RINGBUF);
 	__uint(max_entries, 4096 * 64);
 } ring_buf SEC(".maps");
-
 
 /**
  * vm_fault_t handle_mm_fault(struct vm_area_struct *vma, unsigned long address,

@@ -26,7 +26,6 @@
 #include "socket_filter.h"
 #include "bpf_misc.h"
 
-
 #define ETH_HLEN	14	/* Total octets in header. */
 #define ETH_P_IP	0x0800	/* Internet Protocol packet	*/
 

@@ -21,7 +21,6 @@ static inline void *  ERR_PTR(long error_)
 	return (void *) error_;
 }
 
-
 /* start with 4 buckets */
 #define HASHMAP_MIN_CAP_BITS 2
 
@@ -242,4 +241,3 @@ bool hashmap__delete(struct hashmap *map, const void *key,
 
 	return true;
 }
-

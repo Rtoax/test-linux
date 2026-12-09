@@ -6,7 +6,6 @@
 #include <linux/atomic.h>
 #include <linux/module.h>
 
-
 static __init int test_atomics_init(void)
 {
 	atomic_t a;
@@ -24,4 +23,3 @@ module_init(test_atomics_init);
 module_exit(test_atomics_exit);
 
 MODULE_LICENSE("GPL");
-

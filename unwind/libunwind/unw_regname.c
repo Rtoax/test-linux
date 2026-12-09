@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <libunwind.h>
 
-
 int main(void)
 {
 	int i;

@@ -3,7 +3,6 @@
 
 #include "common.h"
 
-
 #define ROWS 4
 #define COLS 4
 

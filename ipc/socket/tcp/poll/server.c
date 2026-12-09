@@ -25,7 +25,6 @@
 #define MAX_LINE 2048
 #define LISTENQ 20
 
-
 int main(int argc, char **argv)
 {
 	int i, maxi, listenfd, connfd, sockfd;
@@ -117,4 +116,3 @@ int main(int argc, char **argv)
 	}
 	exit(0);
 }
-

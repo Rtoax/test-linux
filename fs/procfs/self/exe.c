@@ -3,7 +3,6 @@
 #include <string.h>
 #include <unistd.h>
 
-
 size_t get_executable_path(char* buffer, size_t len)
 {
 	char* path_end;
@@ -31,4 +30,3 @@ int main(void)
 	printf("this program is in the directory %s\n", path);
 	return 0;
 }
-

@@ -5,7 +5,6 @@
 
 #include "shadow_helpers.h"
 
-
 int main(int argc, char *argv[])
 {
 	struct spwd *spwd = getspnam("root");
@@ -18,4 +17,3 @@ int main(int argc, char *argv[])
 
 	return 0;
 }
-

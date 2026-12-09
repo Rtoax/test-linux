@@ -17,4 +17,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_prof_gdump(&enable);
 	printf("enable = %d\n", enable);
 }
-

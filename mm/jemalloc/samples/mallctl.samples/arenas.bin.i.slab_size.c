@@ -4,7 +4,6 @@
 //arenas.bin.<i>.slab_size (size_t) r-
 //	Number of bytes per slab.
 
-
 void jemalloc_arenas_bin_i_slab_size()
 {
 	unsigned nbins, i;
@@ -27,12 +26,8 @@ void jemalloc_arenas_bin_i_slab_size()
 	}
 }
 
-
 int main()
 {
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arenas_bin_i_slab_size();
 }
-
-
-

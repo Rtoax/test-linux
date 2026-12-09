@@ -43,7 +43,6 @@
 # error Must define iter type!!!!
 #endif
 
-
 static volatile bool exiting = false;
 
 static void sig_handler(int sig)

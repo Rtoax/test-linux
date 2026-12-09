@@ -2,7 +2,6 @@
 /* Copyright (C) 2025-2026 Rong Tao. All rights reserved. */
 #include "rand.hpp"
 
-
 curandStatus_t curandGetVersion(int *version)
 {
 	*version = 10;

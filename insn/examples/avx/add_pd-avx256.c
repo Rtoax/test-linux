@@ -1,7 +1,6 @@
 #include <immintrin.h>
 #include <stdio.h>
 
-
 void daxpy2(size_t n, double a, const double x[], double y[])
 {
 	size_t i, n2 = n & (-4);

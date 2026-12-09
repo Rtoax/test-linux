@@ -9,7 +9,6 @@
 
 #include "iovec_helpers.h"
 
-
 int main(int argc, const char *argv[])
 {
 	int pairfd[2];

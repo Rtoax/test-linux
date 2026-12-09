@@ -4,7 +4,6 @@
 #include <sys/wait.h>
 #include <signal.h>
 
-
 void child_handler(int signo)
 {
 	if (signo == SIGCHLD) {
@@ -44,4 +43,3 @@ int main(void)
 
 	return 0;
 }
-

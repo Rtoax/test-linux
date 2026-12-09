@@ -7,7 +7,6 @@
 #include <vmlinux.h>
 #include <bpf/bpf_helpers.h>
 
-
 SEC("lwt_out")
 void packet_lwt_out(void)
 {

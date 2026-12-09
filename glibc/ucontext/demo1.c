@@ -5,7 +5,6 @@
 #include <ucontext.h>
 #include <sys/time.h>
 
-
 /* Set by the signal handler. */
 static volatile int expired;
 

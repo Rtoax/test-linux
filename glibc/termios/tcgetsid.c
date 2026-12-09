@@ -3,7 +3,6 @@
 #include <unistd.h>
 #include <termios.h>
 
-
 int main(int argc, char *argv[])
 {
 	printf("tcgetsid = %d\n", tcgetsid(fileno(stdin)));

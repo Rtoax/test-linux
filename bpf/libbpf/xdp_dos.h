@@ -82,4 +82,3 @@ struct event_t {
 	__u32 random_saddr;
 
 };
-

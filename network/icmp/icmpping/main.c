@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "icmpping.h"
 
-
 int main(int argc, char * argv[])
 {
 	long int latency;

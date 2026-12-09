@@ -2,7 +2,6 @@
 #include <unistd.h>
 #include <string.h>
 
-
 const char *confstr_unsafe(int conf)
 {
 	int ret;

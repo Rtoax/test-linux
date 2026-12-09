@@ -25,8 +25,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_retain(&enable);
 	printf("enable = %d\n", enable);
 }
-
-
-
-
-

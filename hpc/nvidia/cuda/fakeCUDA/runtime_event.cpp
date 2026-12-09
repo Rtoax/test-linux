@@ -8,11 +8,9 @@
 
 #include "runtime.hpp"
 
-
 struct CUevent_st {
 	size_t ns;
 };
-
 
 static inline unsigned long nsecs(void)
 {

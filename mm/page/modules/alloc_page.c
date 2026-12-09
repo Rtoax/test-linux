@@ -11,7 +11,6 @@
 #include <asm/pgtable.h>
 #include <linux/pgtable.h>
 
-
 static void print_page(struct page* page)
 {
 	printk("flags     %lx\n", page->flags);

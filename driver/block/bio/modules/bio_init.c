@@ -5,7 +5,6 @@
 #include <linux/slab.h>
 #include <linux/version.h>
 
-
 struct bio test_bio;
 
 static int kernel_init(void)

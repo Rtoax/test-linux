@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <omp.h>
 
-
 int m = 3;
 #pragma omp threadprivate(m)
 

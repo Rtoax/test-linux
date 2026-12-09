@@ -14,7 +14,6 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-
 #define IF_NAME	"tun_rongtao"
 #define IF_ADDR	"10.170.6.90"
 

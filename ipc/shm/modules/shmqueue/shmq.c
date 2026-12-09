@@ -109,7 +109,6 @@ static inline int __shmq_log(shmq_log_lv level, const char *func, int line,
 #define shmq_warning(fmt...)	__shmq_log(SHMQ_WARNING, __func__, __LINE__, fmt)
 #define shmq_err(fmt...)	__shmq_log(SHMQ_ERR, __func__, __LINE__, fmt)
 
-
 static shmq_dev_t *shmq_dev[1];
 static int __attribute__((unused)) _shmq_opened = 0;
 static int __attribute__((unused)) _shmq_writeable = 1;
@@ -384,4 +383,3 @@ module_init(shmq_init);
 module_exit(shmq_exit);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Rong Tao");
-

@@ -8,7 +8,6 @@
 #include <unistd.h>
 #include <errno.h>
 
-
 int open_pty_pair(int *amaster, int *aslave)
 {
 #if 0
@@ -50,4 +49,3 @@ int main(void)
 {
 	return 0;
 }
-

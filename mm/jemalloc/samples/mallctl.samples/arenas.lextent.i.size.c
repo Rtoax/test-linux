@@ -6,7 +6,6 @@
 //arenas.lextent.<i>.size (size_t) r-
 //	Maximum size supported by this large size class.
 
-
 void jemalloc_arenas_lextent_i_size()
 {
 	unsigned nlextents;
@@ -30,11 +29,8 @@ void jemalloc_arenas_lextent_i_size()
 	}
 }
 
-
 int main()
 {
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arenas_lextent_i_size();
 }
-
-

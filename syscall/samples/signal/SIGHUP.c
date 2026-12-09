@@ -27,7 +27,6 @@
 
 #include "../wait/wait_helpers.c"
 
-
 void sig_printer(int signum)
 {
 	printf("pid %d get %s\n", getpid(), strsignal(signum));

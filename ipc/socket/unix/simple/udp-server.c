@@ -9,7 +9,6 @@
 #include <malloc.h>
 #include <unistd.h>
 
-
 #define SERVER "/tmp/serversocket"
 #define MAXMSG 512
 

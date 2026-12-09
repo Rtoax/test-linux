@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <jemalloc/jemalloc.h>
 
-
 //stats.arenas.<i>.bins.<j>.curslabs (size_t) r- [--enable-stats]
 //	Current number of slabs.
 
@@ -24,7 +23,6 @@ void jemalloc_arenas_nbins(unsigned *pnbins)
 	printf("arenas.nbins = %d.\n", *pnbins);
 
 }
-
 
 void jemalloc_stats_arenas_i_bins_j_curslabs()
 {
@@ -59,14 +57,12 @@ void jemalloc_stats_arenas_i_bins_j_curslabs()
 	}
 }
 
-
 void jemalloc_test()
 {
 	char *str1 = je_malloc(1234);
 	char *str2 = je_malloc(12121234);
 	char *str3 = je_malloc(1234);
 }
-
 
 int main()
 {

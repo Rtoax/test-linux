@@ -2,7 +2,6 @@
 #include <stdint.h>
 #include <sys/types.h>
 
-
 void *tl_memset(void *s, int c, size_t n)
 {
 	size_t i;

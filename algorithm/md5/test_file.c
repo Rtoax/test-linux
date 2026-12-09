@@ -7,7 +7,6 @@
 #include <string.h>
 #include "md5.h"
 
-
 #define FORWORD_FW "/etc/os-release"
 
 int calc_md5(char *filename, char *dest)

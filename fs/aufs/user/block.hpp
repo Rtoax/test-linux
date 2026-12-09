@@ -63,7 +63,6 @@ private:
 using ConfigurationPtr = std::shared_ptr<Configuration>;
 using ConfigurationConstPtr = std::shared_ptr<Configuration const>;
 
-
 class Block {
 public:
 	explicit Block(ConfigurationConstPtr config, size_t no)
@@ -104,7 +103,6 @@ private:
 
 using BlockPtr = std::shared_ptr<Block>;
 using BlockConstPtr = std::shared_ptr<Block const>;
-
 
 class BlocksCache {
 public:

@@ -12,7 +12,6 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-
 int main(int argc, const char *argv[])
 {
 	char *ip;
@@ -65,4 +64,3 @@ int main(int argc, const char *argv[])
 	close(sock);
 	return 0;
 }
-

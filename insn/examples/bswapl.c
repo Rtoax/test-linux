@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdint.h>
 
-
 static inline uint32_t __arch_swab32(uint32_t val)
 {
 	__asm__("bswapl %0" : "=r" (val) : "0" (val));

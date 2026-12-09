@@ -19,7 +19,6 @@
 #include "skel_defs.h"
 #endif
 
-
 static volatile sig_atomic_t stop = 0;
 
 void sig_handler(int sig)

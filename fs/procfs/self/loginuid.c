@@ -5,7 +5,6 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-
 uid_t get_process_owner(pid_t pid)
 {
 	char procpath[128];

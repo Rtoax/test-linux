@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <unistd.h>
 
-
 int main(void)
 {
 	int cnt = 3;
@@ -15,4 +14,3 @@ int main(void)
 	printf("daemon exit\n");
 	return 0;
 }
-

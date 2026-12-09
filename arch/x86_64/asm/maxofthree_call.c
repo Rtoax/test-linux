@@ -13,4 +13,3 @@ int main(void)
 	printf("%ld\n", maxofthree(2, 4, 6));
 	return 0;
 }
-

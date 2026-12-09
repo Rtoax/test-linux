@@ -13,7 +13,6 @@
 #include <unistd.h>
 #include <sys/syscall.h>
 
-
 void _start(void)
 {
 	char buf[2];

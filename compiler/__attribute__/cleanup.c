@@ -36,4 +36,3 @@ int main(void)
 	fun();
 	return 0;
 }
-

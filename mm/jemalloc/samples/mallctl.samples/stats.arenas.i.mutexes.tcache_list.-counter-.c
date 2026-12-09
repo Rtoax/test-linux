@@ -24,7 +24,6 @@ void jemalloc_arena_narenas(unsigned *pnarenas)
 
 }
 
-
 void jemalloc_stats_arenas_i_mutexes_tcache_list_counter()
 {
 	unsigned narenas, i, j, k;
@@ -57,14 +56,12 @@ void jemalloc_stats_arenas_i_mutexes_tcache_list_counter()
 	}
 }
 
-
 void jemalloc_test()
 {
 	char *str1 = je_malloc(1234);
 	char *str2 = je_malloc(12121234);
 	char *str3 = je_malloc(1234);
 }
-
 
 int main()
 {
@@ -91,6 +88,4 @@ int main()
 		LOOP_COUNTER(num_owner_switch);
 #endif
 
-
 }
-

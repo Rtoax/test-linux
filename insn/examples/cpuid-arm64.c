@@ -2,7 +2,6 @@
 #include "cpuid-generic.h"
 #include "cpuid-arm64.h"
 
-
 int get_cpuid(unsigned long *flags)
 {
 	unsigned long cpuid;

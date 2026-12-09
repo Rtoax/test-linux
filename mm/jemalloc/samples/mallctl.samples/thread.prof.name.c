@@ -19,7 +19,6 @@ void set_jemalloc_thread_prof_name(char *value, size_t len) {
 	je_mallctl("thread.prof.name", NULL, NULL, value, len);
 }
 
-
 int main(int argc,char **argv)
 {
 	char value[256] = {"123"};
@@ -32,5 +31,3 @@ int main(int argc,char **argv)
 	printf("value = %s\n", value);
 
 }
-
-

@@ -10,7 +10,6 @@ typedef enum shmq_ioc_cmd {
 	SHMQ_IOC_WAKE_UP	= (SHMQ_IOC_MAGIC | (1L<<2)),
 } shmq_ioc_cmd_t;
 
-
 /* shm queue hdr info */
 struct shmqhdr {
 } __attribute__((packed));
@@ -23,4 +22,3 @@ typedef struct shmq {
 		unsigned int data_len;
 	} __attribute__((packed)) shmq_data;
 } __attribute__((packed)) shmq_t;
-

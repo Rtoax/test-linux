@@ -5,7 +5,6 @@
 #include "blasLt.hpp"
 #include "debug.h"
 
-
 #ifdef __USE_HIP__
 hipblasStatus_t hipblasLtGetVersion(hipblasLtHandle_t handle, int* version)
 {

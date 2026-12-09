@@ -56,7 +56,6 @@ typedef struct __icmp_ping_s {
 	int rslt; //__ICMP_PING_XXXX
 } icmp_ping_t;
 
-
 /* functions */
 static icmp_ping_t* icmp_ping_init(const char *ipv4, int timeout_sec, int ntry,
 				   int (*log)(const char *fmt, ...));
@@ -64,7 +63,6 @@ int icmp_ping(const char *ipv4, unsigned int timeout, int ntry,
 	      int (*log)(const char *fmt, ...), long int *latency);
 static void icmp_ping_finish (icmp_ping_t *ping);
 static int icmp_ping_destroy(icmp_ping_t* ping);
-
 
 static int icmp_socket(void);
 static int icmp_dst_addr(const char *addrHost, struct sockaddr_in * dst_addr);
@@ -76,7 +74,6 @@ static int icmp_recv_pkg(icmp_ping_t *ping, void *recvbuf, int size);
 static int icmp_pkg_unpack(icmp_ping_t *ping, char * buf, int len);
 
 static void __icmp_timeval_sub(struct timeval * out, struct timeval * in);
-
 
 /* alogrithm of checksum */
 static unsigned short icmp_gen_chksum(unsigned short * data, int len)
@@ -155,7 +152,6 @@ static int icmp_dst_addr(const char *addrHost, struct sockaddr_in *dst_addr)
 	}
 	return 0;
 }
-
 
 /* set icmp hdr */
 static int icmp_pkg_pack(void *buffer, int pack_no, const void *data, int data_size)
@@ -366,4 +362,3 @@ int icmp_ping(const char *ipv4, unsigned int timeout, int ntry,
 
 	return ping->rslt;
 }
-

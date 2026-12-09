@@ -58,4 +58,3 @@ int main(void)
 		parent(pid);
 	return 0;
 }
-

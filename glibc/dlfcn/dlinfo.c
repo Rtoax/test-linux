@@ -47,4 +47,3 @@ int main(int argc, char *argv[])
 	proc_pid_maps_display();
 	return 0;
 }
-

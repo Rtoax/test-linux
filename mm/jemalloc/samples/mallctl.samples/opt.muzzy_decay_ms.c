@@ -22,7 +22,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_muzzy_decay_ms(&value);
 	printf("value = %ld milliseconds\n", value);
 }
-
-
-
-

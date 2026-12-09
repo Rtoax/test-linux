@@ -11,7 +11,6 @@
 
 #include "ptrace_helpers.h"
 
-
 int main(int argc, char *argv[])
 {
 	pid_t child;

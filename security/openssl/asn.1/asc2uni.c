@@ -18,4 +18,3 @@ int main(void)
 	OPENSSL_free(q);
 	return 0;
 }
-

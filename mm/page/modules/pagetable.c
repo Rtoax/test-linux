@@ -59,7 +59,6 @@ MODULE_VERSION("0.01");
 static pid_t process_pid = 0;
 static DEFINE_MUTEX(pagetable_lock);
 
-
 struct raw_table {
 	void* entry[MAX_PT_ENTRIES];
 };
@@ -103,7 +102,6 @@ static struct file_operations pid_ops = {
 	.read = pid_read,
 	.write = pid_write,
 };
-
 
 // code from fs/proc/task_mmu.c
 // not visible function

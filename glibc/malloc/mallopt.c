@@ -2,7 +2,6 @@
 #include <malloc.h>
 #include <string.h>
 
-
 int main(int argc, char * argv[])
 {
 	char *ptr;
@@ -21,4 +20,3 @@ int main(int argc, char * argv[])
 	free(ptr);
 	return 0;
 }
-

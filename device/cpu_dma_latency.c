@@ -24,7 +24,6 @@
 #include <fcntl.h>
 #include <string.h>
 
-
 static int pm_qos_fd = -1;
 
 void start_low_latency(void)

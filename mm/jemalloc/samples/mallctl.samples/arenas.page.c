@@ -4,7 +4,6 @@
 //arenas.page (size_t) r-
 //	Page size.
 
-
 void jemalloc_arena_page()
 {
 	size_t page;
@@ -23,6 +22,3 @@ int main()
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arena_page();
 }
-
-
-

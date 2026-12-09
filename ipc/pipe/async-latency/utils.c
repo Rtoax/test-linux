@@ -1,7 +1,6 @@
 #include <libgen.h>
 #include "utils.h"
 
-
 int gettimeval(struct timeval *tv)
 {
 	return gettimeofday(tv, NULL);
@@ -46,4 +45,3 @@ int ___debug_log(int level, char *file, const char *func, int line, char *fmt, .
 
 	return i;
 }
-

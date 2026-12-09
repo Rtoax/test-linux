@@ -1,7 +1,6 @@
 #include<stdio.h>
 #include<omp.h>
 
-
 int global = 0;
 #pragma omp threadprivate(global)
 

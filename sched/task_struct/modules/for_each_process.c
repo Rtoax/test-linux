@@ -5,7 +5,6 @@
 #include <linux/init_task.h>
 #include <linux/version.h>
 
-
 static void print_task(struct task_struct *task)
 {
 	printk(KERN_INFO "***RTOAX %s [%d] parent %s\n",

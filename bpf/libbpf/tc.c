@@ -39,7 +39,6 @@
 #include "skel_defs.h"
 #endif
 
-
 static int ifindex = -1;
 static const char *interface;
 

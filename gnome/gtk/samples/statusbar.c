@@ -2,7 +2,6 @@
 #include <gtk/gtk.h>
 #include <glib.h>
 
-
 GtkWidget *status_bar;
 
 void push_item(GtkWidget *widget, gpointer data)

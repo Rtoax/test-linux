@@ -4,7 +4,6 @@
 #include <errno.h>
 #include <string.h>
 
-
 int main(void)
 {
 	char *_group = "rongtao";

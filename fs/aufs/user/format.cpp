@@ -70,7 +70,6 @@ void Inode::SetMode(uint32_t mode) noexcept
 uint64_t Inode::CreateTime() const noexcept
 { return ntohll(AI_CTIME(m_raw)); }
 
-
 void Inode::FillInode(BlocksCache &cache)
 {
 	ConfigurationConstPtr const config = cache.Config();

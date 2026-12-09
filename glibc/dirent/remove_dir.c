@@ -6,7 +6,6 @@
 #include <dirent.h>
 #include <unistd.h>
 
-
 int remove_dir(const char *dir)
 {
 	const char cur_dir[] = ".";

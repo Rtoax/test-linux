@@ -4,7 +4,6 @@
 
 #include "resource_helpers.h"
 
-
 int main(void)
 {
 	int ret;

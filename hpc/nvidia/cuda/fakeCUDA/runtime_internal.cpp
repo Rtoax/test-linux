@@ -23,7 +23,6 @@ static unsigned __hcFatMAGIC2 = 0x48504343;	// "HPCC"
 struct CUkern_st {
 };
 
-
 char __cudaInitModule(void **fatCubinHandle)
 {
 	DEBUG_DBG("\n");

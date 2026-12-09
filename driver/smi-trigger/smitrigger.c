@@ -22,7 +22,6 @@ static int majorNumber;
 static struct class *smitriggerClass = NULL;
 static struct device *smitriggerDevice = NULL;
 
-
 static int __init smitrigger_init(void) {
   printk(KERN_INFO "Hello from smitrigger\n");
 
@@ -71,7 +70,6 @@ static int device_open(struct inode *inode, struct file *file) {
   return 0;
 }
 
-
 static int device_release(struct inode *inode, struct file *file) {
   printk(KERN_INFO "Smitrigger release\n");
 
@@ -97,7 +95,6 @@ static ssize_t device_write(struct file *filp, const char *buff, size_t len,
   asm volatile("out %eax, $0xb2");
   return len;
 }
-
 
 module_init(smitrigger_init);
 module_exit(smitrigger_exit);

@@ -5,7 +5,6 @@
 #include <malloc.h>
 #include <unistd.h>
 
-
 static inline void *align_malloc(size_t align, size_t size)
 {
 	void *ptr;

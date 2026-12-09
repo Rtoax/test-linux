@@ -14,7 +14,6 @@ void get_jemalloc_opt_zero_realloc(char *value) {
 	//If set to “alloc”, each byte of uninitialized allocated memory will be initialized to 0xa5.
 }
 
-
 int main(int argc,char **argv)
 {
 	char value[256] = {"123"};
@@ -22,4 +21,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_zero_realloc(value);
 	printf("value = %s\n", value);
 }
-

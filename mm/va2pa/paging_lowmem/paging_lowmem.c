@@ -6,7 +6,6 @@
 #include <linux/export.h>
 #include <linux/delay.h>
 
-
 static unsigned long cr0,cr3;
 static unsigned long vaddr = 0;
 

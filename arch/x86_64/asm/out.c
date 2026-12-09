@@ -3,7 +3,6 @@
 #include <errno.h>
 #include <time.h>
 
-
 void asm_out(void)
 {
 	__asm__(

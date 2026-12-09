@@ -2,7 +2,6 @@
 #include <string.h>
 #include <errno.h>
 
-
 int main(void)
 {
 	extern int *__errno_location(void);

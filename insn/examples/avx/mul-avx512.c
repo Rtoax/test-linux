@@ -2,7 +2,6 @@
 #include <stdalign.h>
 #include <immintrin.h>
 
-
 int main(void)
 {
 	int i, len = 3200;

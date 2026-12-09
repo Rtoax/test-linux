@@ -29,7 +29,6 @@ int f3(void)
 	return f2();
 }
 
-
 typedef int (*fn)(void);
 
 struct test {

@@ -150,7 +150,6 @@ int make_raw_socket(void)
 	int fd;
 	int on = 1;
 
-
 	fd = socket(AF_INET, SOCK_RAW, IPPROTO_TCP);
 	if (fd == -1) {
 		return -1;

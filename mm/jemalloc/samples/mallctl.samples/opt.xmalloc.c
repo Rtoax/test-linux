@@ -16,4 +16,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_utrace(&enable);
 	printf("enable = %d\n", enable);
 }
-

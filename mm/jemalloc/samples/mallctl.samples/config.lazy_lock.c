@@ -17,4 +17,3 @@ int main(int argc,char **argv)
 	get_jemalloc_config_lazy_lock(&enable);
 	printf("enable = %d\n", enable);
 }
-

@@ -53,4 +53,3 @@ int main()
 	P64(KVM_SET_FPU);
 	return 0;
 }
-

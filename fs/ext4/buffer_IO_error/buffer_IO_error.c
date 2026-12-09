@@ -22,7 +22,6 @@
 #include <linux/kprobes.h>
 #include <linux/blkdev.h>
 
-
 static void buffer_io_error(struct buffer_head *bh)
 {
 	printk_ratelimited(KERN_ERR "Buffer I/O error on device %pg, logical block %llu\n",

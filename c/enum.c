@@ -32,4 +32,3 @@ int main(void)
 	printf("%" PRI "\n", sizeof(AL)); /* 8 */
 	return 0;
 }
-

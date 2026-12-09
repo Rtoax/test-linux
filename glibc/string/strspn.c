@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-
 #define failed(message) do {	\
 		fprintf(stderr, "%s\n", message);	\
 		exit(1);	\

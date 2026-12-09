@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 static ucontext_t uctx_main, uctx1, uctx2;
 
 #define handle_error(msg) do { \

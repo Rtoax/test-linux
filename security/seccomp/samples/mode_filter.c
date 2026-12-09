@@ -74,4 +74,3 @@ int main(int argc, char *argv[])
 	close(outfd);
 	return 0;
 }
-

@@ -4,7 +4,6 @@
 #include <string.h>
 #include <sys/mman.h>
 
-
 #define HUGE_PAGE_SIZE (2 * 1024 * 1024)
 
 #define ALIGN_TO_PAGE_SIZE(x) \

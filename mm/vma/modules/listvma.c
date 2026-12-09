@@ -6,7 +6,6 @@
 #include <linux/version.h>
 #include <asm/uaccess.h>
 
-
 static void list_current_vma(void)
 {
 	struct mm_struct *mm = current->mm;

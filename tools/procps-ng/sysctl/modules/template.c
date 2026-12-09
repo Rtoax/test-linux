@@ -7,7 +7,6 @@
 #include <linux/module.h>
 #include <linux/sysctl.h>
 
-
 static int __init my_init(void)
 {
 	printk("my module is working..\n");

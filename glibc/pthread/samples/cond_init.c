@@ -10,4 +10,3 @@ int main(void)
 	pthread_cond_destroy(&cond2);
 	return 0;
 }
-

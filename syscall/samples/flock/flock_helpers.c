@@ -11,7 +11,6 @@
 
 #include "flock_helpers.h"
 
-
 /**
  * duplicate file descriptors (created by, for example, fork(2) or dup(2))
  * refer to the same lock. (see flock(2))

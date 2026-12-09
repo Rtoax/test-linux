@@ -6,7 +6,6 @@
 #include <syscall.h>
 #include <sys/syscall.h>
 
-
 #ifdef __NR_getpagesize
 int sys_getpagesize(void)
 {

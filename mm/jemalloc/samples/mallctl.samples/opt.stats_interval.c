@@ -21,8 +21,3 @@ int main(int argc,char **argv)
 	//By default, interval-triggered stats output is disabled (encoded as -1).
 	printf("value = %ld\n", value);
 }
-
-
-
-
-

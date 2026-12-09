@@ -12,7 +12,6 @@
 
 #include "mnt_helpers.h"
 
-
 int main(int argc, char *argv[])
 {
 	int ret, ffd, lfd;

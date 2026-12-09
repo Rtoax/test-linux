@@ -5,7 +5,6 @@
 //	Set the filename prefix for profile dumps. See opt.prof_prefix for the default setting. This can be useful to
 //	differentiate profile dumps such as from forked processes.
 
-
 void set_jemalloc_prof_dump_prefix(const char* value) {
 	je_mallctl("prof.dump_prefix", NULL, 0, &value, 32);
 }
@@ -19,5 +18,3 @@ int main(int argc,char **argv)
 }
 
 //TODO: coredump文件如何生成，看下测试例
-
-

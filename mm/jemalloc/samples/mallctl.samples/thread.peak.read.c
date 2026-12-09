@@ -10,7 +10,6 @@
 //	currently endeavors to maintain accuracy to within one hundred kilobytes.
 //申请和free的差值
 
-
 void get_jemalloc_thread_peak_read(uint64_t *value)
 {
 	size_t size = sizeof(uint64_t);
@@ -55,7 +54,3 @@ int main(int argc,char **argv)
 		pthread_join(threadids[ithread], NULL);
 	}
 }
-
-
-
-

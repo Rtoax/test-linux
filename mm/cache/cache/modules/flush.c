@@ -5,7 +5,6 @@
 #include <linux/init.h>
 #include <asm/cacheflush.h>
 
-
 static int __init flush_init(void);
 static void __exit flush_exit(void);
 

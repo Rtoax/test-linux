@@ -2,7 +2,6 @@
 #include "vmlinux.h"
 #include <linux/version.h>
 
-
 unsigned long cgroup_level(void)
 {
 	unsigned long level = 0;
@@ -28,4 +27,3 @@ unsigned long cgroup_level(void)
 #endif
 	return level;
 }
-

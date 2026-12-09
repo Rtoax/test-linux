@@ -1,6 +1,5 @@
 #include "common.h"
 
-
 int main(void)
 {
 	int listen_fd;
@@ -28,7 +27,6 @@ int main(void)
 		close(listen_fd);
 		unlink(UNIX_DOMAIN);
 	}
-
 
 	gettimeofday(&start, NULL);
 	while (++nloop <= TEST_NLOOP) {

@@ -4,7 +4,6 @@
 #include <linux/init.h>
 #include <linux/delay.h>
 
-
 #define HELLO_MAJOR	231
 #define DEVICE_NAME	"hellomodule"
 

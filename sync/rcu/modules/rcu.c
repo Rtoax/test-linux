@@ -35,7 +35,6 @@ MODULE_PARM_DESC(nr_reader, "Number of readers");
 struct foo __rcu *gbl_foo;
 struct task_struct *tasks[MAX_THREADS];
 
-
 static void foo_cleanup(int a) {}
 
 /**

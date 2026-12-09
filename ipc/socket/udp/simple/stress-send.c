@@ -7,7 +7,6 @@
 #include <arpa/inet.h>
 #include <unistd.h>
 
-
 const int SERV_PORT = 6000;
 const int MAXLINE = 2048;
 volatile sig_atomic_t keep_going = 1;

@@ -335,7 +335,6 @@ typedef union bfloat16 {
 #define BF16_INITIALIZER(s, e, f) {__BF16_INITIALIZER(s, e, f)}
 } bf16_t;
 
-
 /* https://en.wikipedia.org/wiki/Double-precision_floating-point_format */
 __constant__ fp64_t fp64_NaN = FP64_INITIALIZER(1, 0x7ff, 0xfffffffffffff);
 /* See also __builtin_huge_val() */

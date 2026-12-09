@@ -12,7 +12,6 @@
 #include <sys/types.h>
 #include <linux/nsfs.h>
 
-
 int main(void)
 {
 	int ret, ns, uns;
@@ -49,4 +48,3 @@ int main(void)
 
 	return 0;
 }
-

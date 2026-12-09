@@ -2,7 +2,6 @@
 #include <unistd.h>
 #include <sys/sysinfo.h>
 
-
 int main(void)
 {
 	long int ret;

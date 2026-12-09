@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <CL/cl.h>
 
-
 int main(void)
 {
 	cl_int CL_err = CL_SUCCESS;

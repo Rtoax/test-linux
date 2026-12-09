@@ -11,4 +11,3 @@ void display_argv(int argc, char *argv[], int seperator, int end)
 	}
 	printf("%c", isprint(end) ? end : '\n');
 }
-

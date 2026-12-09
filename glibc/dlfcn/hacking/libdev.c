@@ -12,7 +12,6 @@ static struct device dev = {
 	.allocatedsize = 0,
 };
 
-
 char *dev_malloc(size_t size)
 {
 	if (dev.allocatedsize + size > DEV_TOTALMEMSIZE) {
@@ -34,4 +33,3 @@ int dev_getallocatedsize(void)
 {
 	return dev.allocatedsize;
 }
-

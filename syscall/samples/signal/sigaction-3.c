@@ -3,7 +3,6 @@
 #include<stdlib.h>
 #include<unistd.h>
 
-
 void catch_fun(int signo)
 {
 	printf("--------sigaction--------\n");

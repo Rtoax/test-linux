@@ -6,7 +6,6 @@
 //	option for additional information.
 // See also: thread.prof.active (bool) rw [--enable-prof]
 
-
 void set_jemalloc_prof_thread_active_init(bool enable) {
 	char val = !!enable;
 	je_mallctl("prof.thread_active_init", NULL, 0, &val, 1);
@@ -29,4 +28,3 @@ int main(int argc,char **argv)
 	get_jemalloc_prof_thread_active_init(&enable);
 	printf("enable = %d\n", enable);
 }
-

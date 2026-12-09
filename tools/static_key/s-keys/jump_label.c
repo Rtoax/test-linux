@@ -17,7 +17,6 @@ Distributable under the terms of the GPLv2, see LICENSE for full text.
 #include <s-keys.h>
 #include <misc.h>
 
-
 // need to translate to c11 atomic ops or not? stub for now
 
 static inline int atomic_read(const atomic_t *v)

@@ -7,4 +7,3 @@ int main(void)
 	printf("getdtablesize = %d\n", ret);
 	return 0;
 }
-

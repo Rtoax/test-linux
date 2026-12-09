@@ -3,7 +3,6 @@
 #include <errno.h>
 #include <fcntl.h>
 
-
 int main(void)
 {
 	int fd = open("__not_exist_file__", O_RDONLY);

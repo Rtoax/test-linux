@@ -1,7 +1,6 @@
 #include <immintrin.h>
 #include <stdio.h>
 
-
 #if 0
 void daxpy2(int n, double a, const double x[], double y[])
 {

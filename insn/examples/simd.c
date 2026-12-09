@@ -100,7 +100,6 @@ struct test {
 	int cmp_rslt;
 };
 
-
 static inline unsigned long usecs(void)
 {
 	struct timeval tv;

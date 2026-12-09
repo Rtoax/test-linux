@@ -3,7 +3,6 @@
 #include <sys/time.h>
 #include "common.h"
 
-
 void
 swap_int(int *a, int *b)
 {

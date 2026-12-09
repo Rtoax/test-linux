@@ -2,7 +2,7 @@
 set -e
 
 FILES=( ${@} )
-[[ -z "${FILES}" ]] && FILES=( $(find -type f -name '*.c') )
+[[ -z "${FILES}" ]] && FILES=( $(find -type f -name '*.c' -o -name '*.h' -o -name '*.hpp' -o -name '*.cpp') )
 
 readonly tmp=/tmp/a.tmp
 
@@ -14,19 +14,12 @@ trap cleanup EXIT
 for f in ${FILES[@]}
 do
 	awk '
-		BEGIN {
-			prev=0
-		}
-		/^[[:space:]]*$/ {
-			if (!prev)
-				print "";
-			prev=1
-			next
-		}
-		{
-			print
-			prev=0
-		}
+		/^[[:space:]]*$/ { blank++; next }
+		{ for (i=0; i<blank && NR>1; i++) print ""; blank=0; print }
 	' ${f} > ${tmp}
-	cp ${tmp} ${f}
+
+	if ! diff ${tmp} ${f} 2>&1 >/dev/null; then
+		echo "Handling ${f}"
+		cp ${tmp} ${f}
+	fi
 done

@@ -11,7 +11,7 @@
 #ifndef xchg
 #define xchg(ptr,v) ((__typeof__(*(ptr)))__xchg((unsigned long) \
                                          (v),(ptr),sizeof(*(ptr))))
- 
+
 static inline unsigned long __xchg(unsigned long x, volatile void * ptr, int size)
 {
 	unsigned long flags, tmp;
@@ -64,7 +64,6 @@ static inline unsigned long __xchg(unsigned long x, volatile void * ptr, int siz
 	const typeof(((type *)0)->member)*__mptr = (ptr);    \
 		     (type *)((char *)__mptr - offsetof(type, member)); })
 #endif
-
 
 /*
  * Lock-less NULL terminated single linked list

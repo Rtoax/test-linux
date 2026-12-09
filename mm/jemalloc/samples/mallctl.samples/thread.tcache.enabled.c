@@ -5,7 +5,6 @@
 //	Enable/disable calling thread's tcache. The tcache is implicitly flushed as a side effect of becoming disabled (see
 //	thread.tcache.flush).
 
-
 void set_jemalloc_thread_tcache_enabled(bool enable)
 {
 	char val = !!enable;
@@ -27,4 +26,3 @@ int main(int argc,char **argv)
 	set_jemalloc_thread_tcache_enabled(enable);
 	printf("enable = %d\n", enable);
 }
-

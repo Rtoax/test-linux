@@ -2,7 +2,6 @@
 #include <unistd.h>
 #include <stdarg.h>
 
-
 void mysyslog(int priority, const char *fmt, ...)
 {
 	va_list ap;

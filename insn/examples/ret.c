@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "compiler.h"
 
-
 #define ret_x86_64_v1(__val)	__asm__("mov $"#__val", %rax; ret");
 #define ret_x86_64_v2(val) ({				\
 	register unsigned long __ret asm("rax") = val;	\

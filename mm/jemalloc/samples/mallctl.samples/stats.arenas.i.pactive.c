@@ -4,7 +4,6 @@
 //stats.arenas.<i>.pactive (size_t) r-
 //  Number of pages in active extents.
 
-
 void jemalloc_arena_narenas(unsigned *pnarenas)
 {
 
@@ -46,9 +45,3 @@ int main()
 	jemalloc_stats_arenas_i_pactive();
 
 }
-
-
-
-
-
-

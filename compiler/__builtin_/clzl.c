@@ -46,4 +46,3 @@ int main(void)
 	printf("%ld %ld\n", x, int_sqrt(x));
 	return 0;
 }
-

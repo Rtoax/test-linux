@@ -6,8 +6,6 @@
 //	Index of the arena to which an allocation belongs to.
 #define HUGE_SZ (2 << 20)
 
-
-
 void jemalloc_arenas_lookup(unsigned *value, void *ptr, size_t ptr_len)
 {
 	size_t size = sizeof(unsigned);
@@ -74,5 +72,3 @@ int main()
 	test_2();
 
 }
-
-

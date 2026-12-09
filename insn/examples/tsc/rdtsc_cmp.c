@@ -4,7 +4,6 @@
 
 #include "utils.h"
 
-
 int main(int argc, char *argv[])
 {
 	uint64_t i;
@@ -60,4 +59,3 @@ int main(int argc, char *argv[])
 
 	return 0;
 }
-

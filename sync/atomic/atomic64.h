@@ -170,4 +170,3 @@ static inline void atomic64_clear(atomic64_t *v)
 }
 
 #endif /*<____ATomIC_H>*/
-

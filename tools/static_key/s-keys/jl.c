@@ -18,7 +18,6 @@ typedef struct {
 	int counter;
 } atomic_t;
 
-
 struct static_key {
 	atomic_t enabled;
 	struct jump_entry *entries;

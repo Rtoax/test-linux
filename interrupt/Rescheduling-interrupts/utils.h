@@ -33,7 +33,6 @@
 #endif
 #endif
 
-
 #define gettid() syscall(__NR_gettid)
 
 #define log_enqueue(fmt...)  do{printf("\033[33m[%ld]", gettid());printf(fmt);printf("\033[m");}while(0)
@@ -49,4 +48,3 @@
 #if defined(__x86_64__)
 #include "atomic-x86_64.h"
 #endif
-

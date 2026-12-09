@@ -166,4 +166,3 @@ module_exit(load_monitor_exit)
 MODULE_DESCRIPTION("Baoyou Xie's load monitor module");
 MODULE_AUTHOR("Baoyou Xie <baoyou.xie@gmail.com>");
 MODULE_LICENSE("GPL v2");
-

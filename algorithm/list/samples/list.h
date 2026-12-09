@@ -64,7 +64,6 @@ static inline void __write_once_size(volatile void *p, void *res, int size)
 #define LIST_NULL_INIT(name) { NULL, NULL }
 #define LIST_HEAD_INIT(name) { &(name), &(name) }
 
-
 #define LIST_HEAD(name) \
 	struct list_head name = LIST_HEAD_INIT(name)
 
@@ -75,13 +74,11 @@ struct list_head {
 	struct list_head *next, *prev;
 };
 
-
 static _unused  inline void INIT_LIST_HEAD(struct list_head *list)
 {
 	list->next = list;
 	list->prev = list;
 }
-
 
 static _unused inline bool __list_add_valid(struct list_head *new,
 				struct list_head *prev,
@@ -123,7 +120,6 @@ static _unused inline void list_add(struct list_head *new, struct list_head *hea
 {
 	__list_add(new, head, head->next);
 }
-
 
 /**
  * list_add_tail - add a new entry
@@ -749,9 +745,7 @@ static _unused inline void list_splice_tail_init(struct list_head *list, struct 
 #define list_safe_reset_next(pos, n, member)				\
 	n = list_next_entry(pos, member)
 
-
 void list_sort(void *priv, struct list_head *head, int (*cmp)(void *priv, struct list_head *a, struct list_head *b));
-
 
 /* HASH Double linked lists */
 /*

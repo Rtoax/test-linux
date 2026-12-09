@@ -122,7 +122,6 @@ void reset_self_sched(int sched_policy, int sched_priority)
 	}
 }
 
-
 /* Both Process and CPU ids should be positive numbers. */
 static int __convert_str_to_int(char* begin)
 {

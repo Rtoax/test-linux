@@ -30,4 +30,3 @@ static inline void rte_prefetch_non_temporal(const volatile void *p)
 #endif
 
 #endif /* _RTE_PREFETCH_X86_64_H_ */
-

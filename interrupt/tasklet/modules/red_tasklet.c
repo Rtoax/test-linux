@@ -16,7 +16,6 @@
 #include <linux/workqueue.h> // workqueue_struct
 #include <linux/version.h>
 
-
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Zex");
 MODULE_DESCRIPTION("Demo of tasklet in kernel");

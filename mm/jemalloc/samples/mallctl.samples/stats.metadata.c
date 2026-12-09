@@ -26,7 +26,3 @@ int main(int argc,char **argv)
 	get_jemalloc_stats_metadata(&value);
 	printf("value = %ld\n", value);
 }
-
-
-
-

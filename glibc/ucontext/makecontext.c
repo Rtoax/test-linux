@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <ucontext.h>
 
-
 ucontext_t main_ctx, ctx1;
 
 void func(void)

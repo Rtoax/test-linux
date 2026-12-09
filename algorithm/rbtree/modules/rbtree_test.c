@@ -77,7 +77,6 @@ static inline void erase_cached(struct test_node *node, struct rb_root_cached *r
 	rb_erase_cached(&node->rb, root);
 }
 
-
 #define NODE_VAL(node) ((node)->val)
 
 RB_DECLARE_CALLBACKS_MAX(static, augment_callbacks,
@@ -134,7 +133,6 @@ static void insert_augmented_cached(struct test_node *node,
 	rb_insert_augmented_cached(&node->rb, root,
 				   leftmost, &augment_callbacks);
 }
-
 
 static void erase_augmented(struct test_node *node, struct rb_root_cached *root)
 {

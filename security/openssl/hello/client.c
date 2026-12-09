@@ -11,7 +11,6 @@
 #include <openssl/pem.h>
 #include <openssl/err.h>
 
-
 #define CHK_ERR(err, s) if((err) == -1) { perror(s); return -1; }
 #define CHK_RV(rv, s) if((rv) != 1) { printf("%s error\n", s); return -1; }
 #define CHK_NULL(x, s) if((x) == NULL) { printf("%s error\n", s); return -1; }
@@ -67,4 +66,3 @@ int main(void)
 
         return 0;
 }
-

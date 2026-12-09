@@ -8,4 +8,3 @@ struct syscall_n_str {
 #undef __NR_SYS
 #undef NR_SYS
 };
-

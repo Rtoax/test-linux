@@ -44,7 +44,6 @@ static const struct argp argp = {
 	.doc = argp_prog_doc,
 };
 
-
 int main(int argc, char *argv[])
 {
 	int err = 0;

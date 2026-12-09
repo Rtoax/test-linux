@@ -14,7 +14,6 @@
 
 #define ARRAY_SIZE(arr)	(sizeof(arr)/sizeof(arr[0]))
 
-
 uint64_t diff_tv_usec(struct timeval *end, struct timeval *start)
 {
 	return (end->tv_sec - start->tv_sec) * 1000000ULL
@@ -28,4 +27,3 @@ void print_diff_tv(const char *name, struct timeval *end, struct timeval *start,
 		name, diff_tv_usec(end, start),
 		newline ? '\n' : ' ');
 }
-

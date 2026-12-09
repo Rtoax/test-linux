@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <malloc.h>
 
-
 int main(void)
 {
 	FILE *fp = fopen("malloc_info.xml", "w");
@@ -13,4 +12,3 @@ int main(void)
 	free(p1);
 	fclose(fp);
 }
-

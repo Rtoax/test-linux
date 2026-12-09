@@ -7,8 +7,6 @@
 //	MALLCTL_ARENAS_ALL are initialized (always true).
 //	是否已经初始化过
 
-
-
 void jemalloc_arena_i_initialized()
 {
 	unsigned narenas, i;

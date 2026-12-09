@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include <fcntl.h>
 
-
 struct vma {
 	unsigned long start, end;
 };
@@ -15,7 +14,6 @@ int main(void)
 	FILE *mapsfp, *vdsofp;
 	struct vma vma_vdso;
 	void *mem;
-
 
 	memfd = open("/proc/self/mem", O_RDONLY);
 	if (memfd <= 0) {

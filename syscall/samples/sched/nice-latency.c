@@ -14,13 +14,11 @@
 #include <sys/resource.h>
 #include <string.h>
 
-
 struct thread_arg {
 	int id;
 	int prio; /* nice value, set by setpriority(PRIO_PROCESS, 0, prio); */
 	unsigned long spent;
 };
-
 
 /* nice value: +19 (low priority) to -20 (high priority) */
 #define NR_THREAD	(19 - (-20) + 1)

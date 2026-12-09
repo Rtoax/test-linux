@@ -5,12 +5,10 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 
-
 #define SERVER "/tmp/serversocket"
 #define CLIENT "/tmp/mysocket"
 #define MAXMSG 512
 #define MESSAGE "Yow!!! Are we having fun yet?!?"
-
 
 int make_named_socket(const char *filename)
 {

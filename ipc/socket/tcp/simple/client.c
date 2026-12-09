@@ -12,7 +12,6 @@
 #include "config.h"
 #include "tcp_helpers.h"
 
-
 ssize_t readline(int fd, char *vptr, size_t maxlen)
 {
 	ssize_t n, rc;

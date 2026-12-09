@@ -5,7 +5,6 @@
 #include <linux/sched.h>
 #include <linux/delay.h>
 
-
 static struct task_struct *task;
 
 static char *g_message = "Hello from MyThread!";

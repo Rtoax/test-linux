@@ -10,7 +10,6 @@ int main(void)
 	int i;
 	unsigned char *buf;
 
-
 	i = a2d_ASN1_OBJECT(NULL, 0, oid, -1);
 	if (i <= 0)
 		return -1;

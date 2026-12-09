@@ -7,7 +7,6 @@
 #include "xdp_simple.h"
 #include "task.bpf.h"
 
-
 #define ETH_P_IP	0x0800
 
 struct {
@@ -22,7 +21,6 @@ struct {
 	__uint(key_size, sizeof(u32));
 	__uint(value_size, sizeof(u32));
 } events SEC(".maps");
-
 
 SEC("xdp")
 int xdp_dummy_prog(struct xdp_md *ctx)

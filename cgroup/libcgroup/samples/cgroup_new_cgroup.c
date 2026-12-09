@@ -7,7 +7,6 @@
 
 #include <libcgroup.h>
 
-
 #define CGRP_NAME "test_cgroup"
 
 int main(int argc, char **argv)

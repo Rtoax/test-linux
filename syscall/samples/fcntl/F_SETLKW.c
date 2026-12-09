@@ -7,7 +7,6 @@
 
 #include "fcntl_helpers.h"
 
-
 int main(int argc, char* argv[])
 {
 	char *file = argv[1] ?: "a.txt";

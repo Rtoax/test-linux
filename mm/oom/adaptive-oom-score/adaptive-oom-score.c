@@ -288,7 +288,6 @@ static void update_info(struct info *inf, unsigned long nr_pf,
 	delta_us = end_us - inf->sample.start_us;
 	inf->sample.rate_Bps = mem_sz * 1000000.0f / delta_us;
 
-
 	/* Pagefault() will update too */
 	if (nr_pf == 0) {
 		inf->nr_sampling++;

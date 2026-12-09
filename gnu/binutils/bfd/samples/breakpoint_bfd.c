@@ -5,7 +5,6 @@
 #include <bfd.h>
 #include "breakpoint.h"
 
-
 #define die(msg, ...) \
 	do { fprintf(stderr, msg, ## __VA_ARGS__); exit(1); } while (0)
 
@@ -14,7 +13,6 @@
 
 #define bfd_die(msg) \
 	do { bfd_perror(msg); exit(1); } while(0)
-
 
 int main(int argc, char *argv[])
 {

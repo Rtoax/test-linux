@@ -60,7 +60,6 @@ static bool __attribute__((unused)) static_key_initialized = false;
 				    "%s used before call to jump_label_init", \
 				    __func__)
 
-
 struct static_key {
 	atomic_t enabled;
 /* Set lsb bit to 1 if branch is default true, 0 ot */
@@ -133,7 +132,6 @@ void static_key_slow_dec(struct static_key *key);
 // both !?
 void arch_jump_label_transform_static(struct jump_entry *entry, enum jump_label_type type);
 
-
 //extern void jump_label_apply_nops(struct module *mod);
 
 #define STATIC_KEY_INIT_TRUE 		\
@@ -194,4 +192,3 @@ static inline bool static_key_enabled(struct static_key *key)
 {
 	return static_key_count(key).counter > 0;
 }
-

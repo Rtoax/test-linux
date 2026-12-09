@@ -8,7 +8,6 @@
 #include "blas.hpp"
 #include "debug.h"
 
-
 const char* cublasGetStatusString(cublasStatus_t status)
 {
 	return "fakeCUDA";

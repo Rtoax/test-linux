@@ -10,7 +10,6 @@
 		___n;	\
 	})
 
-
 #define SEC(name) __attribute__((section(name)))
 
 #define ALT_SECTION		".altinstructions"
@@ -77,8 +76,6 @@ struct alt_region {
 #define mb() asm volatile(ALTERNATIVE("lock; addl $0,-4(%%esp)", "mfence", \
 				      X86_FEATURE_XMM2) ::: "memory", "cc")
 
-
 void do_alt(void);
 
 extern char __alt_instructions[], __alt_instructions_end[];
-

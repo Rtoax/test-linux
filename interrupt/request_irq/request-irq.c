@@ -46,7 +46,6 @@ irqreturn_t no_action(int cpl, void *dev_id)
 	return IRQ_HANDLED;
 }
 
-
 static int __init rtoax_irq_init(void)
 {
 	printk(KERN_INFO "request irq %s!\n", name);

@@ -17,8 +17,3 @@ int main(int argc,char **argv)
 	get_jemalloc_config_stats(&enable);
 	printf("enable = %d\n", enable);
 }
-
-
-
-
-

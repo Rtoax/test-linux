@@ -35,4 +35,3 @@ module_exit(timer_exit);
 
 MODULE_AUTHOR("Rong Tao");
 MODULE_LICENSE("GPL");
-

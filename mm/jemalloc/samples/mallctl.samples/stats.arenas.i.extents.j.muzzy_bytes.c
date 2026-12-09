@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <jemalloc/jemalloc.h>
 
-
 //stats.arenas.<i>.extents.<j>.{extent_type}_bytes (size_t) r- [--enable-stats]
 //	Sum of the bytes managed by extents of the given type in this arena in the bucket corresponding to page size index <j
 //	>. The extent type is one of dirty, muzzy, or retained.
@@ -32,8 +31,6 @@ void jemalloc_stats_arenas_i_extent_avail(unsigned iarenas, size_t *pextent_avai
 	/* Do something... */
 //	printf("stats.arenas.%d.extent_avail = %d ,(%d)\n", i, *pextent_avail, len);
 }
-
-
 
 void jemalloc_stats_arenas_i_extents_j_muzzy_bytes()
 {
@@ -68,7 +65,6 @@ void jemalloc_stats_arenas_i_extents_j_muzzy_bytes()
 	}
 }
 
-
 void jemalloc_test()
 {
 	char *str1 = je_malloc(1234);
@@ -79,7 +75,6 @@ void jemalloc_test()
 
 }
 
-
 int main()
 {
 	unsigned narenas;
@@ -87,8 +82,3 @@ int main()
 	jemalloc_stats_arenas_i_extents_j_muzzy_bytes();
 
 }
-
-
-
-
-

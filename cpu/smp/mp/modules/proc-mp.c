@@ -17,7 +17,6 @@
 #include <linux/version.h>    //
 #include <asm/io.h>           // phys_to_virt(), virt_to_phys()
 
-
 MODULE_DESCRIPTION("MP Configuration Table viewer.");
 MODULE_AUTHOR("Nikita Edward Baruzdin <nebaruzdin@gmail.com>");
 MODULE_LICENSE("GPL");
@@ -46,7 +45,6 @@ MODULE_LICENSE("GPL");
 uint16_t base_mpct_bytes;   // Base Configuration Table size
 uint8_t  *mpfp;             // MP Floating Pointer address
 uint8_t  *mpct;             // MP Configuration Table address
-
 
 static int mp_setup(void)
 {

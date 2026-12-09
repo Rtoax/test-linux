@@ -5,7 +5,6 @@
 #include <stdarg.h>
 #include <malloc.h>
 
-
 void test_vasprintf(char *fmt, ...)
 {
 	char *output = NULL;

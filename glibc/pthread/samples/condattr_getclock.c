@@ -4,7 +4,6 @@
 pthread_cond_t cond2;
 pthread_condattr_t cond2attr;
 
-
 void print_clockid(clockid_t clockid)
 {
 	switch (clockid) {
@@ -67,4 +66,3 @@ int main(void)
 
 	return 0;
 }
-

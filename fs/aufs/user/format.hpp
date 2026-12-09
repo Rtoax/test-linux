@@ -37,7 +37,6 @@ private:
 	struct aufs_inode *	m_raw;
 };
 
-
 class SuperBlock {
 public:
 	explicit SuperBlock(BlocksCache &cache);

@@ -8,7 +8,6 @@
 
 #include "tmpfs_helpers.h"
 
-
 static void mountpoint_statfs(const char *mnt_point)
 {
 	size_t total_sz, free_sz;

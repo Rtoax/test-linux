@@ -18,6 +18,4 @@
 #define Intel		0x69
 #define Ampere		0xC0
 
-
 int get_cpuid(unsigned long *flags);
-

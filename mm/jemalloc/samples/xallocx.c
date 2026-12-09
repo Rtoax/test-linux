@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <jemalloc/jemalloc.h>
 
-
 void test_xallocx(void)
 {
 	size_t s1;

@@ -6,7 +6,6 @@
 #include <asm/barrier.h>
 #include <asm-generic/rwonce.h>
 
-
 struct task_struct *tasks[2];
 
 static int x = 1;

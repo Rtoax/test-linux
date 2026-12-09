@@ -13,7 +13,6 @@ void get_jemalloc_opt_prof_prefix(char *value) {
 	//If set to “alloc”, each byte of uninitialized allocated memory will be initialized to 0xa5.
 }
 
-
 int main(int argc,char **argv)
 {
 	char value[256] = {"123"};

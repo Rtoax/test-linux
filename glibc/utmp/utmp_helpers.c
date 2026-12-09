@@ -18,4 +18,3 @@ int print_utmp(struct utmp *ut)
 	printf("ut_host: %s\n", ut->ut_host);
 	return 0;
 }
-

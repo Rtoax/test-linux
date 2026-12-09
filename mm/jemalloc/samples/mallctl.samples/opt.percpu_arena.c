@@ -9,13 +9,10 @@
 //	no runtime checking regarding the availability of hyper threading is done at the moment. When set to “disabled”,
 //	narenas and thread to arena association will not be impacted by this option. The default is “disabled”.
 
-
-
 void get_jemalloc_opt_percpu_arena(char *value) {
 	size_t size = 32;
 	je_mallctl("opt.percpu_arena", value, &size, NULL, 0);
 }
-
 
 int main(int argc,char **argv)
 {
@@ -24,5 +21,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_percpu_arena(value);
 	printf("value = %s\n", value);
 }
-
-

@@ -70,7 +70,6 @@ static struct device *current_device = NULL;
 
 #define DEVICE	_____dev
 
-
 static void set_default_current_device_lock(void)
 {
 	DEV_LOCK();

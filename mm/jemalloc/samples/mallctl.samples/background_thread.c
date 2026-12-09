@@ -13,7 +13,6 @@
 //background_thread相关的状态。 opt.background_thread
 //可以设置默认选项。这个选项仅仅在基于pthread的系统中生效。
 
-
 void set_jemalloc_bg_thread(bool enable) {
 	/* let jemalloc do purging asynchronously, required when there's no traffic
 	 * after flushdb */

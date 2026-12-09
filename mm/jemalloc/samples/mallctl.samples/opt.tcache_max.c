@@ -19,6 +19,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_tcache_max(&value);
 	printf("value = %d, %ld KiB\n", value, value/1024);
 }
-
-
-

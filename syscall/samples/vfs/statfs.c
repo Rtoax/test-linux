@@ -4,7 +4,6 @@
 
 #include "proc_helpers.h"
 
-
 static void mountpoint_statfs_callback(const struct proc_mountpoint *mnt,
 				       void *arg)
 {
@@ -38,4 +37,3 @@ int main(void)
 
 	return 0;
 }
-

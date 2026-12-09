@@ -24,4 +24,3 @@ SYSCALL_DEFINE4(myaudit, u8, type, u8 *, us_buf, u16, us_buf_size, u8, reset)
 EXPORT_SYMBOL(my_audit);
 EXPORT_SYMBOL(my_sysaudit);
 MODULE_LICENSE("GPL");
-

@@ -15,7 +15,6 @@ void get_jemalloc_opt_lg_extent_max_active_fit(size_t *value) {
 	je_mallctl("opt.lg_extent_max_active_fit", value, &size, NULL, 0);
 }
 
-
 int main(int argc,char **argv)
 {
 	size_t value = 0;
@@ -23,6 +22,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_lg_extent_max_active_fit(&value);
 	printf("value = %ld\n", value);
 }
-
-
-

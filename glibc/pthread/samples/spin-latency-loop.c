@@ -4,7 +4,6 @@
 
 #include "libs/log.h"
 
-
 pthread_spinlock_t spinlock, spinlock2;
 
 unsigned long pad0[7];

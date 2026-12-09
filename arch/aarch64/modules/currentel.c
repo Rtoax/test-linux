@@ -8,7 +8,6 @@
 #include <linux/version.h>
 #include "currentel.h"
 
-
 static int __init kernel_init(void)
 {
 	register uint64_t x0 = read_sysreg(CurrentEL);

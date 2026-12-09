@@ -25,14 +25,12 @@
 #include <linux/highmem.h>
 #include <linux/uaccess.h>
 
-
 /* for displaying driver's name */
 char modname[] = "dram";
 /* note static major assignment */
 int my_major = 85;
 /* total bytes of system memory */
 unsigned long dram_size;
-
 
 ssize_t my_read(struct file *file, char *buf, size_t count, loff_t *pos)
 {

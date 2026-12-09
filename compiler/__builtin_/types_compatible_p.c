@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 void show_c(char a)
 {
 	printf("char: %c\n", a);

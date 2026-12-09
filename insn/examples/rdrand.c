@@ -4,7 +4,6 @@
 #include <string.h>
 #include <immintrin.h>
 
-
 unsigned int rdrand32(void)
 {
 	unsigned int value;

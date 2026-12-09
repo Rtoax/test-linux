@@ -25,4 +25,3 @@ int main(void)
 	BIO_free(bp);
 	return 0;
 }
-

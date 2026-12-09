@@ -4,7 +4,6 @@
 
 #include "foo.h"
 
-
 static __init int main_init(void)
 {
 	printk(KERN_INFO "Hi from init\n");

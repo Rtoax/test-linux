@@ -6,7 +6,6 @@
 #include <string.h>
 #include <unistd.h>
 
-
 int file2wcs(int fd, const char *charset, wchar_t *outbuf, size_t avail)
 {
 	char inbuf[BUFSIZ];

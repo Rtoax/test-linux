@@ -9,7 +9,6 @@
 #include <linux/mm_types.h>
 #include <linux/version.h>
 
-
 static void dump_task(struct task_struct *p)
 {
 #if 1

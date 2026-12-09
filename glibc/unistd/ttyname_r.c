@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <unistd.h>
 
-
 int main(void)
 {
 	char buf[64];

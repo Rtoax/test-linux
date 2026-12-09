@@ -15,7 +15,6 @@ int main(int argc, char *argv[])
 	char *filepath;
 	Elf64_Phdr *phdrs, **segments;
 
-
 	filepath = argv[0];
 
 	bfd_init();

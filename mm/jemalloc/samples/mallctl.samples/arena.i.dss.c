@@ -5,7 +5,6 @@
 //	Set the precedence of dss allocation as related to mmap allocation for arena <i>, or for all arenas if <i> equals
 //	MALLCTL_ARENAS_ALL. See opt.dss for supported settings.
 
-
 void jemalloc_arena_i_dss()
 {
 	unsigned narenas, i;
@@ -36,4 +35,3 @@ int main()
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arena_i_dss();
 }
-

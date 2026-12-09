@@ -21,4 +21,3 @@ int main()
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arena_narenas();
 }
-

@@ -5,7 +5,6 @@
 
 #include "sched_helpers.h"
 
-
 int main(void)
 {
 	int ret, policy;

@@ -2,7 +2,6 @@
 #include <malloc.h>
 #include <unistd.h>
 
-
 int func1(void);
 
 int main(void)

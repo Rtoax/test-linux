@@ -6,7 +6,6 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 
-
 /**
  * daemon(3) implementation for systems lacking one. see glibc/misc/daemon.c
  */
@@ -58,4 +57,3 @@ int main(void)
 	printf("exit.\n");
 	return 0;
 }
-

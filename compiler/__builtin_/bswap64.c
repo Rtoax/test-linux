@@ -9,7 +9,6 @@
 
 #define bswap64(x) __builtin_bswap64(x)
 
-
 int main(void)
 {
 	unsigned short us = 0x1234;

@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <jemalloc/jemalloc.h>
 
-
 //config.debug (bool) r-
 //	--enable-debug was specified during build configuration.
 
@@ -17,5 +16,3 @@ int main(int argc,char **argv)
 	get_jemalloc_config_debug(&enable);
 	printf("enable = %d\n", enable);
 }
-
-

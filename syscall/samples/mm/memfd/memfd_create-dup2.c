@@ -6,7 +6,6 @@
 
 #include "memfd_helpers.h"
 
-
 int main(void)
 {
 	int fd;

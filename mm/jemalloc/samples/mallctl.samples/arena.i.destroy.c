@@ -31,7 +31,6 @@ void jemalloc_arena_i_destroy()
 	}
 }
 
-
 void jemalloc_arena_i_initialized()
 {
 	unsigned narenas, i;
@@ -57,14 +56,9 @@ void jemalloc_arena_i_initialized()
 	}
 }
 
-
 int main()
 {
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arena_i_destroy();
 	jemalloc_arena_i_initialized();
 }
-
-
-
-

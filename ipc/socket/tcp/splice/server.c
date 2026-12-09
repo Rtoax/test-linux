@@ -12,7 +12,6 @@
 #endif
 #include <fcntl.h>
 
-
 int main(int argc, char **argv)
 {
 	int connfd, ret, reuse = 1, sock, pipefd[2];

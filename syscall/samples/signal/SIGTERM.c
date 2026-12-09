@@ -19,7 +19,6 @@
 #include <string.h>
 #include <unistd.h>
 
-
 void sig_handler(int signum)
 {
 	fprintf(stderr, "pid %d get %s\n", getpid(), strsignal(signum));

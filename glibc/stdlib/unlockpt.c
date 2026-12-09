@@ -8,7 +8,6 @@
 #include <unistd.h>
 #include <fcntl.h>
 
-
 int main(void)
 {
 	int fd = open("/dev/ptmx", 0x1111);
@@ -22,4 +21,3 @@ int main(void)
 
 	return 0;
 }
-

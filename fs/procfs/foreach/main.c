@@ -15,7 +15,6 @@
 #include <signal.h>
 #include "list.h"
 
-
 #define PROC_ROOT	"/proc"
 #define MAX_PATH	512
 

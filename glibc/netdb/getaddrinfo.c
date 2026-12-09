@@ -35,4 +35,3 @@ int main(void)
 	printf("getaddrinfo success\n");
 	return 0;
 }
-

@@ -19,7 +19,6 @@
 #include <linux/seccomp.h>
 #include <linux/unistd.h>
 
-
 int install_filter(int nr, int arch, int error)
 {
 	printf("INFO: nr syscall %d, arch %x, error %d\n", nr, arch, error);

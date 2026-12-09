@@ -7,7 +7,6 @@
 #include <string.h>
 #include <errno.h>
 
-
 struct msg_form {
 	int mtype;
 	char mtext[256];
@@ -16,7 +15,6 @@ struct msg_form {
 struct task_wait {
 	char tmpfile[64];
 };
-
 
 int task_wait_init(struct task_wait *waitqueue, char *tmpfile)
 {

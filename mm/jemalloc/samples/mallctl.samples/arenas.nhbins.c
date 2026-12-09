@@ -4,7 +4,6 @@
 //arenas.nhbins (unsigned) r-
 //	Total number of thread cache bin size classes.
 
-
 void jemalloc_arenas_nhbins()
 {
 	unsigned nhbins;
@@ -23,5 +22,3 @@ int main()
 	printf("MALLCTL_ARENAS_ALL = %ld\n", MALLCTL_ARENAS_ALL);
 	jemalloc_arenas_nhbins();
 }
-
-

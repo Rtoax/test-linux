@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "breakpoint.h"
 
-
 #if __SIZEOF_POINTER__ > 4
 #define RTOAX_BREAKPOINT_PTR ".quad"
 #else
@@ -22,4 +21,3 @@ int main(void)
 	RTOAX_BREAKPOINT;
 	return 0;
 }
-

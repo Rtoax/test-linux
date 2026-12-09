@@ -379,4 +379,3 @@ static inline void list_splice_init(struct list_head *list,
 	     pos = n, n = list_entry(n->member.prev, typeof(*n), member))
 
 #endif
-

@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-
 void sig_handler_exit(int signum)
 {
 	psignal(signum, "EXIT");

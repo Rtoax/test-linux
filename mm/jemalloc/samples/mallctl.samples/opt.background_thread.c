@@ -6,7 +6,6 @@
 //	thread using this option may cause crash or deadlock during initialization. For a reliable way to use this feature,
 //	see background_thread for dynamic control options and details. This option is disabled by default.
 
-
 void get_jemalloc_opt_background_thread(bool *enable) {
 	/* let jemalloc do purging asynchronously, required when there's no traffic
 	 * after flushdb */
@@ -21,4 +20,3 @@ int main(int argc,char **argv)
 	get_jemalloc_opt_background_thread(&enable);
 	printf("enable = %d\n", enable);
 }
-

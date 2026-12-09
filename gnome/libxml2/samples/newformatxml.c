@@ -36,4 +36,3 @@ int main(void)
 	xmlFreeDoc(doc);
 	return 0;
 }
-

@@ -6,4 +6,3 @@ int main(void)
 	printf("getusershell = %s\n", getusershell());
 	return 0;
 }
-

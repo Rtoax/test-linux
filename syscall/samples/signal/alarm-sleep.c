@@ -4,7 +4,6 @@
 #include<signal.h>
 #include<errno.h>
 
-
 void catch_fun(int signo)
 {
 	printf("Catch alarm.\n");
@@ -51,4 +50,3 @@ int main(void)
 	}
 	return 0;
 }
-

@@ -24,7 +24,6 @@ static int demodrv_open(struct inode *inode, struct file *file)
 	return 0;
 }
 
-
 static ssize_t demodrv_read(struct file *file, char __user *buf,size_t count,loff_t *ppos)
 {
 	int actual_readed;
@@ -39,7 +38,6 @@ static ssize_t demodrv_read(struct file *file, char __user *buf,size_t count,lof
 	return actual_readed;
 }
 
-
 static ssize_t demodrv_write(struct file *file, const char __user *buf,size_t count,loff_t *ppos)
 {
 	unsigned int actual_write;
@@ -53,7 +51,6 @@ static ssize_t demodrv_write(struct file *file, const char __user *buf,size_t co
 
 	return actual_write;
 }
-
 
 static const struct file_operations demodrv_fops = {
 	.owner = THIS_MODULE,
@@ -85,7 +82,6 @@ static int __init simple_char_init(void)
 
 	return 0;
 }
-
 
 static void __exit simple_char_exit(void)
 {

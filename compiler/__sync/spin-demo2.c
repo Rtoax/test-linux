@@ -17,4 +17,3 @@ static inline void atomic64_set(atomic64_t *v, long long i)
 	v->counter = i;
 	__sync_lock_release(&v->lock);
 }
-

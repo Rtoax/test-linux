@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <signal.h>
 
-
 void sig_handler(int sig)
 {
 	switch (sig) {
@@ -46,4 +45,3 @@ int main(int argc, char *argv[])
 	demo2();
 	return EXIT_SUCCESS;
 }
-

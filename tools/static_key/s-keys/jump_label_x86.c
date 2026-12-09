@@ -133,4 +133,3 @@ void arch_jump_label_transform(struct jump_entry *entry,
 {
 	__jump_label_transform(entry, type, 0);
 }
-

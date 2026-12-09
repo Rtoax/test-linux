@@ -294,7 +294,6 @@ void heatmap_plot_space(FILE *fp, struct heatmap_space *space,
 	if (f_bin)
 		fp_bin = fopen(f_bin, "w");
 
-
 	/* | | | */
 	fprintf(std, "  %16s [[Address vs. Quota logf() plot]]\n", "");
 	fprintf(std, "\n");

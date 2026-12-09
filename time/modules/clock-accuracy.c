@@ -4,7 +4,6 @@
 #include <linux/printk.h>
 #include <linux/timekeeping.h>
 
-
 /* 5ms */
 unsigned long diff_ns = 5000000;
 module_param(diff_ns, long, S_IRUSR);

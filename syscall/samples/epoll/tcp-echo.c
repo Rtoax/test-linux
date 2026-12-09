@@ -100,7 +100,6 @@ int main(int argc, char *argv[])
 	printf("message length: %d\n", msg_len);
 	printf("epoll echo server listening for connections on port: %d\n", portno);
 
-
 	epollfd = epoll_create(MAX_EVENTS);
 	if (epollfd < 0) {
 		error("Error creating epoll..\n");
@@ -150,4 +149,3 @@ int main(int argc, char *argv[])
 		}
 	}
 }
-
