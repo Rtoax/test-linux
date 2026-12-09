@@ -84,7 +84,8 @@ matrix-c-fp64-objs := matrix-fp64.o
 
 CFLAGS += -I..
 CFLAGS_NVCC_hello := -DUSE_PROC_HELPERS=1
-LDFLAGS_NVCC_hello := ${PROC_HELPERS} -Xlinker -rpath -Xlinker ${TOPDIR}/libs
+hello-objs := ${PROC_HELPERS}
+LDFLAGS_NVCC_hello := -Xlinker -rpath -Xlinker ${TOPDIR}/libs
 CFLAGS_NVCC___NVCC__ := -rdc=true
 CFLAGS_matrix-fp64 := -DTEST_FP64=1
 CFLAGS_matrix-fp32 := -DTEST_FP32=1
