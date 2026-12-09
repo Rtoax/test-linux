@@ -328,6 +328,12 @@
 #define cudaMemPoolTrimTo(p, b) cudaX(MemPoolTrimTo(p, b))
 
 /**
+ * CUDA
+ * cudaError_t cudaMemGetInfo(size_t *free, size_t *total);
+ */
+#define cudaMemGetInfo(free, total) cudaX(MemGetInfo(free, total))
+
+/**
  * CUDA V13.0
  * cudaError_t cudaPointerGetAttributes(struct cudaPointerAttributes *attributes, const void *ptr);
  *

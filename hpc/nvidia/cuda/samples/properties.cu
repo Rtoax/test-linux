@@ -85,7 +85,8 @@ int main(int argc, char *argv[])
 #define PRINT_zu(v)	printf("%s %zu\n", #v, prop.v);
 #define PRINT_ld(v)	printf("%s %ld\n", #v, prop.v);
 
-	printf("name %s, running on device %d, total %d\n", prop.name, dev, dev_count);
+	printf("name %s, running on device %d, total %d\n", prop.name, dev,
+	       dev_count);
 
 /* ROCm HIP old version doesn't have lots of fields */
 #if !defined(__HIPCC__) || HIP_VERSION_MAJOR > 5 || (HIP_VERSION_MAJOR == 5 && HIP_VERSION_MINOR > 7)
@@ -177,9 +178,18 @@ int main(int argc, char *argv[])
 	/* Information about memory */
 	PRINT_d(pageableMemoryAccess);
 	PRINT_d(pageableMemoryAccessUsesHostPageTables);
-	printf("totalGlobalMem %ld (%.0lf GiB)\n", prop.totalGlobalMem, prop.totalGlobalMem / 1e9);
-	printf("totalConstMem %ld (%.0lf GiB)\n", prop.totalConstMem, prop.totalConstMem / 1e9);
-	printf("l2CacheSize %d B (%d MB)\n", prop.l2CacheSize, prop.l2CacheSize / 1024 / 1024);
+	printf("totalGlobalMem %ld (%.0lf GiB)\n", prop.totalGlobalMem,
+	       prop.totalGlobalMem / 1e9);
+	{
+		size_t free, total;
+		cudaMemGetInfo(&free, &total);
+		printf("MemTotal %ld (%.0lf GiB), MemFree %ld (%.0lf GiB)\n",
+		       total, total / 1e9, free, free / 1e9);
+	}
+	printf("totalConstMem %ld (%.0lf GiB)\n", prop.totalConstMem,
+	       prop.totalConstMem / 1e9);
+	printf("l2CacheSize %d B (%d MB)\n", prop.l2CacheSize,
+	       prop.l2CacheSize / 1024 / 1024);
 #if defined(__HPCC__)
 	PRINT_d(l2CacheLineSize);
 #endif
