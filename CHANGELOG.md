@@ -11,6 +11,7 @@ and this project adheres to
 
 #### Breaking Changes
 #### Added
+- clang: add clang-offload-bundler;
 - glibc/wchar: test wcwidth();
 - cuda/scripts: add `ioctl.bt`;
 - cuda/scripts: add `nvidia_mmap.bt`;

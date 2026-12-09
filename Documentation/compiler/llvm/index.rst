@@ -1,6 +1,12 @@
 LLVM: Low Level Virtual Machine
 ===============================
 
+.. toctree::
+   :maxdepth: 1
+
+   clang
+
+
 Links
 -----
 

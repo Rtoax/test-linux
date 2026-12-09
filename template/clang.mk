@@ -4,8 +4,12 @@
 # Output definitions:
 # - HAVE_CLANG=[y|n]
 # - HAVE_CLANGXX=[y|n]
+# - HAVE_CLANG_OFFLOAD_BUNDLER=[y|n]
+#
 # - CLANG=[/usr/bin/clang]
 # - CLANGXX=[/usr/bin/clang++]
+# - CLANG_OFFLOAD_BUNDLER=[/usr/bin/clang-offload-bundler]
+#
 # - CLANG_MACHINE=[x86_64-pc-linux-gnu]
 #
 # Functions:
@@ -18,6 +22,7 @@ include define.mk
 
 $(call find_cmd_and_def,clang)
 $(call find_cmd_and_def,clang++,clangxx)
+$(call find_cmd_and_def,clang-offload-bundler)
 
 CC ?= ${CLANG}
 CXX ?= ${CLANGXX}
