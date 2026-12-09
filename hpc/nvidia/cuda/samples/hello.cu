@@ -32,6 +32,7 @@
 		Pptr(pfx, dev_func2);  \
 		Pptr(pfx, dev_func3);  \
 		Pptr(pfx, dev_func4);  \
+		Pptr(pfx, dev_func5);  \
 		Pptr(pfx, kern_func1); \
 		Pptr(pfx, kern_func2); \
 		Pptr(pfx, kern_func3); \
@@ -44,12 +45,13 @@ __device__ int dev_i1 = 0;
 __device__ int dev_i2 = 0;
 __device__ int dev_i3 = 0;
 __constant__ __device__ int dev_const_i1 = 0;
-__device__ dev_fn dev_func4;
 char *g_p = NULL;
 
 __device__ void dev_func1(const char *name);
 __device__ void dev_func2(const char *name);
 __device__ void dev_func3(const char *name);
+__device__ dev_fn dev_func4;
+__device__ void dev_func5(const char *name);
 __global__ void kern_func1(void *p);
 __global__ void kern_func2(int a1);
 __global__ void kern_func3(int a1);
@@ -69,6 +71,11 @@ __device__ void dev_func2(const char *name)
 }
 
 __device__ void dev_func3(const char *name)
+{
+	dev_func1(name);
+}
+
+__device__ void dev_func5(const char *name)
 {
 	dev_func1(name);
 	PTRS("in device");
@@ -107,6 +114,7 @@ __global__ void kern_func3(int a1)
 __global__ void kern_func4(int a1)
 {
 	dev_func4("func4");
+	dev_func5("func4");
 
 	PTRS("in kernel");
 
