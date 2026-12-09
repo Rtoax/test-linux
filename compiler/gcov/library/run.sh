@@ -21,7 +21,6 @@ clang_profdata=default.profdata
 
 log_prefix=
 
-
 clean()
 {
 	rm -f \
@@ -207,7 +206,6 @@ af_compile_test_2nd()
 
 	compile_lib
 }
-
 
 run()
 {

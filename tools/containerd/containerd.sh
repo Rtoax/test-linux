@@ -7,7 +7,6 @@
 # - https://labs.iximiuz.com/courses/containerd-cli/ctr/image-management
 # - https://stackoverflow.com/questions/59393496/how-to-run-docker-images-in-containerd-using-ctr-in-cli
 
-
 # List containers
 sudo ctr container ls
 sudo ctr container list -q

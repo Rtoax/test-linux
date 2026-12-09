@@ -11,7 +11,6 @@ product_odir=${PWD}
 
 keep=
 
-
 # $1 detail
 list_all_product_dir()
 {
@@ -139,7 +138,6 @@ _product_img()
 
 	echo "Done to generate ${product_odir}/product.img!!!"
 }
-
 
 __product_img__()
 {

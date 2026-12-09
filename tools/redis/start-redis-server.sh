@@ -11,7 +11,6 @@ else
 	exit 1
 fi
 
-
 if [[ -z "$(sudo systemctl status ${SERVICE} | \
 		grep -o 'Active: active' 2>/dev/null)" ]] ||
    [[ -z "$(pidof valkey-server)$(pidof redis-server)" ]]; then

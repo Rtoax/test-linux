@@ -2,7 +2,6 @@
 #
 # refs: https://www.cnblogs.com/zlzlnet/p/6073817.html
 
-
 host_expand_qcow2()
 {
 	local qcow2_file=centos-stream9.qcow2
@@ -66,4 +65,3 @@ guest_extend()
 
 	df -Th
 }
-

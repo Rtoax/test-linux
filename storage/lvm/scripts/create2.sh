@@ -37,4 +37,3 @@ sudo mount /dev/${VG_NAME}/${LV_NAME} a.out/
 
 lsblk
 df -hT
-

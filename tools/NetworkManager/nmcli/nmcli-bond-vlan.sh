@@ -19,7 +19,6 @@ slave0_ifname=enP4s22f0
 slave1_name=
 slave1_ifname=
 
-
 delete() {
 	sudo nmcli connection delete ${bridge_name} ${bond_name} ${slave0_name} ${slave1_name} ${vlan_name}
 	sudo nmcli connection show

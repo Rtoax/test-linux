@@ -26,4 +26,3 @@ sleep 3
 log "Exit..."
 test -e imgdir && rm -rf imgdir
 pkill a.out
-

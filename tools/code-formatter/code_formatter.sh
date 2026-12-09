@@ -71,7 +71,6 @@ fi
 
 indent_arg+=( --linux-style )
 
-
 # C/C++
 find ${dir} -name '*.[ch]' -type f -exec indent ${indent_arg[@]} {} \;
 find ${dir} -regextype posix-extended -regex ".*\.(cc|cxx|cpp|hpp)" -type f -exec indent ${indent_arg[@]} {} \;

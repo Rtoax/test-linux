@@ -39,4 +39,3 @@ cat >>nr.h<<-EOF
 # error "Undefined NR_SYS"
 #endif
 EOF
-

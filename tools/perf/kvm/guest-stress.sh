@@ -277,7 +277,6 @@ logo_mark
 clean_func_count
 create_func_count
 
-
 case $1 in
 dd)
 	dd_loop_

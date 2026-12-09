@@ -10,4 +10,3 @@ log_info()
 log_info "$(lsblk -f)"
 log_info "$(blkid)"
 log_info "$(ls -l /dev/disk/by-label/)"
-

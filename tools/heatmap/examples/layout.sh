@@ -25,4 +25,3 @@ done
 hmctl heatmap -i layout-orig.txt --min 0x00000000001bc0 --max 0x00000000002000 ${args[@]}
 hmctl heatmap -i layout-fdo.txt --min 0x00000000001528 --max 0x00000000001a28 ${args[@]}
 hmctl heatmap -i layout-autofdo.txt --min 0x00000000001200 --max 0x00000000001600 ${args[@]}
-

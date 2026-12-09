@@ -9,7 +9,6 @@ requirement_ascend=requirement-ascend.txt
 requirement_txt=${requirement_ascend}
 remote_pip=${pip_71}
 
-
 pip3 install \
 	--requirement=${requirement_txt} \
 	--index-url ${remote_pip} \

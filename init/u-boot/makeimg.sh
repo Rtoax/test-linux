@@ -28,7 +28,6 @@ partition() {
 	p
 	2
 
-
 	w
 	EOF
 	sudo fdisk /dev/nbd0 < tmp.txt

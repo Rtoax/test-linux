@@ -14,7 +14,6 @@ get_all_elf() {
 	done <<< $(find . -maxdepth 1 -type f -perm -u=x)
 }
 
-
 [[ ${FAKECUDA_DEBUG} ]] && set -x
 
 printf "\033[2m"

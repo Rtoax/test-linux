@@ -117,7 +117,6 @@ llvm_bolt()
 	[[ -z ${perf_data} ]] && echo "WARNING: Need perf.data" && perf_data=perf.data
 	[[ ! -e ${perf_data} ]] && echo "ERROR: ${perf_data} is not exist" && exit 1
 
-
 	perf2bolt -p perf.data -o perf.fdata ${binary}
 
 	llvm-bolt ${binary} -o ${output_binary} \

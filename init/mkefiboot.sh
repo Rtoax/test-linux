@@ -163,4 +163,3 @@ trap clean_all EXIT
 echo "Total size ${total_size} Bytes."
 
 mkefiboot
-

@@ -889,7 +889,6 @@ pkgs_cxl+=( ndctl )
 #pkgs_video+=( openshot )
 #pkgs_video+=( pitivi )
 
-
 if [[ ${have_upgrade} ]]; then
 	os_upgrade
 fi

@@ -14,4 +14,3 @@ objdump_func()
 		-ex "disassemble $func" \
 		| sed 's/^/\t/g'
 }
-

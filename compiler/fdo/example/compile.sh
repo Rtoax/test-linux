@@ -198,7 +198,6 @@ gcc_autofdo_1()
 		-- ./${prog_name}-orig.out \
 		2>&1 >>${log_file}
 
-
 	# true: skip 0 samples error
 	create_gcov \
 		--binary=./${prog_name}-orig.out \
@@ -266,7 +265,6 @@ clang_fdo()
 {
 	local _prog_pgo=${prog_name}-pgo.out
 	local _prog_fdo=${prog_name}-fdo.out
-
 
 	clang_gen_prof
 
@@ -454,4 +452,3 @@ size ${prog_name}*.out 2>&1 >>${log_file}
 md5sum ${prog_name}*.out 2>&1 >>${log_file}
 
 test_test
-

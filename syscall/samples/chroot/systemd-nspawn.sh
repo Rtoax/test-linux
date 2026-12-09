@@ -5,4 +5,3 @@ sudo systemd-nspawn -D ~/rootfs/
 # $ sudo machinectl list
 # $ sudo machinectl status rootfs
 # $ sudo machinectl show rootfs
-

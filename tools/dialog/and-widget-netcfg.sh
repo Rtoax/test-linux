@@ -15,4 +15,3 @@ dialog \
  --and-widget --keep-window --begin 15 2 --inputbox Netmask ${hight} ${width} 255.255.255.0 \
  --and-widget --keep-window --begin 20 2 --inputbox GateWay ${hight} ${width} 10.0.2.254 \
  --and-widget --keep-window --begin 25 2 --inputbox NameServer ${hight} ${width} 10.0.2.1
-

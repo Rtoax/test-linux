@@ -13,4 +13,3 @@ echo $PIDS
 for pid in $PIDS; do cat /proc/$pid/smaps; done | awk '/Pss/ {mem += $2} END {print mem, "kB"}'
 
 vmstat
-

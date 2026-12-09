@@ -13,4 +13,3 @@ for blk in ${blocks[@]}
 do
 	sudo badblocks -s -v /dev/${blk}
 done
-

@@ -11,4 +11,3 @@ qcow2umount()
 {
 	guestunmount fedora/
 }
-

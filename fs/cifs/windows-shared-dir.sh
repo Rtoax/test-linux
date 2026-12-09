@@ -12,4 +12,3 @@ SRC_DIR="//10.170.6.24/OpenSource"
 DST_DIR="/mnt/windows/"
 
 mount -t cifs -o username=$USER,password=$PASSWD $SRC_DIR $DST_DIR
-

@@ -25,4 +25,3 @@ test $# = 1 && ENABLED_NAME=$1
 
 # ENABLED_NAME is not empty.
 test ! -z $ENABLED_NAME && test_loop_enable_disable $ENABLED_NAME
-

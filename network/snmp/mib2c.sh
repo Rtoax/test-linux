@@ -9,4 +9,3 @@ mib2c -c mib2c.scalar.conf S1::S2
 mib2c -c mib2c.iterate.conf S1::S2
 #3、	mib2c.old-api.conf，生成oil-api框架代码：
 mib2c -c mib2c.old-api.conf S1::S2
-

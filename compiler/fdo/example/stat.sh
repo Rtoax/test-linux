@@ -26,4 +26,3 @@ if [[ "${exe:0:1}" != "/" ]]; then
 fi
 
 sudo perf stat -e ${stat_args} -- ${exe} "$@"
-

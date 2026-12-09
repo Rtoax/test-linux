@@ -8,7 +8,6 @@ check_ipv4_address()
 	local addr=$1
 	local -a arr
 
-
 	# '0.0.0.0.' is ill, only three '.' needed here.
 	local nr_dot=$(echo $addr | tr -cd "." | wc -c)
 	if [[ $nr_dot > 3 ]]; then
@@ -21,7 +20,6 @@ check_ipv4_address()
 	arr+=( $(echo $addr | awk -F '.' '{print $3}') )
 	arr+=( $(echo $addr | awk -F '.' '{print $4}') )
 	arr+=( $(echo $addr | awk -F '.' '{print $5}') )
-
 
 	# 0.0.0.0.0 is not OK
 	#         ^
@@ -86,4 +84,3 @@ do
 		echo FAIL
 	fi
 done
-

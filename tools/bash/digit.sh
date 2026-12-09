@@ -13,4 +13,3 @@ is_digit 000
 is_digit 123
 is_digit -123
 is_digit a23 || true
-

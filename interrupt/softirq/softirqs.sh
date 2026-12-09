@@ -87,7 +87,6 @@ print_softirqs()
 	printf "%-4s %-16s\n" CPU NUM
 	[[ ! -z ${color} ]] && echo -e -n "\033[m"
 
-
 	for ((i = 0; i < ${#softirqs[@]}; i+=$interval))
 	do
 		for ((j = 0; j < $interval - 1; j++))

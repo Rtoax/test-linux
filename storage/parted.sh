@@ -133,4 +133,3 @@ goodbye() {
 trap goodbye EXIT
 
 mkpartitions ${LOOP}
-

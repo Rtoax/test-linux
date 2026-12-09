@@ -150,7 +150,6 @@ uninstall_kernel()
 
 	local curr_version=$(uname -r)
 
-
 	[[ $kver == $curr_version ]] && error "Can't remove running kernel"
 
 	test ! -d $modules && warning "$modules not exist"

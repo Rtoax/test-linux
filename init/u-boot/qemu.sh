@@ -13,7 +13,6 @@ dumpcmd=
 
 declare -a qemu_args
 
-
 qemu_eval()
 {
 	if [[ -z $dumpcmd ]]; then

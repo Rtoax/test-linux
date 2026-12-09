@@ -29,7 +29,6 @@ n
 p
 2
 
-
 w
 EOF
 sudo fdisk ${nbd_dev} < tmp.txt

@@ -104,7 +104,6 @@ while true; do
 	esac
 done
 
-
 uuids=( $(git verify-pack -v ${git_topdir}/.git/objects/pack/pack-*.idx | \
 			sort -k 3 -g | \
 			tail -${nr_file} | \

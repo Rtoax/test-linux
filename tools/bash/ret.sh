@@ -2,7 +2,6 @@
 
 set -euo pipefail
 
-
 handle_failed_cmd()
 {
 	touch /root/tmp || {
@@ -15,4 +14,3 @@ handle_failed_cmd()
 }
 
 handle_failed_cmd || true
-

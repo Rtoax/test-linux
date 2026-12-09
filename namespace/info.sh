@@ -40,4 +40,3 @@ detail)
 	exit 1
 	;;
 esac
-

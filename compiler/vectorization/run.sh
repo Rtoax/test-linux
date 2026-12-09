@@ -10,4 +10,3 @@ gcc -O2 -S -c sum.c -o /dev/stdout
 
 log "Use -ftree-vectorize"
 gcc -O2 -ftree-vectorize -S -c sum.c -o /dev/stdout
-

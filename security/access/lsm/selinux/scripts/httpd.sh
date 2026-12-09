@@ -12,5 +12,3 @@ sudo semanage fcontext -l | grep $WWW_HTML
 
 ls -Z /usr/sbin/httpd
  # system_u:object_r:httpd_exec_t:s0 /usr/sbin/httpd
-
-

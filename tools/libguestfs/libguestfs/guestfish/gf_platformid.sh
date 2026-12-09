@@ -2,13 +2,11 @@
 
 . $PWD/libguestfish.sh
 
-
 gf_platformid()
 {
 	local qcow2_img=$1
 	local dest=$2
 	local platformid=$3
-
 
 	tmpd=$(mktemp -tdp "$(dirname "${dest}")" gf-platformid.XXXXXX)
 	tmp_dest=${tmpd}/box.img
@@ -31,4 +29,3 @@ gf_platformid()
 }
 
 gf_platformid /home/rongtao/coreos.qcow2 coreos-openstack.qcow2 openstack
-

@@ -1,4 +1,3 @@
-
 #ifndef LIB_BRANCH_FN
 # error Undefined LIB_BRANCH_FN
 #endif

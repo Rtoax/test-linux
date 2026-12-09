@@ -13,7 +13,6 @@ if [[ -z "${sar_history_logs[@]}" ]]; then
 	echo "WARNING: No history sar recorded."
 fi
 
-
 # Report paging statistics.
 stat_paging()
 {

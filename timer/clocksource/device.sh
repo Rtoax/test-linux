@@ -14,4 +14,3 @@ cat /sys/devices/system/clocksource/clocksource0/available_clocksource
 
 prefix "current_clocksource: "
 cat /sys/devices/system/clocksource/clocksource0/current_clocksource
-

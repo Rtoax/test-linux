@@ -144,7 +144,6 @@ mk_multi_partitions_with_fdisk()
 	n
 	2
 
-
 	w
 	EOF
 	DEV_LOOP=$( sudo losetup --find --show ${IMG_NAME} )

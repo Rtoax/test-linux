@@ -7,4 +7,3 @@ perf_sched_record_latency()
 	# Show latency sort by max value
 	sudo perf sched latency --sort max
 }
-

@@ -1,4 +1,3 @@
-
 #ifndef LAYOUT_FN_TEST
 # error Undefined LAYOUT_FN_TEST
 #endif

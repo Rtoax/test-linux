@@ -1,4 +1,3 @@
-
 static int static_global_init_int = 1;
 /* .bss */
 static int static_global_uninit_int;

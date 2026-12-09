@@ -88,7 +88,6 @@ declare -a all_support_features
 # GET: ../configure -h | grep "^  \--disable" | awk '{print $1}'
 declare -a can_disable_features
 
-
 declare -a disable_everything
 disable_everything+=("--disable-alsa")
 disable_everything+=("--disable-attr")
@@ -398,7 +397,6 @@ update_features()
 	# format: --disable-werror
 	local disables=$(../configure -h | grep "^  \--disable" | awk '{print $1}')
 
-
 	# Update ALL features
 	for feature in ${features}
 	do
@@ -412,7 +410,6 @@ update_features()
 		# 10 means: --disable-werror to werror
 		can_disable_features+=( "${feature:10}" )
 	done
-
 
 	# Update disable features
 	#  1. make it empty

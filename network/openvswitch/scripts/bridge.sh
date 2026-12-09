@@ -13,4 +13,3 @@ sudo ovs-ofctl show br0
 # Delete
 sudo ovs-vsctl del-br br0
 sudo systemctl stop openvswitch.service
-

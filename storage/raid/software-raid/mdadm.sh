@@ -25,4 +25,3 @@ sudo mdadm /dev/md1 -a /dev/sdb7
 
 # Stop RAID
 sudo mdadm -S /dev/md1
-

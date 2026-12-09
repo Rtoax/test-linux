@@ -33,4 +33,3 @@ test1 | test2 | test3)
 	echo >&2 "Usage: $0 [test1|test2|test3]"
 	;;
 esac
-

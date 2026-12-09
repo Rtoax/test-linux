@@ -16,4 +16,3 @@ do
 done
 
 info gcc 'Optimize Options' | tee info.log
-

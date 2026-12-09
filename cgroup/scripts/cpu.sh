@@ -28,4 +28,3 @@ more /sys/fs/cgroup/cpu/rongtao/tasks
 # delete cgroup
 # will delete cgroupfs
 cgdelete -g cpu:rongtao
-

@@ -11,7 +11,6 @@ mkdir -p $PWD/tmpfs
 
 sudo mount tmpfs -t tmpfs -o size=1G -o mode=0777 $PWD/tmpfs
 
-
 make flock
 
 # Holding the flock for seconds

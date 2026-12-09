@@ -15,7 +15,6 @@
 #    | +-------+       +-------+ |
 #    +---------------------------+
 
-
 vm_img=/home/qcow2s/fedora.qcow2
 tap_name=mytap0
 
@@ -40,4 +39,3 @@ sudo qemu-kvm -m 1G \
 # $ sudo ip link set eth0 up
 # $ sudo ip addr add 192.168.10.2/24 dev eth0
 # $ ping -c 5 192.168.10.1
-

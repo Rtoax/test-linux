@@ -24,4 +24,3 @@ sudo firewall-cmd --reload
 
 # 显示转发表
 sudo bridge fdb show dev vxlan10
-

@@ -15,4 +15,3 @@ PERFILE2*)
 esac
 
 echo "Type $TYPE"
-

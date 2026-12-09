@@ -24,4 +24,3 @@ find_pthread_so()
 
 	echo ${lib}
 }
-

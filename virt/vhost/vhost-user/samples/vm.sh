@@ -12,4 +12,3 @@ ${QEMU} --enable-kvm \
 	-chardev socket,id=vhost0,path=${SOCK_VHOST_PATH} \
 	-netdev vhost-user,id=user0,chardev=vhost0 \
 	-drive file=${IMG_QCOW2}
-

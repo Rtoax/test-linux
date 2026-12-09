@@ -8,7 +8,6 @@ tput civis
 
 tput csr 0 10
 
-
 for i in $(seq 1 20); do
 	# tput ri # Scrolling up
 	tput ind # Scrolling down

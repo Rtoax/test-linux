@@ -23,7 +23,6 @@ test_grub_with_qemu()
 	local dev_name=loop${dev_minor}
 	local dev_loop=/dev/${dev_name}
 
-
 	# Do some clean first
 	goodbye
 

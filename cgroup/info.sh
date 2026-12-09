@@ -10,4 +10,3 @@ if which lscgroup 2>/dev/null; then
 fi
 
 cat /proc/$$/cgroup
-

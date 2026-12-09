@@ -1,4 +1,3 @@
-
 struct test {
 	int v1;
 	int v2;

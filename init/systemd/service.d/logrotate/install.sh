@@ -12,4 +12,3 @@ sudo mkdir /var/log/logrotate/
 sudo systemctl daemon-reload
 sudo systemctl start logrotate.timer
 sudo systemctl status logrotate.timer
-

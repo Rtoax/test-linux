@@ -86,7 +86,6 @@ arm64_push_idx()
 		| awk '{printf "%s %d\n", $1, $2 / 8 + 7}'
 }
 
-
 plt_got_idx()
 {
 	local exe=$1

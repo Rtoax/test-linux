@@ -16,4 +16,3 @@ done
 after=( ${result[@]} )
 
 echo "RSLT: ${after[@]}"
-

@@ -21,7 +21,6 @@ run sudo cxl list --decoders
 run sudo cxl list --buses --ports --decoders
 run sudo cxl list --memdevs
 
-
 for dev in ${MEMDEVS[@]}
 do
 	run sudo cxl list -m ${dev} --health

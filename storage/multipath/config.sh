@@ -24,4 +24,3 @@ sudo systemctl enable multipathd
 #  }
 #  In the above example, the device vda will be ignored or blacklisted during
 #  the multi-mapper search.
-

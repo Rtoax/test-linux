@@ -161,7 +161,6 @@ install_img_rpms=(
 	xz xz-libs yelp yelp-libs yelp-xsl zip zlib zstd
 )
 
-
 ###############################################################################
 # <category>
 Install_Img=(

@@ -7,4 +7,3 @@ sudo virsh net-list --all
 
 # Usage:
 # virt-install ... --network network=vxlan10-bridge,model=virtio
-

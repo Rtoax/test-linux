@@ -5,7 +5,6 @@ set -e
 SYSFS="/sys/block/"
 BLOCK=( $(ls ${SYSFS}) )
 
-
 for blk in ${BLOCK[@]}
 do
 	_ios_pgr= _tot_ticks= _rq_ticks= _wr_ticks= _dc_ticks= _fl_ticks=

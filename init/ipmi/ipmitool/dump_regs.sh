@@ -7,7 +7,6 @@ bmc_user=''
 bmc_passwd=''
 bmc_ip=''
 
-
 REG_TABLE=("0x2cb04fc8" "0x2cb04e00" "0x2cb04010" "0x2cb04050" \
            "0x2cb04090" "0x2cb040d0" "0x2cb04110" "0x2cb04150" "0x2cb04190" \
            "0x2cb041d0" "0x2cb04210" "0x2cb04250" "0x2cb04290" "0x2cb042d0" \
@@ -39,7 +38,6 @@ function dump_regs()
     done
 }
 
-
 for ((i=0; i<3; i++)); do
     echo "`date` ++ Dump Socket 0 -->"
     dump_regs 0
@@ -50,4 +48,3 @@ for ((i=0; i<3; i++)); do
     sleep 1
     echo ""
 done
-

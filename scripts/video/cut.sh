@@ -7,7 +7,6 @@ prog=$0
 input_video_name=
 input_video_suffix=
 
-
 input_video=$1
 since=$2
 until=$3

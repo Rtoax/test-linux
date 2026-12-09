@@ -46,4 +46,3 @@ multi_cmd() {
 # first one:
 sudo ip netns exec ns1 ping -c2 ${ns2_veth2_ipv4}
 sudo ip netns exec ns2 ping -c2 ${ns1_veth1_ipv4}
-

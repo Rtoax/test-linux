@@ -13,4 +13,3 @@ test -e /etc/logrotate.d/logrotate && \
 	sudo rm -f /etc/logrotate.d/logrotate
 test -d /var/log/logrotate/ && \
 	sudo rm -rf /var/log/logrotate/
-

@@ -132,9 +132,7 @@ if [ $? -ne 0 ]; then
 	exit 0
 fi
 
-
 unix_path_original="$unix_path.original"
-
 
 # Move socket files
 mv "${unix_path}" "${unix_path_original}"
@@ -159,7 +157,5 @@ if [ $pbits_flag = "1" ]; then
 	ARG_TCPDUMP=$ARG_TCPDUMP" -x"
 fi
 
-
 #保存抓包数据  -i lo -netvvv -x port $tcpport -w "${pcapfile}"
 tcpdump $ARG_TCPDUMP
-

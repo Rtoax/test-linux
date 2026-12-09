@@ -8,4 +8,3 @@ remove() {
 	sudo virsh net-destroy pxebr0
 	sudo virsh net-undefine pxebr0
 }
-

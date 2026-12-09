@@ -28,4 +28,3 @@ unset var
 
 # shell exit here
 echo ${var:?$message} || true
-

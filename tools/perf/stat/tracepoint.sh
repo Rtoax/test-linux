@@ -47,4 +47,3 @@ strace-dd)
 	EOF
 	;;
 esac
-

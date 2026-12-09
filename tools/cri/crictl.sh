@@ -18,4 +18,3 @@ sudo crictl pull ${image_fedora}
 
 # Check log
 sudo journalctl -u crio --no-pager
-

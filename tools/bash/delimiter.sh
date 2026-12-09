@@ -34,7 +34,6 @@ _foo
 	#!/bin/bash
 	EOF
 
-
 cat <<-EOF
 #!/bin/bash
 "\$var1=1"

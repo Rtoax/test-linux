@@ -69,7 +69,6 @@ if [[ -z ${dir} ]]; then
 	dir=$PWD
 fi
 
-
 find ${dir} -name '*.[ch]' -type f -exec wc -l {} + > $c_file
 # or: find ${dir} -regex ".*\.cc\|.*\.cpp" -type f -exec wc -l {} + > $cpp_file
 find ${dir} -regextype posix-extended -regex ".*\.(cc|cxx|cpp|hpp)" -type f -exec wc -l {} + > $cpp_file

@@ -253,13 +253,11 @@ stack)
 		_eval sudo ${BPFTOOL} map push name ${NAME_truncate} value hex $i 0 0 0
 	done
 
-
 	for ((i = 0; i < ${ENTRIES}; i++))
 	do
 		_eval sudo ${BPFTOOL} map pop name ${NAME_truncate}
 	done
 	;;
 esac
-
 
 # Unlink pinned file use trap EXIT above.

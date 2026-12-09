@@ -5,7 +5,6 @@ set -e
 fs=rootfs.ext4
 mnt=rootfs.mnt
 
-
 freeze_mnt() {
 	sudo fsfreeze --freeze ${mnt}
 }

@@ -5,4 +5,3 @@ perf annotate --stdio
 
 # with symbol
 perf annotate --stdio --symbol [function name]
-

@@ -19,4 +19,3 @@ pushd ${tmpfs}
 # Trigger OOM
 dd if=/dev/zero of=test.bin bs=1M count=1000000000 status=progress
 popd
-
