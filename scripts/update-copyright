@@ -15,6 +15,7 @@ AUTHOR='Rong Tao'
 readonly RIGHTS="All rights reserved"
 declare -a FILES
 THISYEAR=$(date +%Y)
+declare -a skip_pattern
 
 # $1: file path
 # $2: format: "Copyright (C) Y-Y AUTHOR"
@@ -78,18 +79,20 @@ replace_copyright() {
 __usage__()
 {
 	echo -e "
--A, --author [AUTHOR]    specify author name
--Y, --year [New Year]    specify year, default: ${THISYEAR}
--h, --help               show this help information
--v, --verbose            show detail during running
+-A, --author [AUTHOR]     specify author name
+-Y, --year [New Year]     specify year, default: ${THISYEAR}
+-S, --skip-file [PATTERN] skip files which match pattern
+-h, --help                show this help information
+-v, --verbose             show detail during running
 " | more
 	exit ${1-0}
 }
 
 TEMP_ARGS=$(getopt \
-	--options A:Y:vh \
+	--options A:Y:S:vh \
 	--long author: \
 	--long year: \
+	--long skip-file: \
 	--long verbose \
 	--long help \
 	-n update-copyright -- "$@")
@@ -108,6 +111,11 @@ while true; do
 	-Y|--year)
 		shift
 		THISYEAR="$1"
+		shift
+		;;
+	-S|--skip-file)
+		shift
+		skip_pattern+=( "$1" )
 		shift
 		;;
 	-h|--help)
@@ -137,6 +145,18 @@ do
 	[[ ${f:0:6} == ./.git ]] && continue
 	[[ "${f}" == *"Documentation/conf.py"* ]] && continue
 	[[ "${f}" == *"Documentation/build"* ]] && continue
+
+	if [[ ${skip_pattern} ]]; then
+		need_skip=
+		for pattern in ${skip_pattern[@]}
+		do
+			if echo ${f} | grep -q -E ${pattern}; then
+				need_skip=YES
+			fi
+		done
+		backlog "Skipping ${f}"
+		[[ ${need_skip} ]] && continue
+	fi
 
 	__replace() {
 		if [[ "${old}" ]]; then
