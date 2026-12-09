@@ -148,7 +148,7 @@ int main(int argc, char *argv[])
 		printf("Alloc %ld B, %ld MiB, %ld GiB\n", total, total / MiB,
 		       total / GiB);
 
-		if (total >= env.bytes) {
+		if (env.bytes != 0 && total >= env.bytes) {
 			printf("Alloc %ld MiB done.\n", env.bytes / MiB);
 			while (1) {
 				sleep(1);
