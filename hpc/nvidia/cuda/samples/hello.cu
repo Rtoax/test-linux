@@ -94,6 +94,12 @@ __host__ void host_func(void)
 {
 }
 
+void __attribute__((constructor(101))) before(void)
+{
+	/* same as the printing after main() */
+	PTRS("ctor host");
+}
+
 int main(void)
 {
 	gpu_init(0);
