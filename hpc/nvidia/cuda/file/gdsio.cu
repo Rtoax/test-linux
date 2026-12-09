@@ -214,7 +214,7 @@ static unsigned long str2size(const char *str)
 	unsigned long size = 0;
 
 	if (!str) {
-		errno = EINVAL;
+		errno = -EINVAL;
 		return 0;
 	}
 

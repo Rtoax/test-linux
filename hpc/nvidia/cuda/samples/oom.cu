@@ -2,6 +2,7 @@
 /* Copyright (C) 2026 Rong Tao. All rights reserved. */
 #include <argp.h>
 #include <stdio.h>
+#include <unistd.h>
 #include <cuda_runtime.h>
 #include "cuda_helpers.h"
 
@@ -13,6 +14,7 @@ const char argp_prog_doc[] = "USAGE: cuda oom [-v]\n\n";
 
 static const struct argp_option opts[] = {
 	{ "gpu", 'g', "GPU", 0, "Specify gpu, otherwise use default" },
+	{ "size", 's', "SIZE", 0, "Specify alloc size of memory." },
 	{ "nopf", 'n', NULL, 1, "Disable page fault" },
 	{ "managed", 'm', NULL, 1,
 	  "Use cudaMallocManaged() instead of cudaMalloc()" },
@@ -27,11 +29,40 @@ struct {
 	 */
 	bool nopagefault;
 	bool managed;
+	unsigned long bytes;
 } env = {
 	.gpu = -1,
 	.nopagefault = false,
 	.managed = false,
+	.bytes = 0,
 };
+
+/**
+ * ref: libs/str.c
+ */
+static unsigned long str2size(const char *str)
+{
+	unsigned long size = 0;
+
+	if (!str) {
+		errno = -EINVAL;
+		return 0;
+	}
+
+	if (str[0] == '0' && str[1] == 'x')
+		size = strtoull(str, NULL, 16);
+	else
+		size = strtoull(str, NULL, 10);
+
+	if (strstr(str, "G") || strstr(str, "GB") || strstr(str, "GiB"))
+		size *= GiB;
+	else if (strstr(str, "M") || strstr(str, "MB") || strstr(str, "MiB"))
+		size *= MiB;
+	else if (strstr(str, "K") || strstr(str, "KB") || strstr(str, "KiB"))
+		size *= KiB;
+
+	return size;
+}
 
 static error_t parse_arg(int key, char *arg, struct argp_state *state)
 {
@@ -44,6 +75,13 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		break;
 	case 'm':
 		env.managed = true;
+		break;
+	case 's':
+		env.bytes = str2size(arg);
+		if (env.bytes % MiB) {
+			fprintf(stderr, "ERROR: size must 0x%x aliged.\n", MiB);
+			exit(EXIT_FAILURE);
+		}
 		break;
 	case ARGP_KEY_ARG:
 		break;
@@ -72,8 +110,9 @@ __global__ void kern_pagefault(void *mem, size_t sz)
 	/**
 	 * TODO: could use cuMemGetAllocationGranularity() get pagesize of HBM.
 	 */
-	for (size_t i = 0; i < sz; i += 4096)
+	for (size_t i = 0; i < sz; i += 4096) {
 		*(char *)((char *)mem + i) = i % 26 + 'a';
+	}
 }
 
 int main(int argc, char *argv[])
@@ -108,6 +147,13 @@ int main(int argc, char *argv[])
 		total += blksz;
 		printf("Alloc %ld B, %ld MiB, %ld GiB\n", total, total / MiB,
 		       total / GiB);
+
+		if (total >= env.bytes) {
+			printf("Alloc %ld MiB done.\n", env.bytes / MiB);
+			while (1) {
+				sleep(1);
+			}
+		}
 	}
 
 	/* flush printf */

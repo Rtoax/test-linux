@@ -73,6 +73,7 @@ const char *vstrcat_r(char buf[], int nstr, ...)
 /**
  * Refs:
  * - hpc/nvidia/cuda/file/gdsio.cu
+ * - hpc/nvidia/cuda/samples/oom.cu
  * - tools/ncurses/tools/utils.c
  */
 unsigned long str2size(const char *str)
