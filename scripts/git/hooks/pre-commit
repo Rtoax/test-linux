@@ -13,10 +13,10 @@ readonly TEST_LINUX_ROOT=$(realpath $(dirname $(realpath $0))/../../../)
 # Match the max prefix of '--amend'
 readonly IS_AMEND=$(ps -ocommand= -p $PPID | grep -e '--am')
 
-. ${TEST_LINUX_ROOT}/scripts/git/hooks/library.sh
+source ${TEST_LINUX_ROOT}/scripts/git/hooks/library.sh
 
 if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
-	. ${GIT_TOPDIR}/.gitconfig.sh
+	source ${GIT_TOPDIR}/.gitconfig.sh
 fi
 
 [[ -z ${FC} ]] && FC=${FORCE}

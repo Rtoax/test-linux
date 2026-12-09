@@ -36,10 +36,10 @@ declare is_commit_amend
 readonly Linux=$(uname -r)
 readonly Distro="$(${VERDIR}/distro.sh)"
 
-. ${MY_DIRECTORY}/library.sh
+source ${MY_DIRECTORY}/library.sh
 
 if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
-	. ${GIT_TOPDIR}/.gitconfig.sh
+	source ${GIT_TOPDIR}/.gitconfig.sh
 fi
 
 # Remove old Env first.
@@ -347,7 +347,7 @@ add_template_version() {
 	fi
 
 	if [[ " ${try_all[@]} " =~ " template/" ]]; then
-		. ${version}
+		source ${version}
 		add_ver "Template ${TEMPLATE_VERSION}"
 	fi
 }
