@@ -18,11 +18,11 @@ $(call find_cmd_and_def,gdb)
 
 ifeq (${HAVE_GDB},y)
 
-gdbversh = ${TOPDIR}/scripts/version/version.sh -n gdb
+gdbversh = ${TOPDIR}/scripts/version/gdb.sh
 
 GDB_VERSION := $(shell ${gdbversh} --version)
-GDB_MAJOR := $(shell ${gdbversh} -- --major)
-GDB_MINOR := $(shell ${gdbversh} -- --minor)
+GDB_MAJOR := $(shell ${gdbversh} --major)
+GDB_MINOR := $(shell ${gdbversh} --minor)
 
 $(eval $(call define_version,gdb,verseed_v2c100010,y,${GDB_MAJOR},${GDB_MINOR}))
 
@@ -32,9 +32,9 @@ ifdef TEST
   ifneq ($(__gdb_newest_check), y)
     $(error call gdb_le failed, ${__gdb_newest_check})
   endif
-  # Centos8 gdb is 8.2 (as lowest version)
-  ifneq ($(call gdb_gt,8,0), y)
-    $(error call gdb_gt 8.0 failed)
+  # Centos7 gdb is 7.6.1-120.el7 (as lowest version)
+  ifneq ($(call gdb_gt,7,5), y)
+    $(error call gdb_gt 7.6 failed)
   endif
 endif
 

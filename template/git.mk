@@ -38,12 +38,12 @@ include bits/mk-cache.mk
 
 $(call mkcache_generate,${git_mk_cachefile})
 
-gitversh = ${TOPDIR}/scripts/version/version.sh -n git
+gitversh = ${TOPDIR}/scripts/version/git.sh
 
 GIT_VERSION := $(shell ${gitversh} --version)
-GIT_MAJOR := $(shell ${gitversh} -- --major)
-GIT_MINOR := $(shell ${gitversh} -- --minor)
-GIT_PATCHLEVEL := $(shell ${gitversh} -- --patchlevel)
+GIT_MAJOR := $(shell ${gitversh} --major)
+GIT_MINOR := $(shell ${gitversh} --minor)
+GIT_PATCHLEVEL := $(shell ${gitversh} --patchlevel)
 
 HAVE_GIT_SUBTREE := $(shell ${GIT} subtree --help 1>/dev/null 2>&1 && echo y || echo n)
 
