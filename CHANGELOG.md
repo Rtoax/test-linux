@@ -26,6 +26,7 @@ and this project adheres to
 #### Removed
 #### Security
 #### Scripts
+- add compress-empty-lines;
 #### Tools
 - plotcake: add some circle unicode support;
 - plotcake: support "❤" HEAVY BLACK HEART;

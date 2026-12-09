@@ -1,0 +1,32 @@
+#!/bin/bash
+set -e
+
+FILES=( ${@} )
+[[ -z "${FILES}" ]] && FILES=( $(find -type f -name '*.c') )
+
+readonly tmp=/tmp/a.tmp
+
+cleanup() {
+	rm ${tmp}
+}
+trap cleanup EXIT
+
+for f in ${FILES[@]}
+do
+	awk '
+		BEGIN {
+			prev=0
+		}
+		/^[[:space:]]*$/ {
+			if (!prev)
+				print "";
+			prev=1
+			next
+		}
+		{
+			print
+			prev=0
+		}
+	' ${f} > ${tmp}
+	cp ${tmp} ${f}
+done
