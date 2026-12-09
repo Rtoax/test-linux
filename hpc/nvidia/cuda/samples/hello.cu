@@ -22,6 +22,20 @@
 
 #define CALL_KERNEL(func, ...) func<<<1, 1, 0>>>(__VA_ARGS__)
 
+#define Pptr(pfx, p) printf("%s: %s -> %p\n", pfx, #p, (void *)p)
+#define PTRS(pfx)                      \
+	do {                           \
+		Pptr(pfx, &dev_i1);    \
+		Pptr(pfx, &dev_i2);    \
+		Pptr(pfx, &dev_i3);    \
+		Pptr(pfx, dev_func1);  \
+		Pptr(pfx, dev_func2);  \
+		Pptr(pfx, dev_func3);  \
+		Pptr(pfx, kern_func1); \
+		Pptr(pfx, kern_func2); \
+		Pptr(pfx, kern_func3); \
+	} while (0)
+
 __device__ int dev_i1 = 0;
 __device__ int dev_i2 = 0;
 __device__ int dev_i3 = 0;
@@ -70,6 +84,8 @@ __global__ void kern_func3(int a1)
 	dev_func3("func3");
 	dev_func3("func3");
 
+	PTRS("in kernel");
+
 	__syncthreads();
 }
 
@@ -88,9 +104,15 @@ int main(void)
 
 	printf("g_p = %p\n", g_p);
 
+	void (*kern_func1_cb)(void *) = kern_func1;
+
 	CALL_KERNEL(kern_func1, g_p);
+	CALL_KERNEL(kern_func1_cb, g_p);
 	CALL_KERNEL(kern_func2, 1);
 	CALL_KERNEL(kern_func3, 1);
+
+	PTRS("on host");
+
 	host_func();
 
 	cudaFree(g_p);
