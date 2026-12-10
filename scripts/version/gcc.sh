@@ -1,4 +1,6 @@
 #!/bin/bash
+# Centos7 GCC 4.8.5 not support -dumpfullversion argument
+
 set -e
 
 readonly VERSION_DIR=$(dirname $(realpath $0))

@@ -1,5 +1,5 @@
 {
-	"version": "0.0.33",
+	"version": "0.0.34",
 	"common": {
 		"version": {
 			"length": [ 3 ],
@@ -239,6 +239,9 @@
 				"command": {
 					"argument": [ "-dumpfullversion" ]
 				}
+			},
+			"package": {
+				"rpm": [ "gcc" ]
 			},
 			"extension": [ "c", "cpp", "h", "hpp", "c++", "cu" ],
 			"keys": [ "compiler", "cpp", "c++", "elf", "gcc",
