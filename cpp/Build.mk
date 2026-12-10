@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0
 include compiler.mk
 
-SRC_SFX_LIST := $(shell seq 1 1 20)
+SFX_MAX_N := 20
 
 subdir-y := ${ALL_SUBDIR}
 
