@@ -56,6 +56,7 @@ else()
 endif()
 
 add_executable(plotcake ${SRC})
+target_compile_options(plotcake PRIVATE -std=c99)
 target_link_libraries(plotcake PRIVATE ${MATH} ${NCURSESW} ${NCURSES} ${PANEL})
 target_link_libraries(plotcake PRIVATE ${JSON_C_LIBRARIES})
 if(ARGP_LIB)
