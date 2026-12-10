@@ -134,13 +134,11 @@ $(strip $(call __add_helpers_prefix_ldflags,${1},${2}))
 endef
 
 # $1 - helper library absolute path, like: /path/to/liba.so
-define __add_helper_target
+# Never use $(strip) for add_helper_target()
+define add_helper_target
 $(if ${DEBUG}, $(info Add helper target ${1}))
 ${1}:
 	${Q}${MAKE} --no-print-directory --silent ${SUBMKFLAGS} -C $$(shell dirname ${1}) $$(shell basename ${1})
-endef
-define add_helper_target
-$(strip $(call __add_helper_target,${1}))
 endef
 
 # $1: target name, like: a.out

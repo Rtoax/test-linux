@@ -43,6 +43,9 @@ define include_stat
   $(eval $(call ___include_stat,${1},$(shell mktemp -u XXXXXX)))
 endef
 
+# Centos7 make 3.82 TODO
+# MAKE_GT_3_82 := $(call make_gt,3,82)
+
 ifdef DEBUG
   $(info MAKE = ${MAKE})
   $(info MAKE_VERSION = ${MAKE_VERSION})
