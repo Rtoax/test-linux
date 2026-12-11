@@ -1104,6 +1104,7 @@ dnf_add_packages()
 	pkgs_devel+=( zlib-devel )
 
 	pkgs_docs+=( ImageMagick ) # sphinx.ext.imgconverter
+	pkgs_docs+=( poppler-utils ) # pdftoppm
 	pkgs_docs+=( python3-sphinx )
 	pkgs_docs+=( python3-sphinx_rtd_theme )
 	pkgs_docs+=( rubygem-asciidoctor )

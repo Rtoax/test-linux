@@ -81,6 +81,7 @@ subdir-y += ostree
 subdir-y += pahole
 subdir-y += perf
 subdir-${HAVE_PODMAN} += podman
+subdir-y += poppler
 subdir-y += postgresql
 subdir-y += printk
 subdir-y += procps-ng

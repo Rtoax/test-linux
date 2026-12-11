@@ -150,6 +150,7 @@ include php.mk
 include pie.mk
 include pkg-config.mk
 include podman.mk
+include poppler.mk
 include postgresql.mk
 include procps-ng.mk
 include prometheus.mk

@@ -28,11 +28,13 @@ and this project adheres to
 #### Scripts
 - add compress-empty-lines;
 #### Tools
+- add poppler: pdftoppm;
 - plotcake: add some circle unicode support;
 - plotcake: support "❤" HEAVY BLACK HEART;
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- add poppler.mk;
 - helpers.mk: add `add_helpers_prefix_ldflags()`;
 
 
