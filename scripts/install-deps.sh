@@ -860,6 +860,7 @@ pkgs_db+=( redis )
 
 # Filesystem
 pkgs_fs+=( attr )
+pkgs_fs+=( fuse )
 pkgs_fs+=( xfsprogs )
 
 # AI
@@ -1005,10 +1006,12 @@ dnf_add_packages()
 
 	# Filesystem
 	pkgs_fs+=( e2fsprogs )              # badblocks
+	pkgs_fs+=( fuse-devel )
 	pkgs_fs+=( ocfs2-tools )
 	pkgs_fs+=( overlayfs-tools )
 	pkgs_fs+=( xfsprogs-devel )         # xfs
 	pkgs_fs+=( funionfs )
+	pkgs_fs+=( fuse-sshfs )
 
 	# Cross compile packages
 	pkgs_compiler+=( annobin-annocheck )
@@ -1351,6 +1354,8 @@ apt_add_packages()
 	pkgs_docs+=( python3-sphinxcontrib-mermaid )
 	pkgs_docs+=( texlive-full )
 
+	pkgs_fs+=( libfuse-dev )
+	pkgs_fs+=( sshfs )
 	pkgs_fs+=( unionfs-fuse )
 
 	pkgs_math+=( fftw-dev )

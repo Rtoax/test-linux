@@ -28,6 +28,7 @@ and this project adheres to
 #### Scripts
 - add compress-empty-lines;
 #### Tools
+- add libfuse subdir;
 - poppler/pdftoppm: add pdf2image.sh;
 - add poppler: pdftoppm;
 - plotcake: add some circle unicode support;
@@ -35,6 +36,7 @@ and this project adheres to
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- add libfuse.mk;
 - add poppler.mk;
 - helpers.mk: add `add_helpers_prefix_ldflags()`;
 

@@ -56,6 +56,7 @@ subdir-y += kasan
 subdir-y += kbd
 subdir-${HAVE_LATEXMK} += latexmk
 subdir-y += libblockdev
+subdir-y += libfuse
 subdir-y += libisoburn
 subdir-y += nbdkit
 subdir-${HAVE_LIBSMBIOS} += libsmbios

@@ -102,6 +102,7 @@ include libatomic.mk
 include libblockdev.mk
 include libcgroup.mk
 include libdwarf.mk
+include libfuse.mk
 include libguestfs/guestfs-tools.mk
 include libguestfs/libguestfs.mk
 include libguestfs/virt-v2v.mk
