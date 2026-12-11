@@ -28,6 +28,7 @@ and this project adheres to
 #### Scripts
 - add compress-empty-lines;
 #### Tools
+- poppler/pdftoppm: add pdf2image.sh;
 - add poppler: pdftoppm;
 - plotcake: add some circle unicode support;
 - plotcake: support "❤" HEAVY BLACK HEART;
