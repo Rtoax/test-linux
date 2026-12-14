@@ -5,3 +5,4 @@ subdir-y += pgrep
 subdir-${HAVE_PS} += ps
 subdir-${HAVE_PROCPS_NG_DEVEL} += samples
 subdir-y += sysctl
+subdir-y += top

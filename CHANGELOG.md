@@ -28,6 +28,7 @@ and this project adheres to
 #### Scripts
 - add compress-empty-lines;
 #### Tools
+- ncurses: add terminfo subdir;
 - add libfuse subdir;
 - poppler/pdftoppm: add pdf2image.sh;
 - add poppler: pdftoppm;
