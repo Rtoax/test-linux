@@ -1191,6 +1191,8 @@ static int key_r_handler(int key, void *arg)
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		plot_ln_scale_init(p);
 		p->__line.x_shift_left = 0;
+	} else {
+		plot_warning(p, "Scatter plot not need to reset yet.\n");
 	}
 	plot_debug(p, "press reset key '%c'", key);
 	return 0;
@@ -1202,7 +1204,11 @@ static int key_r_handler(int key, void *arg)
 static int key_s_handler(int key, void *arg)
 {
 	struct plot *p = arg;
-	set_stacked_line_chart(p, !enabled_stacked_line_chart(p));
+	if (p->plot_type == PLOT_TYPE_SCATTER) {
+		plot_error(p, "Scatter plot not support stacked line chart.\n");
+	} else {
+		set_stacked_line_chart(p, !enabled_stacked_line_chart(p));
+	}
 	plot_debug(p, "press stacked-line key '%c'", key);
 	return 0;
 }
@@ -1213,7 +1219,11 @@ static int key_s_handler(int key, void *arg)
 static int key_t_handler(int key, void *arg)
 {
 	struct plot *p = arg;
-	p->math_trans = (p->math_trans + 1) % MATH_TRANS_MAX;
+	if (p->plot_type == PLOT_TYPE_SCATTER) {
+		plot_warning(p, "Scatter plot not support trans math yet.\n");
+	} else {
+		p->math_trans = (p->math_trans + 1) % MATH_TRANS_MAX;
+	}
 	plot_debug(p, "press t key '%c'", key);
 	return 0;
 }
@@ -1226,6 +1236,10 @@ static int key_x_handler(int key, void *arg)
 	struct plot *p = arg;
 	if (p->plot_type == PLOT_TYPE_LINE) {
 		p->__line.x_type = (p->__line.x_type + 1) % X_AXIS_TYPE_MAX;
+	} else {
+		plot_warning(
+			p,
+			"Scatter plot not support change x axis type yet.\n");
 	}
 	plot_debug(p, "press x key '%c'", key);
 	return 0;
