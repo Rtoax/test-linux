@@ -23,4 +23,5 @@ for xi, pi in zip(x, pdf):
 	print(f"{xi:.6f}\t{pi:.6f}")
 ' $((${cols} - 9)) | awk '{print $2}' | \
 	${PLOTCAKE} --title "Normal Distribution" -o normal-distribution \
+	-D unicode-area-chart \
 	--data-buffer-size 4096 --x-index "${@}"
