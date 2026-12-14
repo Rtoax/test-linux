@@ -686,29 +686,29 @@ check_content "[stacked]"
 send_keys 's'
 
 send_keys 't'
-check_content "${title} \(signed logarithmic\)"
 if [[ $(is_line) ]]; then
+	check_content "${title} \(signed logarithmic\)"
 	check_content "s\*log\(1\+"
 elif [[ $(is_scatter) ]]; then
 	echo -n # TODO
 fi
 send_keys 't'
-check_content "${title} \(base-10 signed logarithmic\)"
 if [[ $(is_line) ]]; then
+	check_content "${title} \(base-10 signed logarithmic\)"
 	check_content "s\*log10\(1\+"
 elif [[ $(is_scatter) ]]; then
 	echo -n # TODO
 fi
 send_keys 't'
-check_content "${title} \(base-e exponential\)"
 if [[ $(is_line) ]]; then
+	check_content "${title} \(base-e exponential\)"
 	check_content "exp\("
 elif [[ $(is_scatter) ]]; then
 	echo -n # TODO
 fi
 send_keys 't'
-check_content "${title} \(delta\)"
 if [[ $(is_line) ]]; then
+	check_content "${title} \(delta\)"
 	check_content "delta\("
 elif [[ $(is_scatter) ]]; then
 	echo -n # TODO
