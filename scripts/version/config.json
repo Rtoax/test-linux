@@ -1,5 +1,5 @@
 {
-	"version": "0.0.34",
+	"version": "0.0.35",
 	"common": {
 		"version": {
 			"length": [ 3 ],
@@ -108,6 +108,10 @@
 			"command": [ "nvcc", "/usr/local/cuda/bin/nvcc" ],
 			"extension": [ "cu" ],
 			"keys": [ "cuda", "nvcc", "nvidia" ]
+		},
+		"codex": {
+			"name": "CodeX",
+			"keys": [ "codex" ]
 		},
 		"coreutils": {
 			"name": "CoreUtils",

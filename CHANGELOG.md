@@ -9,6 +9,8 @@ and this project adheres to
 
 ## Unreleased
 
+#### AI
+- codex: install codex with npm;
 #### Breaking Changes
 #### Added
 - cuda/blas: test cublasSetMatrix.cu;
