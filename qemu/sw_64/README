@@ -1,0 +1,34 @@
+SW 申威
+=========
+
+# SW6B
+
+- vm-6b.xml: 安装后从磁盘启动
+
+
+# SW8A
+
+- vm-8a-install.xml: 安装
+- vm-8a.xml: 安装后从磁盘启动
+
+
+## 测试步骤
+
+```bash
+$ sudo virsh list --all
+$ sudo virsh define vm-8a-install.xml
+$ sudo virsh start rt-linux
+# 执行安装流程
+
+$ sudo virsh destroy rt-linux
+$ sudo virsh undefine rt-linux
+
+# 使用磁盘，创建虚拟机
+$ sudo virsh define vm-8a.xml
+$ sudo virsh start rt-linux
+```
+
+
+## 注意事项
+
+- 8A 虚拟磁盘支持`raw`格式和`qcow2`格式;
