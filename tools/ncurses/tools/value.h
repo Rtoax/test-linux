@@ -34,31 +34,8 @@ struct ln_value {
 	"delta(%.3f-%.3f)=%.3f", next_v, v, real_v
 };
 
-/**
- * For unbounded data streams generated in real time (containing negative, zero,
- * and positive numbers), directly taking log(x) of the original value will
- * result in a mathematical error or infinity (because x≤0 is meaningless).
- *
- * Scheme: Signed logarithmic transformation
- *
- *     y = sign(x) * log(1 + |x|)
- */
-static inline double __signed_log_trans(double x, double (*fn)(double x))
-{
-	int sign = signbit(x) ? -1 : 1;
-	return sign * fn(1 + fabs(x));
-}
-
-static inline double signed_log_trans(double x)
-{
-	return __signed_log_trans(x, log);
-}
-
-static inline double signed_log10_trans(double x)
-{
-	return __signed_log_trans(x, log10);
-}
-
+double signed_log_trans(double x);
+double signed_log10_trans(double x);
 double ln_delta_y(const struct ln_value *v);
 
 void set___value(struct __value *v, double x);
