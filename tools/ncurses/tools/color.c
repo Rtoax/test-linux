@@ -87,8 +87,15 @@ void reset_data_color_queue(void)
 	idx_data_colors = -1;
 }
 
-enum color_enum next_data_color(enum color_enum c)
+/**
+ * @return: First, use the configured color, then use the color passed in as a
+ *          parameter.
+ */
+enum color_enum get_color(enum color_enum c)
 {
+	/**
+	 * If colors have been set, we use that specified color first.
+	 */
 	enum color_enum color = dequeue_data_color();
 	if (color != C_UNKNOWN)
 		return color;
