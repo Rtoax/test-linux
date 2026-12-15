@@ -1,0 +1,1 @@
+../ascend/run-mindspore-docker.sh
