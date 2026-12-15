@@ -1,0 +1,31 @@
+VCUDA/gpu-manager
+=================
+
+How to Run
+----------
+
+```bash
+vim tke-gpu-manager.yaml
+
+sudo kubectl delete -f tke-gpu-manager.yaml
+sudo kubectl apply -f tke-gpu-manager.yaml
+
+sudo kubectl get pod -n kube-system
+#NAME                          READY   STATUS             RESTARTS   AGE
+#gpu-manager-daemonset-mn676   1/1     Running            0          13s
+
+sudo kubectl exec -it #gpu-manager-daemonset-mn676 -n kube-system  -- bash
+```
+
+> 如果不添加 namespace(-n) 参数，一样的操作即可.
+
+
+- 启动成功的标志
+
+```
+$ sudo kubectl get node ai-zs101-a02-19u -o yaml | grep -e tencent -e vcuda
+    tencent.com/vcuda-core: "800"
+    tencent.com/vcuda-memory: "2548"
+    tencent.com/vcuda-core: "800"
+    tencent.com/vcuda-memory: "2548"
+```

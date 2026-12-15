@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vcuda-test-gpu-burn-pod
+  annotations:
+    # vcudaConfig.limit
+    tencent.com/vcuda-core-limit: "40"
+  labels:
+    app: busy
+spec:
+  nodeName: ai-zs101-a02-19u
+  containers:
+   - name: vcuda-test-gpu-burn
+     command:
+     # /home/gpu-burn-master/gpu_burn
+     - sleep
+     - 3600s
+     image: image.CC.cn/linux/gpu-burn:22.09.2-cuda
+     env:
+       - name: LOGGER_LEVEL
+         value: '9'
+       - name: LOGGER_FILE
+         value: '/var/log/vcuda-controller.log'
+     resources:
+       limits:
+         # vcudaConfig.utilization
+         tencent.com/vcuda-core: 40
+         # 1 is 256Mi, 10 is 2560Mi
+         tencent.com/vcuda-memory: 20
+       requests:
+         tencent.com/vcuda-core: 40
+         tencent.com/vcuda-memory: 20
+     volumeMounts:
+       - name: mypvc
+         mountPath: /home
+  volumes:
+   - name: mypvc
+     persistentVolumeClaim:
+       claimName: cmdtest-pvc1
+       readOnly: false

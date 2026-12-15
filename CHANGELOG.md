@@ -13,6 +13,7 @@ and this project adheres to
 - codex: install codex with npm;
 #### Breaking Changes
 #### Added
+- cuda: add vcuda subdir;
 - cuda/blas: test cublasSetMatrix.cu;
 - cuda: add cuobjdump subdir;
 - clang: add clang-offload-bundler;
