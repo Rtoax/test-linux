@@ -10,7 +10,7 @@
 #
 set -e
 
-readonly VERSION="v1.1.6"
+readonly VERSION="v1.1.7"
 readonly WHERE_AM_I=$(dirname $(realpath $0))
 
 subject_prefix=
@@ -22,6 +22,7 @@ pure_diff=
 single_diff=
 no_cover_letter=
 
+enable_verbose=
 dry_run=
 output_dir=patchset.patch
 
@@ -58,7 +59,7 @@ ${BOLD}ARGUMENT${RST}
 	${BOLD}Common arguments:${RST}
 	-n, --dry-run            dump command instead execute
 	-h, --help               show this help information
-	-v, --verbose            show detail during running
+	-v, --verbose            enable verbose mode
 	-V, --version            show version
 
 ${BOLD}DEVELOPE GIT PATCHSET${RST}
@@ -194,6 +195,7 @@ __patchset_getopt__()
 			shift
 			export PS4='+${BASH_SOURCE}:${LINENO}:${FUNCNAME[0]}: '
 			set -x
+			enable_verbose=YES
 			;;
 		-V|--version)
 			shift
@@ -313,7 +315,10 @@ if [[ " ${@} " =~ " -- " ]]; then
 		done
 	fi
 	# NOTE: linux kernel 'Fixes:' don't need 'commit' prefix.
-	my_eval ${git_cmd} --abbrev=12 --pretty=format:\''commit %h ("%s")'\' ${abbrev_commits[@]}
+	body_arg=${enable_verbose:+%n%b}
+	my_eval ${git_cmd} --abbrev=12 \
+		--pretty=format:\''commit %h ("%s")'${body_arg}\' \
+		${abbrev_commits[@]}
 fi
 
 if [[ ${downer_commit} ]] || [[ ${upper_commit} ]]; then

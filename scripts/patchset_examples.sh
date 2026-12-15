@@ -17,7 +17,9 @@ fi
 ./patchset.sh --from 54103fd68173 --to b0cb7b6917c0 --no-cover-letter --pure-diff --output tmp.patch.diff
 
 # display the commits
-./patchset.sh -- HEAD 54103fd68173 b0cb7b6917c0
+commits=( HEAD 54103fd68173 b0cb7b6917c0 )
+./patchset.sh -- ${commits[@]}
+./patchset.sh --verbose -- ${commits[@]}
 
 # display patchset commits and save-patchset at the same time
 ./patchset.sh --from HEAD --to HEAD -- patchset.sh
