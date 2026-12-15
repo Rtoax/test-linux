@@ -33,3 +33,15 @@ double get_ln_y_value(const struct ln_value *v, enum math_trans_enum trans)
 		return ln_delta_y(v);
 	return get___value(&v->y_v, trans);
 }
+
+/**
+ * if value don't have next value, NaN returned, use isnan() check.
+ */
+double ln_delta_y(const struct ln_value *v)
+{
+	if (v->next)
+		return v->next->y_v.v - v->y_v.v;
+	else
+		/* see __paint_line() check */
+		return nan("NAN");
+}

@@ -30,21 +30,9 @@ struct ln_value {
 	struct __value y_v;
 	struct ln_x_value x_v;
 	struct ln_value *next;
-};
-
-/**
- * if value don't have next value, NaN returned, use isnan() check.
- */
-static inline double ln_delta_y(const struct ln_value *v)
-{
 #define __PR_LN_DELTA_V(next_v, v, real_v) \
 	"delta(%.3f-%.3f)=%.3f", next_v, v, real_v
-	if (v->next)
-		return v->next->y_v.v - v->y_v.v;
-	else
-		/* see __paint_line() check */
-		return nan("NAN");
-}
+};
 
 /**
  * For unbounded data streams generated in real time (containing negative, zero,
@@ -70,6 +58,8 @@ static inline double signed_log10_trans(double x)
 {
 	return __signed_log_trans(x, log10);
 }
+
+double ln_delta_y(const struct ln_value *v);
 
 void set___value(struct __value *v, double x);
 double get___value(const struct __value *v, enum math_trans_enum trans);
