@@ -700,4 +700,27 @@
 	cuX(MemAllocationGranularity_flags) /* enum */
 #define cuMemGetAllocationGranularity cuX(MemGetAllocationGranularity)
 
+#define CUcontext CUX(context)
+
+/**
+ * CUDA <= 12020:
+ * CUresult cuCtxCreate(CUcontext *pctx, unsigned int flags, CUdevice dev);
+ * CUresult cuCtxCreate_v2(CUcontext *pctx, unsigned int flags, CUdevice dev);
+ *
+ * CUDA > 12020:
+ * CUresult cuCtxCreate_v3(CUcontext *pctx, CUexecAffinityParam *paramsArray,
+ *                         int numParams, unsigned int flags, CUdevice dev);
+ *
+ * CUDA >= 13
+ * CUresult cuCtxCreate_v4(CUcontext *pctx, CUctxCreateParams *ctxCreateParams,
+ *                         unsigned int flags, CUdevice dev);
+ */
+#define cuCtxCreate cuX(CtxCreate)
+#define cuCtxDestroy cuX(CtxDestroy)
+
+/**
+ * LUCA: lcError_t lcCtxSynchronize();
+ */
+#define cuCtxSynchronize cuX(CtxSynchronize)
+
 #endif

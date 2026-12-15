@@ -94,29 +94,6 @@
 
 #define CUPTI_API_ENTER CUX(PTI_API_ENTER)
 
-#define CUcontext CUX(context)
-
-/**
- * CUDA <= 12020:
- * CUresult cuCtxCreate(CUcontext *pctx, unsigned int flags, CUdevice dev);
- * CUresult cuCtxCreate_v2(CUcontext *pctx, unsigned int flags, CUdevice dev);
- *
- * CUDA > 12020:
- * CUresult cuCtxCreate_v3(CUcontext *pctx, CUexecAffinityParam *paramsArray,
- *                         int numParams, unsigned int flags, CUdevice dev);
- *
- * CUDA >= 13
- * CUresult cuCtxCreate_v4(CUcontext *pctx, CUctxCreateParams *ctxCreateParams,
- *                         unsigned int flags, CUdevice dev);
- */
-#define cuCtxCreate cuX(CtxCreate)
-#define cuCtxDestroy cuX(CtxDestroy)
-
-/**
- * LUCA: lcError_t lcCtxSynchronize();
- */
-#define cuCtxSynchronize cuX(CtxSynchronize)
-
 #define CUpti_Activity CUX(pti_Activity)
 #define CUpti_ActivityKernel CUX(pti_ActivityKernel)
 #define CUpti_ActivityKernel1 CUX(pti_ActivityKernel1)
