@@ -1219,6 +1219,9 @@ static int key_s_handler(int key, void *arg)
 static int key_t_handler(int key, void *arg)
 {
 	struct plot *p = arg;
+	/**
+	 * TODO: scatter need support math trans
+	 */
 	if (p->plot_type == PLOT_TYPE_SCATTER) {
 		plot_warning(p, "Scatter plot not support trans math yet.\n");
 	} else {
