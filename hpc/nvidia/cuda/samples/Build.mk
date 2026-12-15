@@ -8,6 +8,7 @@ include helpers.mk
 
 common-exe += assert
 common-exe += attribute
+common-exe += context
 common-exe += cooperative
 common-exe += device
 common-exe += dim3
