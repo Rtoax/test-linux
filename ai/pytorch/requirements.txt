@@ -1,4 +1,5 @@
 skorch
 torch
+torchaudio
 torchcodec # A video decoder for PyTorch
 torchvision
