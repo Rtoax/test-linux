@@ -1,3 +1,4 @@
-target-y := driver-version
+target-y += driver-version
 
-prog-y := driver-version.sh
+prog-y += ${target-y}
+prog-y += driver-version.sh

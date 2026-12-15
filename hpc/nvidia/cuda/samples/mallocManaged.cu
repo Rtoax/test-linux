@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0
 /* Copyright (C) 2025-2026 Rong Tao. All rights reserved. */
 /**
- * cudaMallocManaged:
+ * cudaMallocManaged():
  * When ease of programming is more important than extreme performance, or
  * when data access patterns alternate between CPU and GPU and are
  * unpredictable.
@@ -13,7 +13,7 @@
 #include <sys/types.h>
 #include <cuda_runtime.h>
 #include "cuda_helpers.h"
-
+#include "memshow.c"
 
 __managed__ __device__ int dev_managed_a = 0;
 #ifdef ERROR
@@ -24,20 +24,23 @@ __managed__ __constant__ __device__ int dev_managed_const_a = 0;
 __global__ void kernel_set1(int *mem, size_t nmemb)
 {
 	size_t i;
-	for (i = 0; i < nmemb; i++)
+	for (i = 0; i < nmemb; i++) {
 		mem[i] = 1;
+	}
 }
 
 int main(void)
 {
 	int *ptr;
 	int gpu_id = 0;
-	size_t i, nmemb = 128;
+	size_t i, nmemb = 16;
 	size_t size = nmemb * sizeof(*ptr);
 
 	gpu_init(gpu_id);
 
 	cudaMallocManaged(&ptr, size, cudaMemAttachGlobal);
+
+	hexdump(ptr, size);
 
 #if defined(HAVE_HPCC) || defined(HAVE_HIP) || defined(HAVE_LUCA) || \
 	defined(USE_CU_BRIDGE)
@@ -49,7 +52,9 @@ int main(void)
 	cudaMemAdvise(ptr, size, cudaMemAdviseSetReadMostly, location);
 #endif
 
-	memset(ptr, 0, size);
+	memset(ptr, 0xff, size);
+
+	hexdump(ptr, size);
 
 	kernel_set1<<<1, 1>>>(ptr, size);
 
@@ -57,11 +62,14 @@ int main(void)
 	cudaDeviceSynchronize();
 #endif
 
-	for (i = 0; i < nmemb; i++)
-		if (ptr[i] != 1)
+	hexdump(ptr, size);
+
+	for (i = 0; i < nmemb; i++) {
+		if (ptr[i] != 1) {
 			fprintf(stderr, "Bad ptr[%ld] = %d\n", i, ptr[i]);
+		}
+	}
 
 	cudaFree(ptr);
-
 	return 0;
 }

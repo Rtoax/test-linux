@@ -10,5 +10,6 @@ Abbrev
 - PTX: Parallel Thread eXecution (并行线程执行，NVIDIA GPU中间表示) @SASS
 - SASS: Shader Assembly (NVIDIA GPU机器码) @PTX
 - SXM: Server PCI Express Module (服务PCIe模组)
-- UM: Unified Memory (统一内存)
+- UM: Unified Memory (统一内存) @UVM
+- UVM: Unified Virtual Memory (统一虚拟内存 nvidia-uvm) @UM
 - VPU: Vector Processing Unit (向量处理单元)
