@@ -41,7 +41,7 @@ XCENA Software Development Kit
 
 The **XCENA Software Development Kit (SDK)** provides libraries and tools for running computation on XCENA devices. **Compute Express Link (CXL)** connects the host to the device’s memory. A device kernel is a function that runs on the device’s **memory execution units (MUs)**. The host application allocates device memory and launches kernels through the **Parallel Xceleration Library (PXL)**.
 
-`Example <https://xcena-dev.github.io/sdk_release/tools/pxcc.html#programming-model>`_:
+`Examples <https://xcena-dev.github.io/sdk_release/tools/pxcc.html#programming-model>`_:
 
 .. code-block:: c
 
@@ -54,6 +54,89 @@ The **XCENA Software Development Kit (SDK)** provides libraries and tools for ru
         a[0] = devUtil(a[0]) + shared(a[0]); // OK
         // a[0] = hostUtil(a[0]);            // ERROR: host-only symbol on the device
     }
+
+A small end-to-end example using all three annotations together:
+
+.. code-block:: c
+
+    #include "mu/mu.hpp"
+
+    // Shared by both sides — plain logic, no mu:: calls.
+    __mu_shared__ int clamp(int v, int lo, int hi)
+    {
+        return v < lo ? lo : (v > hi ? hi : v);
+    }
+
+    // Device-only helper — may call mu:: APIs.
+    __mu_device__ int taskBase(int size)
+    {
+        return mu::getTaskIdx() * size;
+    }
+
+    // Kernel — the launchable entry point.
+    __pxl_kernel__ void scale(int* arr, int size, int factor)
+    {
+        int base = taskBase(size);
+        for (int i = 0; i < size; i++)
+            arr[base + i] = clamp(arr[base + i] * factor, 0, 1000);
+    }
+
+
+A complete example:
+
+.. code-block:: c
+
+    #include <algorithm>
+    #include <cstdio>
+    #include "mu/mu.hpp"
+    #include "pxl/pxl.hpp"
+
+    // Device kernel — extracted and compiled for the device by pxcc.
+    __pxl_kernel__ void sort_with_ptr(int* arr, int size)
+    {
+        int idx = mu::getTaskIdx();
+        std::sort(arr + idx * size, arr + idx * size + size);
+    }
+
+    int main()
+    {
+        const int testCount = 2048, sortSize = 64;
+        auto* data = pxl::allocateMemory<int>(0, testCount * sortSize);
+        if (!data)
+        {
+            printf("Allocation failed\n");
+            return 1;
+        }
+        for (int i = 0; i < testCount; i++)
+            for (int j = 0; j < sortSize; j++)
+                data[i * sortSize + j] = sortSize - j;
+
+        auto result = pxl::Launcher()
+                          .execute<sort_with_ptr>(data, sortSize)
+                          .tasks(testCount)
+                          .run();
+        if (result.status != pxl::Result::Success)
+        {
+            printf("FAIL: %s\n", result.errorMessage.c_str());
+            pxl::releaseMemory(data);
+            return 1;
+        }
+
+        // Verify every sub-array is sorted in ascending order.
+        bool sorted = true;
+        for (int i = 0; i < testCount && sorted; i++)
+            for (int j = 1; j < sortSize; j++)
+                if (data[i * sortSize + j - 1] > data[i * sortSize + j]) { sorted = false; break; }
+        printf("%s\n", sorted ? "PASS" : "FAIL");
+
+        pxl::releaseMemory(data);
+        return sorted ? 0 : 1;
+    }
+
+.. code-block:: shell
+
+    pxcc++ sort.cpp -o sort   # compile host + device and link in one step
+    sudo ./sort               # CXL device memory access requires elevated privileges
 
 
 XCENA MX1
