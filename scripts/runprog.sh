@@ -262,6 +262,11 @@ if [[ -n "${SUDO_USER}" ]] && [[ ${RECORD_FILE} ]] &&
 	${SUDO} chown ${SUDO_USER}:${SUDO_USER} ${RECORD_FILE}
 fi
 
+# In almalinux 10 container, USER is empty.
+if [[ -z ${USER} ]]; then
+	USER="$(whoami)"
+fi
+
 if [[ ${RECORD_FILE_USER} != ${USER} ]] && [[ ${RECORD_FILE} ]] &&
    [[ -f ${RECORD_FILE} ]]; then
 	${SUDO_MAYBE} chown ${USER} ${RECORD_FILE}
