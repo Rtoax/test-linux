@@ -12,7 +12,9 @@ and this project adheres to
 #### AI
 - codex: install codex with npm;
 #### Breaking Changes
+- riscv: first commit;
 #### Added
+- almalinux10 support riscv64 container;
 - xcena/sdk: test `__pxl_kernel__`;
 - c: `__restrict` since C99;
 - xcena/sdk: add hello.cu;

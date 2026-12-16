@@ -3,9 +3,13 @@ set -e
 
 readonly SCRIPTS_DIR=$(dirname $(realpath $0))
 readonly TEMPLATE_DIR=$(dirname $(realpath $0))/../template
+# Just running non-interactive sudo and container may not have 'sudo'
+if sudo --non-interactive true 2>/dev/null; then
+	readonly SUDO_MAYBE="sudo -E"
+fi
 
 realuser=$USER
-# running with sudo, we should get real user
+# if running with sudo, we should get real user
 if [[ ! -z ${SUDO_USER} ]]; then
 	realuser=${SUDO_USER}
 fi
@@ -15,7 +19,7 @@ else
 	realhome=/home/${realuser}
 fi
 
-readonly PID1_EXE=$(sudo realpath /proc/1/exe)
+readonly PID1_EXE=$(${SUDO_MAYBE} realpath /proc/1/exe)
 
 systemd_install()
 {

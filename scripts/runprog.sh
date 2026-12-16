@@ -21,6 +21,7 @@ declare -a ENVS
 declare verbose=
 declare FORCE=
 declare SUDO=
+# Just running non-interactive sudo and container may not have 'sudo'
 if sudo --non-interactive true 2>/dev/null; then
 	declare SUDO_MAYBE="sudo -E"
 fi

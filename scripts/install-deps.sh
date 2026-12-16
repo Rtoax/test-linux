@@ -578,7 +578,9 @@ enable_auto
 # Install extra software package repo
 case ${OS} in
 centos|rhel|almalinux|rocky)
-	if [[ -z "$(is_os_any_of centos:7)" ]]; then
+	# riscv not support epel
+	if [[ -z "$(is_os_any_of centos:7)" ]] && \
+	   [[ $(uname -m) != riscv64 ]]; then
 		os_install epel-release
 	fi
 	;;

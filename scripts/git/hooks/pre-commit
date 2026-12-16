@@ -10,10 +10,15 @@ set -e
 echo "[git-hooks] pre-commit"
 
 readonly TEST_LINUX_ROOT=$(realpath $(dirname $(realpath $0))/../../../)
-# Match the max prefix of '--amend'
-readonly IS_AMEND=$(ps -ocommand= -p $PPID | grep -e '--am')
-
 source ${TEST_LINUX_ROOT}/scripts/git/hooks/library.sh
+
+# Match the max prefix of '--amend'
+if which ps >/dev/null 2>&1; then
+	readonly IS_AMEND=$(ps -ocommand= -p $PPID | grep -e '--am')
+else
+	echo >&2 "ERROR: not found 'ps' command, install procps-ng first"
+	exit 1
+fi
 
 if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
 	source ${GIT_TOPDIR}/.gitconfig.sh
