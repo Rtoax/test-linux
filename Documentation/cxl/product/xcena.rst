@@ -187,3 +187,4 @@ Links
 - PXL: https://xcena-dev.github.io/pxl/
 - SDK: https://xcena-dev.github.io/sdk_release/
     - PXCC: https://xcena-dev.github.io/sdk_release/tools/pxcc.html
+    - GitHub Download: https://github.com/xcena-dev/public_sdk_release/releases, `xcena_sdk_v1.5.1_el9.tar.xz <https://github.com/xcena-dev/public_sdk_release/releases/download/v1.5.1/xcena_sdk_v1.5.1_el9.tar.xz>`_
