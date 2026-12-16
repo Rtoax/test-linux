@@ -1,0 +1,6 @@
+[epel]
+name=Extra Packages for Enterprise Linux $releasever - $basearch
+baseurl=https://download.example/pub/epel/$releasever/Everything/$basearch/
+enabled=1
+gpgcheck=0
+countme=1

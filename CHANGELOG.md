@@ -13,6 +13,7 @@ and this project adheres to
 - codex: install codex with npm;
 #### Breaking Changes
 #### Added
+- dnf/yum.repos.d: add epel.repo;
 - cuda/samples: add context.cu;
 - qemu: add `sw_64` subdir;
 - cuda: add vcuda subdir;
