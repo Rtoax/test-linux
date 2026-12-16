@@ -7,6 +7,7 @@
 # - HAVE_XCENA_SDK_PXL_H=[y|n]
 #
 # - PXCC=[/usr/local/bin/pxcc]
+# - PXCCXX=[/usr/local/bin/pxcc++]
 #
 # Refs:
 # - https://github.com/xcena-dev/public_sdk_release/releases
@@ -22,6 +23,7 @@ ifneq ($(wildcard /usr/local/include/pxl),)
   XCENA_SDK_ROOT := /usr/local
   XCENA_SDK_PXL_H := ${XCENA_SDK_ROOT}/include/pxl/pxl.hpp
   PXCC := ${XCENA_SDK_ROOT}/bin/pxcc
+  PXCCXX := ${XCENA_SDK_ROOT}/bin/pxcc++
 else
   $(warning Not found xcena sdk)
 endif
@@ -35,6 +37,7 @@ ifdef DEBUG
   $(info XCENA_SDK_PXL_H = ${XCENA_SDK_PXL_H})
   $(info XCENA_SDK_ROOT = ${XCENA_SDK_ROOT})
   $(info PXCC = ${PXCC})
+  $(info PXCCXX = ${PXCCXX})
 endif
 
 endif

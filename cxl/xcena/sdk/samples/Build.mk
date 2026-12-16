@@ -1,1 +1,1 @@
-target-pxcc-y = hello
+target-pxccxx-y = hello
