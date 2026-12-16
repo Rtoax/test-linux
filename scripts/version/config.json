@@ -1,5 +1,5 @@
 {
-	"version": "0.0.35",
+	"version": "0.0.36",
 	"common": {
 		"version": {
 			"length": [ 3 ],
@@ -899,6 +899,11 @@
 			"name": "WayLand",
 			"command": [ "wayland-scanner" ],
 			"keys": [ "wayland" ]
+		},
+		"xcena-sdk": {
+			"name": "XcenaSDK",
+			"command": [ "pxcc", "pxcc++" ],
+			"keys": [ "xcena", "pxcc", "pxl" ]
 		},
 		"xfsprogs": {
 			"name": "xfsprogs",
