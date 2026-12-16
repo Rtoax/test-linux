@@ -1,3 +1,6 @@
+/**
+ * mu.hello.cpp.xcena.o will be compiled
+ */
 #include <cstdio>
 #include "mu/mu.hpp"
 #include "pxl/pxl.hpp"
