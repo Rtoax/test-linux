@@ -15,6 +15,15 @@ readonly os_short_name=$(${THISPATH}/../version/distro.sh short-name)
 readonly README_DOC=$(realpath ${THISPATH}/../../Documentation/distro/linux-reference.rst)
 readonly DISTRO_DOC=$(realpath ${THISPATH}/../../Documentation/distro/${os_short_name}.rst)
 
+readonly VIRT="$(systemd-detect-virt)"
+
+# If in container, linux kernel version comes from host, not relative to
+# container.
+if [[ " podman docker " =~ " ${VIRT} " ]]; then
+	echo >&2 "WARNING: container no need to check linux-reference"
+	exit 0
+fi
+
 if [[ -f ${THISPATH}/../../.gitconfig.sh ]]; then
 	. ${THISPATH}/../../.gitconfig.sh
 fi
