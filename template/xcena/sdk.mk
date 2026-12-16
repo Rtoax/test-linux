@@ -10,7 +10,8 @@
 #
 # Refs:
 # - https://github.com/xcena-dev/public_sdk_release/releases
-# - commit 212ed2031172 ("xcena: add sdk (install.sh on almalinux 9)")
+# - commit new
+#   commit 212ed2031172 ("xcena: add sdk (install.sh on almalinux 9)") deprecated
 #
 ifndef _XCENA_SDK_MK
 _XCENA_SDK_MK = 1
