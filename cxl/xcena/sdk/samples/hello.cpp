@@ -1,5 +1,7 @@
 /**
- * mu.hello.cpp.xcena.o will be compiled
+ * Refs:
+ * - commit 2e7ed221b673 ("xcena/sdk: hello.cpp: compile detail")
+ *   mu.hello.cpp.xcena.o will be compiled
  */
 #include <cstdio>
 #include "mu/mu.hpp"
