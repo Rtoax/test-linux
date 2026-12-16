@@ -204,5 +204,6 @@ include version.mk
 include vim.mk
 include wayland.mk
 include wow.mk
+include xcena/device.mk
 include zstd.mk
 endif

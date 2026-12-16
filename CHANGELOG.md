@@ -43,6 +43,7 @@ and this project adheres to
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- add xcena/device.mk;
 - add libfuse.mk;
 - add poppler.mk;
 - helpers.mk: add `add_helpers_prefix_ldflags()`;
