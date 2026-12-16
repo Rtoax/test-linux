@@ -13,6 +13,7 @@ and this project adheres to
 - codex: install codex with npm;
 #### Breaking Changes
 #### Added
+- cxl: xcena: add sdk subdir;
 - dnf/yum.repos.d: add epel.repo;
 - cuda/samples: add context.cu;
 - qemu: add `sw_64` subdir;
@@ -43,6 +44,7 @@ and this project adheres to
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- add xcena/sdk.mk;
 - add xcena/device.mk;
 - add libfuse.mk;
 - add poppler.mk;

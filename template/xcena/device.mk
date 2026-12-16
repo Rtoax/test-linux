@@ -6,7 +6,6 @@
 # - HAVE_XCENA_DEV=[y|n]
 #
 # Refs:
-# - https://github.com/xcena-dev/public_sdk_release/releases
 # - https://admin.pci-ids.ucw.cz/read/PC/20A6
 #
 ifndef _XCENA_DEVICE_MK
