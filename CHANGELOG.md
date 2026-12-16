@@ -13,6 +13,7 @@ and this project adheres to
 - codex: install codex with npm;
 #### Breaking Changes
 #### Added
+- c: `__restrict` since C99;
 - xcena/sdk: add hello.cu;
 - cxl: xcena: add sdk subdir;
 - dnf/yum.repos.d: add epel.repo;
