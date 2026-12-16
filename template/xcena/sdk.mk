@@ -2,7 +2,11 @@
 # Copyright (C) 2026 Rong Tao. All rights reserved.
 #
 # Output definitions:
+# - XCENA_SDK_ROOT=[/usr/local]
+# - HAVE_XCENA_SDK=[y|n]
 # - HAVE_XCENA_SDK_PXL_H=[y|n]
+#
+# - PXCC=[/usr/local/bin/pxcc]
 #
 # Refs:
 # - https://github.com/xcena-dev/public_sdk_release/releases
@@ -13,8 +17,23 @@ _XCENA_SDK_MK = 1
 
 include define.mk
 
-XCENA_SDK_PXL_H := /usr/local/include/pxl/pxl.hpp
+ifneq ($(wildcard /usr/local/include/pxl),)
+  XCENA_SDK_ROOT := /usr/local
+  XCENA_SDK_PXL_H := ${XCENA_SDK_ROOT}/include/pxl/pxl.hpp
+  PXCC := ${XCENA_SDK_ROOT}/bin/pxcc
+else
+  $(warning Not found xcena sdk)
+endif
 
 $(call check_file_and_def,${XCENA_SDK_PXL_H},HAVE_XCENA_SDK_PXL_H)
+
+HAVE_XCENA_SDK = ${HAVE_XCENA_SDK_PXL_H}
+
+ifdef DEBUG
+  $(info HAVE_XCENA_SDK = ${HAVE_XCENA_SDK})
+  $(info XCENA_SDK_PXL_H = ${XCENA_SDK_PXL_H})
+  $(info XCENA_SDK_ROOT = ${XCENA_SDK_ROOT})
+  $(info PXCC = ${PXCC})
+endif
 
 endif

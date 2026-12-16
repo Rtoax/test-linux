@@ -51,6 +51,7 @@ build-targets += $(target-lscc-y)
 build-targets += $(target-lscc-libso-y)
 build-targets += $(target-go-y)
 build-targets += $(target-java-y)
+build-targets += $(target-pxcc-y)
 
 SFX_MAX_N ?= 10
 # 1 2 3 ...
@@ -152,6 +153,7 @@ $(if $(target-nvcc-y)$(target-nvcc-libso-y)$(target-liba-y), $(eval include targ
 $(if $(target-hipcc-y)$(target-hipcc-libso-y)$(target-liba-y), $(eval include targets/hip.mk))
 $(if $(target-htcc-y)$(target-htcc-libso-y)$(target-liba-y), $(eval include targets/hpcc.mk))
 $(if $(target-lscc-y)$(target-lscc-libso-y)$(target-liba-y), $(eval include targets/luca.mk))
+$(if $(target-pxcc-y), $(eval include targets/xcena.mk))
 $(if $(shell-y), $(eval include targets/shell.mk))
 $(if $(prog-y), $(eval include targets/prog.mk))
 $(if $(make-y), $(eval include targets/make.mk))

@@ -1,3 +1,3 @@
 include xcena/device.mk
 
-subdir-y += sdk
+subdir-${HAVE_XCENA_SDK} += sdk

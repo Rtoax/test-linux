@@ -99,6 +99,10 @@ test_linux_template_check() {
 
 			mk=$(echo ${orig_mk} | sed 's/^template\///g')
 
+			if [[ "${mk} " =~ "targets/" ]]; then
+				continue
+			fi
+
 			# test all makefiles in tests.mk
 			if ! grep -q "^include ${mk}" ${tests_mk}; then
 				fatal "${orig_mk} is not included in ${tests_mk}"
