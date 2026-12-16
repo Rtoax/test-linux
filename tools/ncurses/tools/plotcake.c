@@ -88,7 +88,7 @@ const char argp_prog_doc[] = ANSI_BOLD
 	"   $ seq 1 1 10 | plotcake\n" ANSI_RST "   " ANSI_GRAY
 	"# Draw ten line\n" ANSI_RST ANSI_GREEN
 	"   $ seq -s ' ' 1 1 10 | plotcake\n" ANSI_RST "\n"
-	"# Draw ten line with FIFO\n" ANSI_RST ANSI_GREEN
+	"   " ANSI_GRAY "# Draw ten line with FIFO\n" ANSI_RST ANSI_GREEN
 	"   $ plotcake --fifo a.fifo\n"
 	"   $ seq -s ' ' 1 1 10 | tee a.fifo\n" ANSI_RST "\n"
 	"   " ANSI_GRAY "# Work with tmux\n" ANSI_RST ANSI_GREEN
@@ -96,9 +96,9 @@ const char argp_prog_doc[] = ANSI_BOLD
 	"   $ tmux attach-session -t plotcake\n"
 	"   $ tmux detach-client -s plotcake " ANSI_RST ANSI_GRAY
 	"# Anther terminal\n" ANSI_RST "\n"
-	"# Show logs:\n" ANSI_GREEN "   $ journalctl -t plotcake -f\n" ANSI_RST
-	"\n" ANSI_BOLD "SHORTCUT KEY:\n" ANSI_RST "\n"
-	"\n"
+	"   " ANSI_GRAY "# Show logs:\n" ANSI_RST ANSI_GREEN
+	"   $ journalctl -t plotcake -f\n" ANSI_RST "\n" ANSI_BOLD
+	"SHORTCUT KEY:\n" ANSI_RST "\n"
 	"   " KEY_HELP_h "\n"
 	"   " KEY_HELP_l "\n"
 	"   " KEY_HELP_q "\n"
@@ -112,6 +112,7 @@ const char argp_prog_doc[] = ANSI_BOLD
 	"   " KEY_HELP_DOWN "\n"
 	"   " KEY_HELP_LEFT "\n"
 	"   " KEY_HELP_RIGHT "\n"
+	"\nMore to see plotcake(8)\n"
 #ifdef DEBUG
 	"\n"
 	"\n" ANSI_RED "IN DEBUG MODE" ANSI_RST "\n"
