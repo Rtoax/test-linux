@@ -141,7 +141,7 @@ done:
 # All helpers, only include targets/helpers.mk if helpers.mk was included.
 $(if ${_HELPERS_MK}, $(eval include targets/helpers.mk))
 $(if ${OUTPUT}, $(eval include targets/output.mk))
-include targets/asm.mk
+$(if ${target-as-y}${target-asm-y}${target-asm-std-y}, $(eval include targets/asm.mk))
 include targets/c.mk
 include targets/cpp.mk
 $(if $(target-liba-y), $(eval include targets/liba.mk))
