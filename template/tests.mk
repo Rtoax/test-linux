@@ -16,6 +16,7 @@ include asciidoctor.mk
 include ascii.mk
 include bfd.mk
 include binutils.mk
+include bits/check.mk
 include bits/cpu-cache.mk
 include bits/cpu-feature.mk
 include bits/mk-cache.mk
