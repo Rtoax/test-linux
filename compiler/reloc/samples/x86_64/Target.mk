@@ -7,3 +7,5 @@ endef
 %.reloc:
 	@$(call log_tgt,READELF,$(@))
 	@$(call print_elf_reloc,$(@))
+
+include targets/asm.mk
