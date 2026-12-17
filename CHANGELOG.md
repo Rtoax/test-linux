@@ -14,6 +14,7 @@ and this project adheres to
 #### Breaking Changes
 - riscv: first commit;
 #### Added
+- xcena/sdk: add kernels.cpp;
 - almalinux10 support riscv64 container;
 - xcena/sdk: test `__pxl_kernel__`;
 - c: `__restrict` since C99;
