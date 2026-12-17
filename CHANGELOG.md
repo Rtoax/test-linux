@@ -43,6 +43,7 @@ and this project adheres to
 #### Scripts
 - add compress-empty-lines;
 #### Tools
+- podman: add run subdir;
 - ncurses: add terminfo subdir;
 - add libfuse subdir;
 - poppler/pdftoppm: add pdf2image.sh;

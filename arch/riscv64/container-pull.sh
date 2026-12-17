@@ -1,0 +1,1 @@
+../../tools/podman/pull/riscv64.sh
