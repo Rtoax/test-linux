@@ -17,7 +17,12 @@ int main(void)
 {
 	printf("Hello from CPU.\n");
 
-	pxl::Launcher().execute<kernel_foo>().tasks(2).run();
+	auto result = pxl::Launcher().execute<kernel_foo>().tasks(2).run();
+	if (result.status != pxl::Result::Success) {
+		printf("FAIL: %s\n", result.errorMessage.c_str());
+		return 1;
+	}
 
+	printf("Bye.\n");
 	return 0;
 }
