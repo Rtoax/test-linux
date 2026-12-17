@@ -188,6 +188,7 @@ Links
 - SDK: https://xcena-dev.github.io/sdk_release/
     - PXCC: https://xcena-dev.github.io/sdk_release/tools/pxcc.html
     - GitHub Download: https://github.com/xcena-dev/public_sdk_release/releases, `xcena_sdk_v1.5.1_el9.tar.xz <https://github.com/xcena-dev/public_sdk_release/releases/download/v1.5.1/xcena_sdk_v1.5.1_el9.tar.xz>`_
+    - Xcena Emulator Guide: https://xcena-dev.github.io/sdk_release/emulator_guide.html
     - install sdk on almalinux9:
         - commit 330458358d02 ("xcena: install sdk on almalinux9")
         - deprecated: commit 212ed2031172 ("xcena: add sdk (install.sh on almalinux 9)")

@@ -98,3 +98,4 @@ Links
 - Jonathan Cameron:
         - Qemu: https://gitlab.com/jic23/qemu
         - FM API: https://gitlab.com/jic23/cxl-fmapi-tests
+- Xcena Emulator Guide: https://xcena-dev.github.io/sdk_release/emulator_guide.html
