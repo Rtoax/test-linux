@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0
 #
+# Definitions:
+# - cflags_common=
+# - cflags_debug=
+#
 # Append definitions:
 # - CFLAGS=
 # - CFLAGS_A=

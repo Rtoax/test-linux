@@ -5,11 +5,23 @@
 # - target-pxcc-y
 # - target-pxccxx-y
 #
+# Flags:
+# - CFLAGS_PXCC=
+# - CFLAGS_PXCCXX=
+# - LDFLAGS_PXCC=
+# - LDFLAGS_PXCCXX=
+#
 ifndef _TARGET_XCENA_MK
 _TARGET_XCENA_MK = 1
 
+include cflags.mk
 include bits/targets.mk
 include xcena/sdk.mk
+
+ifdef DEBUG
+  CFLAGS_PXCC += ${cflags_debug}
+  CFLAGS_PXCCXX += ${cflags_debug}
+endif
 
 ${OUTPUT}%.cpp.xcena.o: %.cpp | ${OUTPUT}
 	@$(call log_obj,${PXCCXX},$(@))

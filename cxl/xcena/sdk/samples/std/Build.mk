@@ -1,1 +1,1 @@
-target-pxccxx-y = sort
+target-pxccxx-y += sort

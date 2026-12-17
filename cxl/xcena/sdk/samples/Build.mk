@@ -1,4 +1,4 @@
 subdir-y += std
 
-target-pxccxx-y = hello
-target-pxccxx-y = kernels
+target-pxccxx-y += hello
+target-pxccxx-y += kernels
