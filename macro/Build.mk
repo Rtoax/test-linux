@@ -47,6 +47,7 @@ target-${IS_LOONGARCH64} += __loongarch64
 
 target-cpp-y := __cplusplus __cplusplus-std98
 
+GEN_CC_MACROS_H := y
 prep-y := ${CC}-macros.h
 
 prog-y := likely.sh
