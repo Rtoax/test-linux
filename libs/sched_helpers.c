@@ -183,7 +183,7 @@ int sys_sched_getattr(pid_t pid, struct sched_attr *attr, unsigned int size,
 	return err;
 }
 
-#if !defined(__aarch64__)
+#if !defined(__aarch64__) && !defined(__riscv)
 int sys_fork(void)
 {
 	return syscall(__NR_fork);

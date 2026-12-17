@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0
+# Note: riscv/aarch64/... not support fork/vfork syscall
 include helpers.mk
 
 target-y += fork

@@ -31,7 +31,7 @@ int sys_sched_getattr(pid_t pid, struct sched_attr *attr, unsigned int size,
 int sys_sched_setattr(pid_t pid, const struct sched_attr *attr,
 		      unsigned int flags);
 
-#if !defined(__aarch64__)
+#if !defined(__aarch64__) && !defined(__riscv)
 int sys_fork(void);
 int sys_vfork(void);
 #endif
