@@ -43,6 +43,8 @@ public:
 class Launcher {
 public:
 	Launcher(void);
+	~Launcher();
+
 	bool isValid() const;
 	void initFromArgs(
 		const std::vector<ArgInfo_t> &argList,
@@ -81,6 +83,10 @@ LaunchResult LaunchBuilder::run()
 }
 
 Launcher::Launcher(void)
+{
+}
+
+Launcher::~Launcher()
 {
 }
 
