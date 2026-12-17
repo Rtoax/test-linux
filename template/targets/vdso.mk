@@ -2,10 +2,7 @@
 ifndef _TARGET_VDSO_MK
 _TARGET_VDSO_MK = 1
 
-include vdso.mk
-
-${VDSO_NAME}:
-	@$(call log_tgt,VDSO,$(@))
-	$(call gen_vdso_elf,${@})
+# If your Build.mk include vdso.mk, then, you could use prep-y+=${VDSO_NAME}
+$(eval $(call add_vdso_target,${VDSO_NAME}))
 
 endif

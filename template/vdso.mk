@@ -4,6 +4,7 @@
 # - VDSO_NAME=[linux-vdso.so.1]
 # - VDSO_CFLAGS=
 # - gen_vdso_elf()
+# - add_vdso_target()
 #
 ifndef _VDSO_MK
 _VDSO_MK = 1
@@ -67,6 +68,14 @@ endif
 # $1 - vdso name
 define gen_vdso_elf
 ${Q}$(TOPDIR)/vdso/dump.sh -s -n $1
+endef
+
+# $1 - vdso target name
+# example: $(eval $(call add_vdso_target,${VDSO_NAME}))
+define add_vdso_target
+${1}:
+	@$$(call log_tgt,VDSO,$$(@))
+	$$(call gen_vdso_elf,$${@})
 endef
 
 ifdef DEBUG

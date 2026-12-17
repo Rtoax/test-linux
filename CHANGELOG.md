@@ -52,6 +52,8 @@ and this project adheres to
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- vdso.mk: add `add_vdso_target()`;
+- main.mk: only include targets/main.mk if Build.mk included vdso.mk;
 - add targets/xcena.mk;
 - add xcena/sdk.mk;
 - add xcena/device.mk;

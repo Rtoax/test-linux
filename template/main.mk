@@ -165,7 +165,8 @@ ifeq (${KMOD}, y)
   $(if ${__IN_KMOD__}, $(eval include targets/kmod.mk))
 endif
 $(if $(subdir-y), $(eval include targets/subdir-footer.mk))
-include targets/vdso.mk
+# VDSO_NAME defined in vdso.mk
+$(if ${VDSO_NAME}, $(eval include targets/vdso.mk))
 include targets/compiler.mk
 
 endif
