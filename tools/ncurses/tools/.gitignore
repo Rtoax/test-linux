@@ -4,5 +4,6 @@
 *.o
 *.txt
 !CMakeLists.txt
+!requirements.txt
 /plotcake
 /id-handler-exec
