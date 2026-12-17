@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0
+#
+# Targets:
+# - target-btf-y
+# - target-bpf-y
+#
 ifndef _TARGET_BPF_MK
 _TARGET_BPF_MK = 1
 
@@ -41,12 +46,12 @@ endif
 #    $ llvm-mc -triple bpf -filetype=obj -o $(@) $(<:.c=.S)
 # 2. $ clang -O2 -target bpf -emit-llvm -c $(<) -o $(<:.c=.bc)
 #    $ llc $(<:.c=.bc) -march=bpf -filetype=obj -o $(@)
-${OUTPUT}%.bpf.o: %.bpf.c | ${OUTPUT}
+${OUTPUT}%.bpf.o: %.bpf.c | ${OUTPUT} ${VMLINUX_H}
 	@$(call log_obj,${CLANG} BPF,$(@))
 	${Q}$(CLANG) -MMD -MT $(@) -MF $(@:=.d) -c $(<) -o $(@) ${CFLAGS_BPF} $(CFLAGS_BPF_$(*))
 
 # LLVM IR bitcode, only add -emit-llvm
-${OUTPUT}%.bpf.bc: %.bpf.c | ${OUTPUT}
+${OUTPUT}%.bpf.bc: %.bpf.c | ${OUTPUT} ${VMLINUX_H}
 	@$(call log_obj,${CLANG} BPF,$(@))
 	${Q}$(CLANG) -MMD -MT $(@) -MF $(@:=.d) -emit-llvm -c $(<) -o $(@) ${CFLAGS_BPF} $(CFLAGS_BPF_$(*))
 
@@ -56,7 +61,7 @@ ${OUTPUT}%.bpf.disasm: ${OUTPUT}%.bpf.o | ${OUTPUT}
 	@$(call log_obj,${LLVM_OBJDUMP} BPF DIS,$(@))
 	${Q}${LLVM_OBJDUMP} --disassemble --source $(<) > $(@)
 
-${OUTPUT}%.bpf.s: %.bpf.c | ${OUTPUT}
+${OUTPUT}%.bpf.s: %.bpf.c | ${OUTPUT} ${VMLINUX_H}
 	@$(call log_obj,${CLANG} BPF S,$(@))
 	${Q}$(CLANG) -S $(<) -o $(@) ${CFLAGS_BPF} $(CFLAGS_BPF_$(*))
 

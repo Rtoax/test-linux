@@ -77,8 +77,10 @@ const char argp_prog_doc[] =
 	"USAGE: [-T <200MB>] [i <US>] [-v|--verbose] [-c|--no-clear]\n";
 
 static const struct argp_option opts[] = {
-	{ "rate-threshold", 'T', "RATE_THRESHOLD", 0, "Set Pagefault Rate Threshold(Bps), suffix KB, MB, GB" },
-	{ "sampling-us", 'i', "SAMPLING_US", 0, "Set Sampling interval, default 1s" },
+	{ "rate-threshold", 'T', "RATE_THRESHOLD", 0,
+	  "Set Pagefault Rate Threshold(Bps), suffix KB, MB, GB" },
+	{ "sampling-us", 'i', "SAMPLING_US", 0,
+	  "Set Sampling interval, default 1s" },
 	{ "verbose", 'v', NULL, 1, "Display the detail, for debug maybe" },
 	{ "no-clear", 'c', NULL, 1, "Don't clear the screen" },
 	{},
@@ -328,11 +330,13 @@ void Pagefault(unsigned long nr_pf, struct pf_event_t *pf_ev)
 
 	/* already have this node */
 	if (*old != new) {
-		VERBOSE_LOG_DEBUG("old process %d, pagefault %lu\n", pid, nr_pf);
+		VERBOSE_LOG_DEBUG("old process %d, pagefault %lu\n", pid,
+				  nr_pf);
 		free_info(new);
 		update_info(*old, nr_pf, pf_ev);
 	} else {
-		VERBOSE_LOG_DEBUG("record new process %d, pagefault %lu\n", pid, nr_pf);
+		VERBOSE_LOG_DEBUG("record new process %d, pagefault %lu\n", pid,
+				  nr_pf);
 	}
 
 	INFO_UNLOCK();
@@ -422,7 +426,8 @@ void WalkInfo(void)
 
 	INFO_LOCK();
 	if (arg.print.cnt) {
-		qsort(arg.print.nodes, arg.print.cnt, sizeof(struct info *), info_sample_rate_cmp);
+		qsort(arg.print.nodes, arg.print.cnt, sizeof(struct info *),
+		      info_sample_rate_cmp);
 	}
 
 	printf("-----------------------\n");
@@ -504,7 +509,8 @@ int main(int argc, char *argv[])
 
 	VERBOSE_LOG("Load bpf done.\n");
 
-	rb = ring_buffer__new(bpf_map__fd(skel->maps.ring_buf), handle_event, NULL, NULL);
+	rb = ring_buffer__new(bpf_map__fd(skel->maps.ring_buf), handle_event,
+			      NULL, NULL);
 	if (!rb) {
 		err = -1;
 		fprintf(stderr, "Failed to create ring buffer\n");
