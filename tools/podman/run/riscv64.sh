@@ -2,7 +2,7 @@
 set -e
 
 sudo podman run --rm -ti \
-	-v /home/rongtao/Git/tst-linux:/root/Git/tst-linux \
+	-v /home/rongtao/Git:/root/Git \
 	--name rv64 \
 	--hostname rv64 \
 	--privileged \
