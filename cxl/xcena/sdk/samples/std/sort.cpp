@@ -7,7 +7,12 @@
 #include "mu/mu.hpp"
 #include "pxl/pxl.hpp"
 
-/* Device kernel — extracted and compiled for the device by pxcc. */
+/**
+ * Device kernel — extracted and compiled for the device by pxcc.
+ *
+ * $ llvm-objdump -d --disassemble-symbols=_Z13sort_with_ptrPii .output/mu.sort.cpp.xcena.o
+ * $ llvm-objdump -d .output/mu.sort.cpp.xcena.o
+ */
 __pxl_kernel__ void sort_with_ptr(int *arr, int size)
 {
 	int idx = mu::getTaskIdx();

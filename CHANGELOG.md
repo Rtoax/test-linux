@@ -14,6 +14,7 @@ and this project adheres to
 #### Breaking Changes
 - riscv: first commit;
 #### Added
+- cpp/std: add sort;
 - xcena/sdk: add [sort.cpp](https://xcena-dev.github.io/sdk_release/tools/pxcc.html);
 - xcena/sdk: add kernels.cpp;
 - almalinux10 support riscv64 container;
