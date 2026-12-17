@@ -28,12 +28,8 @@ __pxl_kernel__ void kernel_3(void)
 {
 }
 
-__attribute__((constructor)) void info(void)
-{
-	printf("0x%lx~0x%lx\n", _binary_mubin_start, _binary_mubin_end);
-}
-
 int main(void)
 {
+	printf("0x%lx~0x%lx\n", &_binary_mubin_start, &_binary_mubin_end);
 	return 0;
 }
