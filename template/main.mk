@@ -143,7 +143,7 @@ $(if ${_HELPERS_MK}, $(eval include targets/helpers.mk))
 $(if ${OUTPUT}, $(eval include targets/output.mk))
 $(if ${target-as-y}${target-asm-y}${target-asm-std-y}, $(eval include targets/asm.mk))
 include targets/c.mk
-include targets/cpp.mk
+$(if ${target-cpp-y}, $(eval include targets/cpp.mk))
 $(if $(target-liba-y), $(eval include targets/liba.mk))
 $(if $(target-libso-y)$(target-libso-cpp-y), $(eval include targets/libso.mk))
 $(if $(target-llvm-ll-y), $(eval include targets/llvm.mk))

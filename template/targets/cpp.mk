@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0
+#
+# Targets:
+# - target-cpp-y
+#
 ifndef _TARGET_CPP_MK
 _TARGET_CPP_MK = 1
 

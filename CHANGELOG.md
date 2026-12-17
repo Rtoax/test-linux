@@ -52,6 +52,7 @@ and this project adheres to
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- main.mk: not include targets/cpp.mk by default;
 - main.mk: not include targets/compiler.mk by default, use `GEN_CC_MACROS_H=y`;
 - main.mk: not include targets/asm.mk by default;
 - vdso.mk: add `add_vdso_target()`;
