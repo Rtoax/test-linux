@@ -3,6 +3,11 @@
 #include "pxl/pxl.hpp"
 
 /**
+ * see commit ca37a227fa35 ("xcena: fakeSDK: _binary_mubin_start~_binary_mubin_end")
+ */
+extern unsigned long _binary_mubin_start, _binary_mubin_end;
+
+/**
  * One kernel has serial of elf sections,
  * ref: commit f16309db7099 ("xcena/sdk: one kernel has multi secitons in elf  object")
  *
@@ -21,6 +26,11 @@ __pxl_kernel__ void kernel_2(void)
 
 __pxl_kernel__ void kernel_3(void)
 {
+}
+
+__attribute__((constructor)) void info(void)
+{
+	printf("0x%lx~0x%lx\n", _binary_mubin_start, _binary_mubin_end);
 }
 
 int main(void)
