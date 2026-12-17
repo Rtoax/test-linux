@@ -14,7 +14,7 @@ else
 	--minor)
 		echo "${version}" | tr '.' ' ' | awk '{print $2}'
 		;;
-	* | --version)
+	--version|*)
 		echo ${version}
 		;;
 	esac

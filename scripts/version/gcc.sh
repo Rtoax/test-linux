@@ -19,7 +19,7 @@ else
 	--patchlevel)
 		echo "${version}" | tr '.' ' ' | awk '{print $3}'
 		;;
-	* | --version)
+	--version|*)
 		echo "${version}"
 		;;
 	esac
