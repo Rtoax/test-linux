@@ -3,9 +3,11 @@
 
 namespace pxl
 {
-
 void registerKernelBinary(const void *start, const void *end)
 {
 }
 
+Launcher::Launcher(void)
+{
+}
 }
