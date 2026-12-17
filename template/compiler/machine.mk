@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0
 # Copyright (C) 2026 Rong Tao. All rights reserved.
 #
+# -march=  Machine Architecture
+# -mcpu=   Machine CPU
+# -mtune=
+#
 # Definitions:
 # - CC_SUPPORT_m32=[y]
 # - CC_MACHINE=[x86_64-linux-gnu]
@@ -29,6 +33,10 @@ CC_MACHINE := $(shell ${CC} -dumpmachine)
 ifeq ($(shell uname -m),ppc64le)
   # Note: ‘-m64’ requires a PowerPC64 cpu
   CC_MACHINE_CFLAGS := -mcpu=native -m64
+else ifeq ($(shell uname -m),riscv64)
+  # riscv not support native,
+  # fedora 45 qemu-riscv64 version 11.1.3 is rv64imafdc_zicsr_zifencei
+  CC_MACHINE_CFLAGS := -march=rv64imafdc_zicsr_zifencei
 else
   CC_MACHINE_CFLAGS := -march=native
 endif

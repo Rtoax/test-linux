@@ -1,4 +1,6 @@
 #!/bin/bash
+# refs: 
+# - https://docs.riscv.org/reference/isa/v20250508/unpriv/naming.html
 set -e
 
 readonly GCC=gcc
@@ -13,9 +15,8 @@ ppc64le)
 	CFLAGS+=( -mcpu=native -m64 )
 	;;
 riscv64)
-	# TODO:
-	#CFLAGS+=( -march=zic64b )
-	#CFLAGS+=( -mcpu=sifive-e20 )
+	# fedora 45 qemu-riscv64 version 11.1.3 is rv64imafdc_zicsr_zifencei
+	CFLAGS+=( -march=rv64imafdc_zicsr_zifencei )
 	;;
 *)
 	CFLAGS+=( -march=native )
