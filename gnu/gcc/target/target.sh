@@ -3,12 +3,14 @@ set -e
 
 CC=gcc
 
-march=( $(${CC} --target-help | \
-	awk '/Known valid arguments for -march= option:/{getline; print}') )
-mcpu=( $(${CC} --target-help | \
-	awk '/Known valid arguments for -mcpu= option:/{getline; print}') )
-mtune=( $(${CC} --target-help | \
-	awk '/Known valid arguments for -mtune= option:/{getline; print}') )
+targets() {
+	# like --target-help
+	${CC} --help=target
+}
+
+march=( $(targets | awk '/Known valid arguments for -march= option:/{getline; print}') )
+mcpu=( $(targets | awk '/Known valid arguments for -mcpu= option:/{getline; print}') )
+mtune=( $(targets | awk '/Known valid arguments for -mtune= option:/{getline; print}') )
 
 if [[ ${march} ]]; then
 	echo "-march: ${march[@]}"
