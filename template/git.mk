@@ -74,6 +74,14 @@ ifdef TEST
   ifneq ($(call git_gt,0,0,0), y)
     $(error call git_gt failed)
   endif
+
+  ifeq (${HAVE_GIT},y)
+    include bits/check.mk
+    $(call error_empty,GIT_VERSION)
+    $(call error_empty,GIT_MAJOR)
+    $(call error_empty,GIT_MINOR)
+    $(call error_empty,GIT_PATCHLEVEL)
+  endif
 endif # end of TEST
 
 endif

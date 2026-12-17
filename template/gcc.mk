@@ -78,6 +78,15 @@ ifdef TEST
   ifneq ($(call gcc_gt,17,0,0), n)
     $(error call gcc_gt failed, $(call gcc_gt,17,0,0))
   endif
+
+  ifeq (${HAVE_GCC},y)
+    include bits/check.mk
+    $(call error_empty,GCC_VERSION)
+    $(call error_empty,GCC_MAJOR)
+    $(call error_empty,GCC_MINOR)
+    $(call error_empty,GCC_PATCHLEVEL)
+    $(call error_empty,GCC_MACHINE)
+  endif
 endif # end of TEST
 
 export GCC GXX

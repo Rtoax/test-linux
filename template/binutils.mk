@@ -73,6 +73,13 @@ ifdef TEST
   ifneq ($(call binutils_gt,2,47,0), n)
     $(error call binutils_gt failed, $(call binutils_gt,2,47,0))
   endif
+
+  ifeq (${HAVE_LD_BFD},y)
+    include bits/check.mk
+    $(call error_empty,BINUTILS_VERSION)
+    $(call error_empty,BINUTILS_MAJOR)
+    $(call error_empty,BINUTILS_MINOR)
+  endif
 endif # end of TEST
 
 export BINUTILS_VERSION

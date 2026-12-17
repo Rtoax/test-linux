@@ -65,6 +65,14 @@ ifdef TEST
   ifneq ($(call cmake_gt,5,0,0), n)
     $(error call cmake_gt failed, cmake major is bigger than 5)
   endif
+
+  ifeq (${HAVE_CMAKE},y)
+    include bits/check.mk
+    $(call error_empty,CMAKE_VERSION)
+    $(call error_empty,CMAKE_MAJOR)
+    $(call error_empty,CMAKE_MINOR)
+    $(call error_empty,CMAKE_PATCHLEVEL)
+  endif
 endif
 
 endif
