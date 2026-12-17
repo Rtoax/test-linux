@@ -22,6 +22,7 @@ VDSO_NAME_AARCH64 = ${VDSO_NAME}
 VDSO_NAME_ARM = ${VDSO_NAME}
 VDSO_NAME_X86_64 = ${VDSO_NAME}
 VDSO_NAME_X86_32 = ${VDSO_NAME}
+VDSO_NAME_RISCV = ${VDSO_NAME}
 
 KVDSO64 :=
 
@@ -69,8 +70,9 @@ ${Q}$(TOPDIR)/vdso/dump.sh -s -n $1
 endef
 
 ifdef DEBUG
-  $(info CMDLINE_VDSO=${CMDLINE_VDSO})
-  $(info VDSO_NAME ${VDSO_NAME})
+  $(info CMDLINE_VDSO = ${CMDLINE_VDSO})
+  $(info VDSO_NAME = ${VDSO_NAME})
+  $(info VDSO_CFLAGS = ${VDSO_CFLAGS})
 endif
 
 endif
