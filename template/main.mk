@@ -167,6 +167,6 @@ endif
 $(if $(subdir-y), $(eval include targets/subdir-footer.mk))
 # VDSO_NAME defined in vdso.mk
 $(if ${VDSO_NAME}, $(eval include targets/vdso.mk))
-include targets/compiler.mk
+$(if ${GEN_CC_MACROS_H}, $(eval include targets/compiler.mk))
 
 endif

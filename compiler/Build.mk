@@ -29,4 +29,5 @@ target-y += __VERSION__
 
 prog-y := info.sh
 
+GEN_CC_MACROS_H := y
 prep-y := $(CC)-macros.h
