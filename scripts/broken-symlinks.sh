@@ -28,8 +28,8 @@ bad_way()
 good_way()
 {
 	local broken_symlinks=( $(find ${TEST_LINUX_ROOT_DIR} -xtype l) )
-	echo "Broken-symlink: ${broken_symlinks[@]}"
 	if [[ ${broken_symlinks} ]]; then
+		echo "Broken-symlink: ${broken_symlinks[@]}"
 		return 1
 	fi
 }
