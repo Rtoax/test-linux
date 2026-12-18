@@ -239,6 +239,12 @@
 #define CUevent CUX(event)
 
 /**
+ * CUDA 12
+ * CUresult cuInit(unsigned int Flags);
+ */
+#define cuInit cuX(Init)
+
+/**
  * CUDA 13:
  * CUresult cuGetErrorName(CUresult error, const char **pStr);
  */
