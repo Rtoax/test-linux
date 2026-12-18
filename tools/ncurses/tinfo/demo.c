@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include <curses.h>
 #include <term.h> /* libtinfo header */
+#include <termios.h> /* for raw-ish stdin mode */
 
 int main(void)
 {
@@ -53,6 +54,38 @@ int main(void)
 	} else {
 		printf("cup           : (not available)\n");
 	}
+
+	/* --- counter loop: print count on screen, quit on 'q' --- */
+	struct termios oldt, newt;
+	tcgetattr(STDIN_FILENO, &oldt);
+	newt = oldt;
+	newt.c_lflag &= ~(ICANON | ECHO); /* no line buffering, no echo */
+	newt.c_cc[VMIN] = 0; /* non-blocking read */
+	newt.c_cc[VTIME] = 0;
+	tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+
+	long count = 0;
+	int running = 1;
+	while (running) {
+		if (clear)
+			tputs(clear, 1, putchar);
+		if (cup) {
+			char *pos = tparm(cup, 0, 0);
+			if (pos)
+				tputs(pos, 1, putchar);
+		}
+		printf("count: %ld  (press 'q' to quit)", count++);
+		fflush(stdout);
+
+		char c;
+		if (read(STDIN_FILENO, &c, 1) == 1 && c == 'q')
+			running = 0;
+
+		usleep(200000); /* 0.2s between updates */
+	}
+
+	tcsetattr(STDIN_FILENO, TCSANOW, &oldt); /* restore terminal */
+	/* --- end counter loop --- */
 
 	/* Release terminfo resources. */
 	del_curterm(cur_term);
