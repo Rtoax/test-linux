@@ -22,7 +22,13 @@ int main(void)
 
 	CHECK_CUDA_ERROR_EXIT(cuInit(0));
 	CHECK_CUDA_ERROR_EXIT(cuDeviceGet(&dev, 0));
-	CHECK_CUDA_ERROR_EXIT(cuCtxCreate(&ctx, 0, 0, dev));
+	CHECK_CUDA_ERROR_EXIT(
+#if CUDA_VERSION <= 12040
+		cuCtxCreate(&ctx, 0, dev)
+#else
+		cuCtxCreate(&ctx, 0, 0, dev)
+#endif
+	);
 
 	CHECK_CUDA_ERROR_EXIT(cuModuleLoad(&mod, MODULE_CUBIN));
 	CHECK_CUDA_ERROR_EXIT(cuModuleGetFunction(&func, mod, MODULE_FUNC));
