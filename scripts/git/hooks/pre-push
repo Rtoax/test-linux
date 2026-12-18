@@ -1,11 +1,13 @@
 #!/bin/bash
 set -e
 
+echo "$(uname -n) [git-hooks] pre-push"
+
 readonly remote_name="$1"
 readonly remote_url="$2"
 
 if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
-	source ${GIT_TOPDIR}/.gitconfig.sh
+	source ${GIT_TOPDIR}/.gitconfig.sh pre-push
 fi
 
 echo "${remote_name} ${remote_url}"

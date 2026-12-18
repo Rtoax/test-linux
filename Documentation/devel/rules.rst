@@ -66,6 +66,9 @@ sub-hooks under each directory:
   environment variable can be used. And could use `source GIT_HOOKS_LIBRARY` to
   enable lots of git functions.
 
+Test-linux git hooks will `source` the `.gitconfig.sh` file under the root
+directory of repository, and pass the hooks name as `$1`.
+
 
 Sub-Directories
 ---------------

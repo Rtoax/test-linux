@@ -12,7 +12,7 @@
 kvers=( 6.14.11-300.fc42_cxl.x86_64 )
 kvers+=( 7.2.14-200.fc44.x86_64 )
 if [[ " ${kvers[@]} " =~ " $(uname -r) " ]]; then
-	FLR=1
+	export FLR=1
 fi
 
 # scripts/git/hooks/pre-commit

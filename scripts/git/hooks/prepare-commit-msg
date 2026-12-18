@@ -46,7 +46,7 @@ readonly Distro="$(${VERDIR}/distro.sh)"
 source ${MY_DIRECTORY}/library.sh
 
 if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
-	source ${GIT_TOPDIR}/.gitconfig.sh
+	source ${GIT_TOPDIR}/.gitconfig.sh prepare-commit-msg
 fi
 
 # Remove old Env first.

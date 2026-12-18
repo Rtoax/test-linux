@@ -21,7 +21,7 @@ else
 fi
 
 if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
-	source ${GIT_TOPDIR}/.gitconfig.sh
+	source ${GIT_TOPDIR}/.gitconfig.sh pre-commit
 fi
 
 [[ -z ${FC} ]] && FC=${FORCE}
