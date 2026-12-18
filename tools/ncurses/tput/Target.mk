@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0
 log_color_idx := 0
 
+TPUT_COLORS := $(shell seq 0 1 $(shell tput colors))
+
 define _next_color
 $(eval log_color_idx := $(shell expr $(log_color_idx) + 1))
 $(word $(log_color_idx), $(TPUT_COLORS))

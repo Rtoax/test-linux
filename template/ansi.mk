@@ -9,13 +9,9 @@ _ANSI_MK = 1
 
 ANSI_BLACK := \033[30m
 ANSI_RED := \033[31m
-TPUT_RED := $(shell tput setaf 1 2>/dev/null)
 ANSI_GREEN := \033[32m
-TPUT_GREEN := $(shell tput setaf 2 2>/dev/null)
 ANSI_YELLOW := \033[33m
-TPUT_YELLOW := $(shell tput setaf 3 2>/dev/null)
 ANSI_BLUE := \033[34m
-TPUT_BLUE := $(shell tput setaf 6 2>/dev/null)
 ANSI_PURPLE := \033[35m
 ANSI_CYAN := \033[36m
 ANSI_DARK_WHITE := \033[37m
@@ -31,20 +27,13 @@ ANSI_UNDL := \033[4m
 ANSI_REVE := \033[7m
 
 ANSI_RST := \033[m
-TPUT_RST := $(shell tput sgr0 2>/dev/null)
-
-TPUT_COLORS := $(shell seq 0 1 $(shell tput colors))
 
 ifdef ANSI_NONE
   ANSI_BLACK :=
   ANSI_RED :=
-  TPUT_RED :=
   ANSI_GREEN :=
-  TPUT_GREEN :=
   ANSI_YELLOW :=
-  TPUT_YELLOW :=
   ANSI_BLUE :=
-  TPUT_BLUE :=
   ANSI_PURPLE :=
   ANSI_CYAN :=
   ANSI_DARK_WHITE :=
@@ -56,8 +45,6 @@ ifdef ANSI_NONE
   ANSI_UNDL :=
   ANSI_REVE :=
   ANSI_RST :=
-  TPUT_RST :=
-  TPUT_COLORS :=
 endif
 
 BB := ${ANSI_BLACK}${ANSI_BOLD}
