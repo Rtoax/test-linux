@@ -43,6 +43,7 @@ and this project adheres to
 #### Removed
 #### Security
 #### Scripts
+- libos.sh: move distro.sh code into libso.sh, naming `get_distro_name()`;
 - add scripts/updates/upgrade-vms.sh;
 - add libgit.sh;
 - add compress-empty-lines;
