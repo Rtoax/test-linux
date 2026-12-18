@@ -7,6 +7,7 @@ Linux Kernel Versions
 Debian 13
 ~~~~~~~~~
 
+- 6.12.122+deb13-amd64
 - 6.12.121+deb13-amd64
 - 6.12.117+deb13-amd64
 - 6.12.116+deb13-amd64
