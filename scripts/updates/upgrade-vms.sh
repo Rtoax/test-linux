@@ -6,3 +6,4 @@ vm_exec() {
 }
 
 vm_exec sudo dnf up -y
+vm_exec sudo reboot

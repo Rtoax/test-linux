@@ -6,7 +6,7 @@ Distrobutions Linux Kernel
 
 * 7.3.8 (fedora45)
 * 7.3.7 (fedora45)
-* 7.3.6 (fedora45)
+* 7.3.6 (fedora43,fedora45)
 * 7.3.4 (fedora43,fedora45)
 * 7.3.3 (fedora45)
 * 7.2.15 (fedora44,fedora45)
