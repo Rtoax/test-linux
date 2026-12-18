@@ -2,11 +2,11 @@
 # FORCE=1
 # VERBOSE=1
 
-# clang-format.sh
+# scripts/clang-format.sh
 # VCF=1
 # FCF=1
 
-# docs/linux-reference.sh
+# scripts/docs/linux-reference.sh
 # VLR=1
 # FLR=1
 kvers=( 6.14.11-300.fc42_cxl.x86_64 )
@@ -15,7 +15,7 @@ if [[ " ${kvers[@]} " =~ " $(uname -r) " ]]; then
 	FLR=1
 fi
 
-# git/hooks pre-commit
+# scripts/git/hooks/pre-commit
 # VC=1
 # FC=1
 # NM=100
@@ -23,7 +23,17 @@ fi
 # ND=100
 # NR=100
 
-# git/hooks prepare-commit-msg
+# scripts/git/hooks/prepare-commit-msg
 # AV=1
 # VCM=1
 # FCM=1
+
+# Documentation/PRE_COMMIT
+# DF=1
+
+# template/PRE_COMMIT
+# TF=1
+
+# tools/ncurses/tools/PRE_COMMIT
+# PCV=1
+# PCF=1
