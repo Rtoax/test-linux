@@ -18,6 +18,7 @@ prog-y += libcpu_examples.sh
 prog-y += libcxl_examples.sh
 prog-y += liberrno_examples.sh
 prog-y += libfile_examples.sh
+prog-y += libgit_examples.sh
 prog-y += libnbd_examples.sh
 prog-y += libnet_examples.sh
 prog-y += libos_examples.sh
