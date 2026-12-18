@@ -15,8 +15,11 @@ _MUSL_LIBC_MK = 1
 musl-libc-cflags :=
 
 # Since the vast majority of Linux distributions are GNU-based, the check for
-# GNU has been placed within Musl libc.
-ifeq ($(shell ldd --version 2>&1 | grep -ow musl | head -1),musl)
+# GNU has been placed within Musl libc. And let's check GNU Libc first.
+ifneq ($(shell ldd --version 2>&1 | grep -ow -e GNU -e GLIBC | head -1),)
+  export USE_MUSL_LIBC := n
+  export USE_GNU_LIBC := y
+else ifeq ($(shell ldd --version 2>&1 | grep -ow musl | head -1),musl)
   export USE_MUSL_LIBC := y
   export USE_GNU_LIBC := n
 
@@ -24,9 +27,6 @@ ifeq ($(shell ldd --version 2>&1 | grep -ow musl | head -1),musl)
   # TODO: use correct musl libc version
   musl-libc-cflags += -D__MUSL_VERSION_MAJOR__=1
   musl-libc-cflags += -D__MUSL_VERSION_MINOR__=1
-else ifneq ($(shell ldd --version 2>&1 | grep -ow -e GNU -e GLIBC | head -1),)
-  export USE_MUSL_LIBC := n
-  export USE_GNU_LIBC := y
 else
   $(error Neither GNU Libc nor Musl Libc)
 endif
