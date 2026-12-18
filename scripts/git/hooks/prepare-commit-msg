@@ -8,15 +8,15 @@
 # - FORCE/FCM: Force mode of Commit Message
 set -e
 
-echo "$(uname -n) [git-hooks] prepare-commit-msg"
-
 [[ ${VCM} ]] && set -x
 
 [[ -z ${FCM} ]] && FCM=${FORCE}
 
 readonly COMMIT_MSG_FILE=$1
-readonly COMMIT_SOURCE=$2 # commit, merge
+readonly COMMIT_SOURCE=$2 # commit, merge, message
 readonly COMMIT_SHA1=$3 # HEAD, sha1
+
+echo "$(uname -n) [git-hooks] prepare-commit-msg(${COMMIT_MSG_FILE},${COMMIT_SOURCE},${COMMIT_SHA1})"
 
 # Other git repository will call this script directly, thus, we need a git
 # topdir.
@@ -73,8 +73,8 @@ git_last_submitted_files() {
 
 CHANGED_FILES+=( ${UNCOMMITTED_FILES[@]} )
 
-# if git commit --amend
-if [ "$COMMIT_SOURCE" = "commit" ] && [ "$COMMIT_SHA1" = "HEAD" ]; then
+# Handle "git commit --amend"
+if [[ "$COMMIT_SOURCE" == "commit" ]] && [[ "$COMMIT_SHA1" == "HEAD" ]]; then
 	CHANGED_FILES+=( $(git_last_submitted_files) )
 	is_commit_amend=YES
 fi
