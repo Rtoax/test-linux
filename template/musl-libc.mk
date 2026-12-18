@@ -24,7 +24,7 @@ ifeq ($(shell ldd --version 2>&1 | grep -ow musl | head -1),musl)
   # TODO: use correct musl libc version
   musl-libc-cflags += -D__MUSL_VERSION_MAJOR__=1
   musl-libc-cflags += -D__MUSL_VERSION_MINOR__=1
-else ifeq ($(shell ldd --version 2>&1 | grep -ow GNU | head -1),GNU)
+else ifneq ($(shell ldd --version 2>&1 | grep -ow -e GNU -e GLIBC | head -1),)
   export USE_MUSL_LIBC := n
   export USE_GNU_LIBC := y
 else
