@@ -63,7 +63,8 @@ sub-hooks under each directory:
 - `pre-commit`: If a **PRE_COMMIT** file exists in a directory and the commit
   includes changes to that directory, then this **PRE_COMMIT** file will be
   executed during the `git commit` process. Additionally, the `GIT_HOOKS_ROOT`
-  environment variable can be used.
+  environment variable can be used. And could use `source GIT_HOOKS_LIBRARY` to
+  enable lots of git functions.
 
 
 Sub-Directories

@@ -4,7 +4,7 @@
 # Usage: [PCV=1] [PCF=1] PRE_COMMIT
 set -e
 
-echo "[git-hooks] plotcake pre-commit"
+echo "$(uname -n) [git-hooks] pre-commit plotcake"
 
 readonly PLOTCAKE_ROOT=$(realpath $(dirname $(realpath $0)))
 

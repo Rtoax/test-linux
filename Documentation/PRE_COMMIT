@@ -1,0 +1,42 @@
+#!/bin/bash
+# Copyright (C) 2026 Rong Tao. All rights reserved.
+#
+# Usage: [DF=1] PRE_COMMIT
+
+echo "$(uname -n) [git-hooks] pre-commit Documentation"
+
+readonly DOC_ROOT=$(realpath $(dirname $(realpath $0)))
+
+source ${GIT_HOOKS_LIBRARY}
+
+fatal() {
+	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try DF=1 to force commit"
+	if [[ -z ${DF} ]]; then
+		exit 1
+	fi
+}
+
+statistic_file_changes
+
+# Detect documentation changed
+if [[ " ${try_all[@]} " =~ "Documentation" ]]; then
+	# Not found version field is changed.
+	if [[ ! " ${try_modify[@]} " =~ " Documentation/conf.py " ]] ||
+	   [[ "$(git diff --staged ${GIT_TOPDIR}/Documentation/conf.py | \
+			grep -o ^+version)" != "+version" ]]; then
+		fatal "You need to change doc version in Documentation/conf.py"
+	fi
+fi
+
+for f in README.md abbrev.md history.md
+do
+	# no need try_rename[] here.
+	if [[ " ${try_modify[@]} " =~ "${f}" ]] ||
+	   [[ " ${try_add[@]} " =~ "${f}" ]]; then
+		fatal "Don't modify/add ${f}, please move it to Documentation!"
+	fi
+done
+
+if [[ "${try_all[@]}" =~ "abbrev" ]]; then
+	${GIT_TOPDIR}/Documentation/abbrev.sh --check
+fi

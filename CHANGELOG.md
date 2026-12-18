@@ -38,6 +38,7 @@ and this project adheres to
 #### Changed
 #### Deprecated
 #### Documentation
+- add `PRE_COMMIT`;
 #### Fixed
 #### Linux Kernel
 #### Removed
