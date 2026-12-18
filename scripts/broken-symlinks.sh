@@ -5,7 +5,7 @@
 #
 set -e
 
-readonly ROOT_DIRECTORY=$(dirname $(realpath $0)/../)
+readonly TEST_LINUX_ROOT_DIR=$(realpath $(dirname $(realpath $0))/..)
 
 remove_broken_symlinks()
 {
@@ -27,12 +27,11 @@ bad_way()
 
 good_way()
 {
-	local f
 	local broken_symlinks=( $(find ${TEST_LINUX_ROOT_DIR} -xtype l) )
-	for f in ${broken_symlinks[@]}
-	do
-		echo "Broken-symlink: ${f}"
-	done
+	echo "Broken-symlink: ${broken_symlinks[@]}"
+	if [[ ${broken_symlinks} ]]; then
+		return 1
+	fi
 }
 
 good_way
