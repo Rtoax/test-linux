@@ -46,6 +46,7 @@ and this project adheres to
 - add libgit.sh;
 - add compress-empty-lines;
 #### Tools
+- coreutils: add uname subdir;
 - podman: add run subdir;
 - ncurses: add terminfo subdir;
 - add libfuse subdir;

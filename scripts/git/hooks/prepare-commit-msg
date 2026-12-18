@@ -8,7 +8,7 @@
 # - FORCE/FCM: Force mode of Commit Message
 set -e
 
-echo "[git-hooks] prepare-commit-msg"
+echo "$(uname -n) [git-hooks] prepare-commit-msg"
 
 [[ ${VCM} ]] && set -x
 

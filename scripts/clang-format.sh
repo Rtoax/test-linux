@@ -8,7 +8,7 @@
 #
 set -e
 
-echo "[clang-format]"
+echo "$(uname -n) [clang-format]"
 
 [[ -z ${FCF} ]] && FCF=${FORCE}
 [[ ! -z "${VCF}${VERBOSE}" ]] && set -x

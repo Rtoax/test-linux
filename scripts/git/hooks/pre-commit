@@ -7,7 +7,7 @@
 # - FORCE/FC: Force Commit
 set -e
 
-echo "[git-hooks] pre-commit"
+echo "$(uname -n) [git-hooks] pre-commit"
 
 readonly TEST_LINUX_ROOT=$(realpath $(dirname $(realpath $0))/../../../)
 source ${TEST_LINUX_ROOT}/scripts/git/hooks/library.sh
