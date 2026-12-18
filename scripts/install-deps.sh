@@ -872,10 +872,6 @@ pkgs_fs+=( xfsprogs )
 # AI
 pkgs_ai+=( python3-matplotlib )
 pkgs_ai+=( python3-pillow )
-if ! [[ $(is_os_any_of ubuntu:24.04) ]]; then
-	pkgs_ai+=( python3-torch )
-	pkgs_ai+=( python3-torchvision )
-fi
 
 # Storage
 pkgs_storage+=( lvm2 )
@@ -1002,6 +998,9 @@ dnf_add_packages()
 
 	pkgs_bench+=( iperf3 )
 	pkgs_bench+=( rtla )
+
+	pkgs_ai+=( python3-torch )
+	pkgs_ai+=( python3-torchvision )
 
 	pkgs_rdma+=( libibverbs )
 	pkgs_rdma+=( libibverbs-utils )
