@@ -458,6 +458,6 @@ popd >/dev/null
 
 if [[ ${VCM} ]]; then
 	pushd ${GIT_TOPDIR} >/dev/null
-	cat ${COMMIT_MSG_FILE}
+	cat ${COMMIT_MSG_FILE} | nl -b a
 	popd >/dev/null
 fi
