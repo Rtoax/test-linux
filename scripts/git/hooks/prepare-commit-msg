@@ -361,33 +361,29 @@ add_template_version() {
 add_template_version
 
 insert_ln=${signed_off_by_line}
-# Handle 'git commit -m'
-if [[ ${COMMIT_SOURCE} == message ]]; then
-	insert_ln=$((signed_off_by_line - 1))
-fi
 
 # Add lines
 if [[ ${Environments} ]]; then
-	sed -i "$((${insert_ln}+1))i Envs: ${Environments}" ${COMMIT_MSG_FILE} || {
+	sed -i "${insert_ln}a\Envs: ${Environments}" ${COMMIT_MSG_FILE} || {
 		fatal "Failed handle Envs: ${Environments}"
 	}
 fi
 if [[ ${KernelModules} ]]; then
-	sed -i "$((${insert_ln}+1))i Kmods: ${KernelModules}" ${COMMIT_MSG_FILE} || {
+	sed -i "${insert_ln}a\Kmods: ${KernelModules}" ${COMMIT_MSG_FILE} || {
 		fatal "Failed handle Kmods: ${KernelModules}"
 	}
 fi
 if [[ ${Versions} ]]; then
-	sed -i "$((${insert_ln}+1))i Vers: ${Versions}" ${COMMIT_MSG_FILE} || {
+	sed -i "${insert_ln}a\Vers: ${Versions}" ${COMMIT_MSG_FILE} || {
 		fatal "Failed handle Vers: ${Versions}"
 	}
 fi
 
-sed -i "$((${insert_ln}+1))i Linux: ${Linux}" ${COMMIT_MSG_FILE} || {
+sed -i "${insert_ln}a\Linux: ${Linux}" ${COMMIT_MSG_FILE} || {
 	fatal "Failed handle Linux: ${Linux}"
 }
 
-sed -i "$((${insert_ln}+1))i OS: ${Distro}" ${COMMIT_MSG_FILE} || {
+sed -i "${insert_ln}a\OS: ${Distro}" ${COMMIT_MSG_FILE} || {
 	fatal "Failed handle OS: ${Distro}"
 }
 
