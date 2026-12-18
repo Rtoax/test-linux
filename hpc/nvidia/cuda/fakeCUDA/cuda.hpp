@@ -11,7 +11,9 @@ extern "C" {
 
 CUresult cuInit(unsigned int Flags);
 
+#ifndef cuGetErrorName
 CUresult cuGetErrorName(CUresult error, const char **pStr);
+#endif
 
 CUresult cuDeviceGet(CUdevice *device, int ordinal);
 

@@ -33,6 +33,7 @@ CUresult cuDeviceComputeCapability(int *major, int *minor, CUdevice dev)
 	return CUDA_SUCCESS;
 }
 
+#ifndef cuGetErrorName
 CUresult cuGetErrorName(CUresult error, const char **pStr)
 {
 	DEBUG_WARN("GetErrorName: %d\n", error);
@@ -40,3 +41,4 @@ CUresult cuGetErrorName(CUresult error, const char **pStr)
 	*pStr = "Success";
 	return CUDA_SUCCESS;
 }
+#endif
