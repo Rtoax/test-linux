@@ -8,7 +8,10 @@
 # - FORCE/FCM: Force mode of Commit Message
 set -e
 
-[[ ${VCM} ]] && set -x
+if [[ ${VCM} ]]; then
+	set -x
+	export PS4='+${BASH_SOURCE}:${LINENO}:${FUNCNAME[0]}: '
+fi
 
 [[ -z ${FCM} ]] && FCM=${FORCE}
 
@@ -16,7 +19,8 @@ readonly COMMIT_MSG_FILE=$1
 readonly COMMIT_SOURCE=$2 # commit, merge, message
 readonly COMMIT_SHA1=$3 # HEAD, sha1
 
-echo "$(uname -n) [git-hooks] prepare-commit-msg(${COMMIT_MSG_FILE},${COMMIT_SOURCE},${COMMIT_SHA1})"
+echo -n "$(uname -n) [git-hooks] prepare-commit-msg"
+echo -e " [\033[2m${COMMIT_MSG_FILE},${COMMIT_SOURCE},${COMMIT_SHA1}\033[m]"
 
 # Other git repository will call this script directly, thus, we need a git
 # topdir.
@@ -448,3 +452,9 @@ if [[ "${Docs[@]}" ]] && [[ -z ${is_commit_amend} ]]; then
 	}
 fi
 popd >/dev/null
+
+if [[ ${VCM} ]]; then
+	pushd ${GIT_TOPDIR} >/dev/null
+	cat ${COMMIT_MSG_FILE}
+	popd >/dev/null
+fi
