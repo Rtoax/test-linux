@@ -2,6 +2,7 @@
 # Copyright (C) 2026 Rong Tao. All rights reserved.
 #
 # Usage: [DF=1] PRE_COMMIT
+set -e
 
 echo "$(uname -n) [git-hooks] pre-commit Documentation"
 

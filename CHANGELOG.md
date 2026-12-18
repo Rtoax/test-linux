@@ -60,6 +60,7 @@ and this project adheres to
 - plotcake: support "♡" WHITE HEART SUIT;
 - plotcake: add compat.h;
 #### Template
+- add `PRE_COMMIT`;
 - ansi.mk: remove tput variables;
 - add bits/check.mk `error_empty()` function;
 - main.mk: not include targets/cpp.mk by default;

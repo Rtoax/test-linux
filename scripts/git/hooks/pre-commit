@@ -148,8 +148,6 @@ if [[ $((${#try_add[@]} - ${#try_rename2[@]})) -ge ${NA} ]]; then
 fi
 [[ ${#try_rename[@]} -ge ${NR} ]] && hint_changelog "<Rename files: ${try_rename[@]}, try NR=100>"
 
-test_linux_template_check
-
 if [[ "${try_all[@]}" ]]; then
 	for dir in $(dirname ${try_all[@]} | sort -u)
 	do
