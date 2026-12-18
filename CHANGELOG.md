@@ -43,6 +43,7 @@ and this project adheres to
 #### Removed
 #### Security
 #### Scripts
+- add scripts/updates/upgrade-vms.sh;
 - add libgit.sh;
 - add compress-empty-lines;
 #### Tools
