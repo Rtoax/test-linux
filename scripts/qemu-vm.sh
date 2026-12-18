@@ -10,7 +10,7 @@ set -e
 
 readonly PROG=qemu-vm
 readonly ARCH=$(uname -m)
-readonly VERSION="v1.1.67"
+readonly VERSION="v1.1.68"
 readonly QEMU_VM_ROOT=$(dirname $(realpath $0))
 
 declare QEMU QEMU_VERSION QEMU_MAJOR QEMU_MINOR QEMU_PATCH
@@ -714,7 +714,6 @@ list_vm() {
 
 	__get_vm_state() {
 		local state
-		config_prepare_vm_tmpdir ${name}
 
 		if [[ -e ${f_vm_pidfile} ]]; then
 			local pid=$(sudo cat ${f_vm_pidfile})
@@ -737,6 +736,7 @@ list_vm() {
 
 	for name in ${vmnames[@]}
 	do
+		config_prepare_vm_tmpdir ${name}
 		local state="$(__get_vm_state)"
 
 		# Condition same as below 'vmnames' loop
@@ -753,7 +753,7 @@ list_vm() {
 	printf "\033[1;7m"
 	printf "%-4s %-*s %-12s" Id ${max_name_len} Name State
 	if [[ ${list_port} ]]; then
-		printf " %-8s" SSH
+		printf " %-8s" SSH:22
 		printf " %-8s" TELNET
 	fi
 	if [[ ${list_uuid} ]]; then
@@ -777,6 +777,7 @@ list_vm() {
 
 	for name in ${vmnames[@]}
 	do
+		config_prepare_vm_tmpdir ${name}
 		local state="$(__get_vm_state)"
 
 		# Condition same as above 'vmnames' loop
