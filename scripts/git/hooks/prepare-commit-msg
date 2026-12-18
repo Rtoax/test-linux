@@ -19,8 +19,11 @@ readonly COMMIT_MSG_FILE=$1
 readonly COMMIT_SOURCE=$2 # commit, merge, message
 readonly COMMIT_SHA1=$3 # HEAD, sha1
 
-echo -n "$(uname -n) [git-hooks] prepare-commit-msg"
-echo -e " [\033[2m${COMMIT_MSG_FILE},${COMMIT_SOURCE},${COMMIT_SHA1}\033[m]"
+__hint() {
+	echo -n "$(uname -n) [git-hooks] prepare-commit-msg"
+	echo -e " [\033[2m${COMMIT_MSG_FILE},${COMMIT_SOURCE},${COMMIT_SHA1}\033[m]"
+}
+__hint
 
 # Other git repository will call this script directly, thus, we need a git
 # topdir.
