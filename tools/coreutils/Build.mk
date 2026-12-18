@@ -1,5 +1,6 @@
 subdir-y += dd
 subdir-y += mkfifo
+subdir-y += nl
 subdir-y += od
 subdir-y += printf
 subdir-y += split
