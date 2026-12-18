@@ -862,7 +862,11 @@ pkgs_db+=( redis )
 
 # Filesystem
 pkgs_fs+=( attr )
-pkgs_fs+=( fuse )
+if [[ $(is_os_any_of ubuntu:22.04) ]]; then
+	pkgs_fs+=( fuse3 )
+else
+	pkgs_fs+=( fuse )
+fi
 pkgs_fs+=( xfsprogs )
 
 # AI
