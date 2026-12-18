@@ -1,5 +1,5 @@
 {
-	"version": "0.0.36",
+	"version": "0.0.37",
 	"common": {
 		"version": {
 			"length": [ 3 ],
@@ -603,7 +603,7 @@
 					"argument": [ "-V" ]
 				}
 			},
-			"keys": [ "ncurses" ]
+			"keys": [ "ncurses", "tinfo" ]
 		},
 		"neofetch": {
 			"name": "neofetch",
