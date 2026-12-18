@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -ex
 
 vm_exec() {
 	local vm=$1
@@ -19,9 +19,6 @@ vm_start() {
 
 DNF_VMS=(
 	almalinux9
-	cclinux-v5
-	cclinux2108
-	cclinux2209
 	centos-stream10
 	centos-stream9
 	centos7
@@ -47,7 +44,7 @@ APT_VMS=(
 for name in ${DNF_VMS[@]}
 do
 	vm_start ${name}
-	vm_exec ${name} sudo dnf up -y
+	vm_exec ${name} sudo dnf up -y --allowerasing
 	sleep 1
 	vm_exec ${name} sudo poweroff
 done
