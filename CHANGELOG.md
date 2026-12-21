@@ -10,6 +10,23 @@ and this project adheres to
 ## Unreleased
 
 #### AI
+#### Breaking Changes
+#### Added
+#### Changed
+#### Deprecated
+#### Documentation
+#### Fixed
+#### Linux Kernel
+#### Removed
+#### Security
+#### Scripts
+#### Tools
+#### Template
+
+
+## [v2.4.18] Wine 2026-12-21
+
+#### AI
 - codex: install codex with npm;
 #### Breaking Changes
 - riscv: first commit;
