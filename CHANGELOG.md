@@ -25,6 +25,7 @@ and this project adheres to
 #### Scripts
 #### Tools
 #### Template
+- user.mk: add `CONFIG_USER`;
 - user.mk: define user-cflags and not append CFLAGS;
 - virt.mk: add `virt-cflags`;
 - add virt.mk;

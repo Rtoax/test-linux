@@ -1,3 +1,4 @@
 /arch
-/os
 /musl-libc
+/os
+/user
