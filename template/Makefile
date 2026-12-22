@@ -8,6 +8,7 @@ OUTPUT := .output/
 
 V ?= 1
 TEST ?= 1
+ERROR_ABORT ?= 1
 
 $(if ${mk}, $(eval MK := ${mk}))
 $(if ${skip}, $(eval SKIP := ${skip}))
