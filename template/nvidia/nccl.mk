@@ -15,9 +15,9 @@ _NVIDIA_NCCL_MK = 1
 include define.mk
 include nvidia/cuda.mk
 
-$(call check_file_and_def,/usr/include/nccl.h,HAVE_NCCL)
+$(call export_if_file_exists,/usr/include/nccl.h,HAVE_NCCL)
 ifndef (${HAVE_NCCL},y)
-  $(call check_file_and_def,${CUDA_ROOT}/include/nccl.h,HAVE_NCCL)
+  $(call export_if_file_exists,${CUDA_ROOT}/include/nccl.h,HAVE_NCCL)
 endif
 
 $(if ${HAVE_NCCL}, $(eval nccl-cflags += -DHAVE_NCCL=1))

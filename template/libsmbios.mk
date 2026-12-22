@@ -12,7 +12,7 @@ include library.mk
 include define.mk
 
 export HAVE_LIBSMBIOS := $(call have_library,libsmbios_c.so)
-$(call check_file_and_def, /usr/include/smbios_c, HAVE_LIBSMBIOS_H)
+$(call export_if_file_exists, /usr/include/smbios_c, HAVE_LIBSMBIOS_H)
 $(call detect_cmd,smbios-sys-info)
 $(call detect_cmd,smbios-sys-info-lite)
 

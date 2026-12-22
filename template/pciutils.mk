@@ -26,10 +26,10 @@ else
   export HAVE_PCIUTILS := y
   ifneq ($(wildcard /usr/include/pci/pci.h),)
     # Fedora
-    $(call check_file_and_def,/usr/include/pci/pci.h,HAVE_PCIUTILS_HDR)
+    $(call export_if_file_exists,/usr/include/pci/pci.h,HAVE_PCIUTILS_HDR)
   else ifneq ($(wildcard /usr/include/${CPU_ARCH}-linux-gnu/pci/pci.h),)
     # Ubuntu
-    $(call check_file_and_def,/usr/include/${CPU_ARCH}-linux-gnu/pci/pci.h,HAVE_PCIUTILS_HDR)
+    $(call export_if_file_exists,/usr/include/${CPU_ARCH}-linux-gnu/pci/pci.h,HAVE_PCIUTILS_HDR)
   else
     $(warning Not found pciutils devel header)
   endif

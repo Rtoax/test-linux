@@ -8,6 +8,6 @@ _SYSTEMD_UDEV_MK = 1
 
 include define.mk
 
-$(call check_file_and_def,/usr/include/libudev.h,HAVE_SYSTEMD_LIBUDEV_H)
+$(call export_if_file_exists,/usr/include/libudev.h,HAVE_SYSTEMD_LIBUDEV_H)
 
 endif # end of _SYSTEMD_UDEV_MK

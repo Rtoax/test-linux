@@ -30,9 +30,9 @@ LIBXDP_H := /usr/include/xdp/libxdp.h
 XSK_H := /usr/include/xdp/xsk.h
 cflags-libxdp-y :=
 
-$(call check_file_and_def,${LIBXDP_H},HAVE_LIBXDP)
-$(call check_file_and_def,${LIBXDP_H},HAVE_LIBXDP_H)
-$(call check_file_and_def,${XSK_H},HAVE_LIBXDP_XSK_H)
+$(call export_if_file_exists,${LIBXDP_H},HAVE_LIBXDP)
+$(call export_if_file_exists,${LIBXDP_H},HAVE_LIBXDP_H)
+$(call export_if_file_exists,${XSK_H},HAVE_LIBXDP_XSK_H)
 
 ifneq (${HAVE_LIBXDP},)
   cflags-libxdp-y += -DHAVE_LIBXDP=1

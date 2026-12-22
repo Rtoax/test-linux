@@ -10,7 +10,7 @@ _SQLITE_MK = 1
 include shell.mk
 include define.mk
 
-$(call check_file_and_def,/usr/include/sqlite2.h,HAVE_SQLITE2)
-$(call check_file_and_def,/usr/include/sqlite3.h,HAVE_SQLITE3)
+$(call export_if_file_exists,/usr/include/sqlite2.h,HAVE_SQLITE2)
+$(call export_if_file_exists,/usr/include/sqlite3.h,HAVE_SQLITE3)
 
 endif # end of _SQLITE_MK

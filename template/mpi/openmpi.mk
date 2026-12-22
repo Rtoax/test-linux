@@ -26,7 +26,7 @@ else
   OPENMPI_MPICC := __nonsense__
 endif
 
-$(call check_file_and_def,${OPENMPI_MPICC},HAVE_OPENMPI)
+$(call export_if_file_exists,${OPENMPI_MPICC},HAVE_OPENMPI)
 
 ifdef DEBUG
   $(info HAVE_OPENMPI = ${HAVE_OPENMPI})

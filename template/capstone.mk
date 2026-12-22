@@ -10,6 +10,6 @@ include define.mk
 
 CAPSTONE_HDR := /usr/include/capstone/capstone.h
 
-$(call check_file_and_def,${CAPSTONE_HDR},HAVE_CAPSTONE)
+$(call export_if_file_exists,${CAPSTONE_HDR},HAVE_CAPSTONE)
 
 endif # end of _CAPSTONE_MK

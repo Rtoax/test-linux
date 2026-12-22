@@ -37,10 +37,10 @@ endef
 
 HAVE_HIP := y
 
-$(call check_file_and_def,/usr/include/rccl/rccl.h,HAVE_RCCL)
-$(call check_file_and_def,/usr/include/hipsolver/hipsolver.h,HAVE_HIPSOLVER)
-$(call check_file_and_def,/usr/include/hipblaslt/hipblaslt.h,HAVE_HIPBLASLT)
-$(call check_file_and_def,/usr/include/hip/hip_fp8.h,HAVE_HIP_FP8)
+$(call export_if_file_exists,/usr/include/rccl/rccl.h,HAVE_RCCL)
+$(call export_if_file_exists,/usr/include/hipsolver/hipsolver.h,HAVE_HIPSOLVER)
+$(call export_if_file_exists,/usr/include/hipblaslt/hipblaslt.h,HAVE_HIPBLASLT)
+$(call export_if_file_exists,/usr/include/hip/hip_fp8.h,HAVE_HIP_FP8)
 
 rocm-cflags += -DHAVE_HIP=1
 

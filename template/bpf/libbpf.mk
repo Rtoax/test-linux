@@ -21,7 +21,7 @@ include dir.mk
 include define.mk
 include file.mk
 
-$(call check_file_and_def,/usr/include/bpf/libbpf.h,HAVE_LIBBPF_H)
+$(call export_if_file_exists,/usr/include/bpf/libbpf.h,HAVE_LIBBPF_H)
 
 libbpfversh = ${TOPDIR}/scripts/version/libbpf.sh
 

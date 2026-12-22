@@ -14,7 +14,7 @@ _NCURSES_MK = 1
 include define.mk
 
 $(call detect_cmd,tput,ncurses)
-$(call check_file_and_def,/usr/include/ncurses.h,HAVE_NCURSES_H)
+$(call export_if_file_exists,/usr/include/ncurses.h,HAVE_NCURSES_H)
 
 # Warning: ncursesw must be in front of ncurses
 ncurses-cflags += $(shell pkg-config ncursesw ncurses panel --cflags)

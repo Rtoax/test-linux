@@ -16,7 +16,7 @@ else ifneq ($(wildcard /usr/include/postgresql/libpq-fe.h),)
   postgresql-cflags += -I/usr/include/postgresql/
 endif
 
-$(call check_file_and_def,${LIBPQ_FE_H},HAVE_LIBPQ)
+$(call export_if_file_exists,${LIBPQ_FE_H},HAVE_LIBPQ)
 
 export postgresql-cflags
 

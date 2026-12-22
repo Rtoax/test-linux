@@ -11,7 +11,7 @@ include define.mk
 
 READLINE_HDR := /usr/include/readline/readline.h
 
-$(call check_file_and_def,${READLINE_HDR},HAVE_READLINE)
+$(call export_if_file_exists,${READLINE_HDR},HAVE_READLINE)
 
 readline-ldflags := -lreadline -lutil -ltermcap -lhistory
 

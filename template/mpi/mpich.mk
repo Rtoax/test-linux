@@ -26,7 +26,7 @@ else
   MPICH_MPICC := __nonsense__
 endif
 
-$(call check_file_and_def,${MPICH_MPICC},HAVE_MPICH)
+$(call export_if_file_exists,${MPICH_MPICC},HAVE_MPICH)
 
 ifdef DEBUG
   $(info HAVE_MPICH = ${HAVE_MPICH})

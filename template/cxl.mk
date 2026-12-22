@@ -10,7 +10,7 @@ _CXL_MK = 1
 include define.mk
 
 # FIXME: if CONFIG_CXL_BUS=y, /sys/bus/cxl/ is exist.
-$(call check_file_and_def,/sys/bus/cxl/devices,HAVE_CXL_DEVICE)
+$(call export_if_file_exists,/sys/bus/cxl/devices,HAVE_CXL_DEVICE)
 
 ifdef DEBUG
   $(info HAVE_CXL_DEVICE = ${HAVE_CXL_DEVICE})

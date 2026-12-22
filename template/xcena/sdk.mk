@@ -28,7 +28,7 @@ else
   $(warning Not found xcena sdk)
 endif
 
-$(call check_file_and_def,${XCENA_SDK_PXL_H},HAVE_XCENA_SDK_PXL_H)
+$(call export_if_file_exists,${XCENA_SDK_PXL_H},HAVE_XCENA_SDK_PXL_H)
 
 HAVE_XCENA_SDK = ${HAVE_XCENA_SDK_PXL_H}
 

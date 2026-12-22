@@ -14,7 +14,7 @@ $(call detect_cmd,numactl)
 
 LIBUUID_HDR := /usr/include/uuid/uuid.h
 
-$(call check_file_and_def,${LIBUUID_HDR},HAVE_LIBUUID)
+$(call export_if_file_exists,${LIBUUID_HDR},HAVE_LIBUUID)
 
 export HAVE_LIBUUID := y
 

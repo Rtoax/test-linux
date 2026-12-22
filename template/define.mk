@@ -2,7 +2,7 @@
 # Copyright (C) 2025-2026 Rong Tao. All rights reserved.
 #
 # Functions:
-# - check_file_and_def()
+# - export_if_file_exists()
 # - detect_cmd()
 #
 ifndef _DEFINE_MK
@@ -12,7 +12,7 @@ include string.mk
 
 # $1 - file path, like: /usr/include/stdio.h
 # $2 - definition name, like HAVE_STDIO_H=y
-define check_file_and_def
+define export_if_file_exists
 $(if $(wildcard $(1)), \
   $(eval export $(2) = y); \
   $(if $(DEBUG),$(info Found $(1), define $(2)=y));, \
@@ -41,8 +41,8 @@ endef
 
 # Do some checks
 ifdef TEST
-  $(call check_file_and_def,/usr/include/stdio.h,HAVE_STDIO_H)
-  $(call check_file_and_def,/usr/include/nonsence.h,HAVE_NONSENSE_H)
+  $(call export_if_file_exists,/usr/include/stdio.h,HAVE_STDIO_H)
+  $(call export_if_file_exists,/usr/include/nonsence.h,HAVE_NONSENSE_H)
   ifndef HAVE_STDIO_H
     $(error "Not define HAVE_STDIO_H")
   endif

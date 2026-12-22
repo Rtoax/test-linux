@@ -19,7 +19,7 @@ include define.mk
 
 EXT2FS_H := /usr/include/ext2fs/ext2fs.h
 
-$(call check_file_and_def,${EXT2FS_H},HAVE_EXT2FS_H)
+$(call export_if_file_exists,${EXT2FS_H},HAVE_EXT2FS_H)
 $(call detect_cmd,mkfs.ext3)
 $(call detect_cmd,mkfs.ext4)
 

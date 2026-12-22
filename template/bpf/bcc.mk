@@ -21,7 +21,7 @@ ifeq ($(LIBBCC_PATH),)
   export HAVE_BCC := n
 else
 
-  $(call check_file_and_def,${BCC_SYMS_HDR},HAVE_BCC_HDR)
+  $(call export_if_file_exists,${BCC_SYMS_HDR},HAVE_BCC_HDR)
 
   bcc-cflags := -DHAVE_BCC=1
   ifeq (${HAVE_BCC_HDR},y)

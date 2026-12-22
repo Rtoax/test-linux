@@ -10,7 +10,7 @@ _NOTCURSES_MK = 1
 
 include define.mk
 
-$(call check_file_and_def,/usr/include/notcurses/notcurses.h,HAVE_NOTCURSES_H)
+$(call export_if_file_exists,/usr/include/notcurses/notcurses.h,HAVE_NOTCURSES_H)
 $(call detect_cmd,ncplayer)
 
 endif

@@ -48,10 +48,10 @@ ifeq ($(wildcard ${LUCA_LLVM}),)
   $(error Not found ${LUCA_LLVM}, you need to install newest LUCA)
 endif
 
-$(call check_file_and_def,${LUCA_ROOT}/include/lcdnn/lcdnn.h,HAVE_LCDNN)
-$(call check_file_and_def,${LUCA_ROOT}/include/lcfile.h,HAVE_LCFILE)
-$(call check_file_and_def,${LUCA_ROOT}/include/lcpti/lcpti.h,HAVE_LCPTI)
-$(call check_file_and_def,${LUCA_ROOT}/include/lcr/lc_vpu_api.h,HAVE_LSVPU)
+$(call export_if_file_exists,${LUCA_ROOT}/include/lcdnn/lcdnn.h,HAVE_LCDNN)
+$(call export_if_file_exists,${LUCA_ROOT}/include/lcfile.h,HAVE_LCFILE)
+$(call export_if_file_exists,${LUCA_ROOT}/include/lcpti/lcpti.h,HAVE_LCPTI)
+$(call export_if_file_exists,${LUCA_ROOT}/include/lcr/lc_vpu_api.h,HAVE_LSVPU)
 
 export LUCA_ROOT
 export LUCA_LLVM

@@ -25,7 +25,7 @@ else
   KDIR := ${KDIR1}
 endif
 
-$(call check_file_and_def,/usr/include/libkmod.h,HAVE_LIBKMOD)
+$(call export_if_file_exists,/usr/include/libkmod.h,HAVE_LIBKMOD)
 
 ifdef DEBUG
   $(info KDIR = ${KDIR})

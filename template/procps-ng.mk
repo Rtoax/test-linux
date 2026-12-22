@@ -11,6 +11,6 @@ _PROCPS_NG_MK = 1
 include define.mk
 
 $(call detect_cmd,ps)
-$(call check_file_and_def,/usr/include/libproc2,HAVE_PROCPS_NG_DEVEL)
+$(call export_if_file_exists,/usr/include/libproc2,HAVE_PROCPS_NG_DEVEL)
 
 endif # end of _PROCPS_NG_MK

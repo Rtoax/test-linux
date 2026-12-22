@@ -124,14 +124,14 @@ endif
 
 $(eval $(call define_version,cuda,verseed_v2c100010,y,${CUDA_MAJOR},${CUDA_MINOR}))
 
-$(call check_file_and_def,${CUDA_ROOT}/include/cudnn.h,HAVE_CUDNN)
-$(call check_file_and_def,${CUDA_ROOT}/include/cupti.h,HAVE_CUPTI)
-$(call check_file_and_def,${CUDA_ROOT}/include/nvrtc.h,HAVE_NVRTC)
-$(call check_file_and_def,${CUDA_ROOT}/include/cufile.h,HAVE_CUFILE)
+$(call export_if_file_exists,${CUDA_ROOT}/include/cudnn.h,HAVE_CUDNN)
+$(call export_if_file_exists,${CUDA_ROOT}/include/cupti.h,HAVE_CUPTI)
+$(call export_if_file_exists,${CUDA_ROOT}/include/nvrtc.h,HAVE_NVRTC)
+$(call export_if_file_exists,${CUDA_ROOT}/include/cufile.h,HAVE_CUFILE)
 
 # cudnn maybe under /usr/ instead of CUDA_ROOT
 ifneq (${HAVE_CUDNN},y)
-  $(call check_file_and_def,/usr/include/cudnn.h,HAVE_CUDNN)
+  $(call export_if_file_exists,/usr/include/cudnn.h,HAVE_CUDNN)
 endif
 
 $(if ${HAVE_CUDNN}, $(eval cuda-cflags += -DHAVE_CUDNN=1))

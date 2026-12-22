@@ -36,7 +36,7 @@ HPCC_PATCH := $(shell echo ${HPCC_VERSION_RAW} | awk -F '.' '{print $$3}')
 
 export HAVE_HPCC := y
 
-$(call check_file_and_def,${HPCC_ROOT}/include/hcdnn/hcdnn.h,HAVE_HCDNN)
+$(call export_if_file_exists,${HPCC_ROOT}/include/hcdnn/hcdnn.h,HAVE_HCDNN)
 
 export HPCC_ROOT
 export HPCC_LLVM

@@ -27,7 +27,7 @@ else
 # Get numactl version
 NUMACTL_VERSION := $(shell ${TOPDIR}/scripts/version/numactl.sh)
 
-$(call check_file_and_def,${LIBNUMA_HDR},HAVE_LIBNUMA)
+$(call export_if_file_exists,${LIBNUMA_HDR},HAVE_LIBNUMA)
 
 NUMACTL_MAJOR := $(shell echo ${NUMACTL_VERSION} | awk -F '.' '{print $$1}')
 NUMACTL_MINOR := $(shell echo ${NUMACTL_VERSION} | awk -F '.' '{print $$2}')

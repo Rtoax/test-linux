@@ -9,6 +9,6 @@ _UEFI_MK = 1
 
 include define.mk
 
-$(call check_file_and_def,/sys/firmware/efi,UEFI_BOOT)
+$(call export_if_file_exists,/sys/firmware/efi,UEFI_BOOT)
 
 endif

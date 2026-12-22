@@ -10,6 +10,6 @@ include define.mk
 
 LIBAIO_HDR := /usr/include/libaio.h
 
-$(call check_file_and_def,${LIBAIO_HDR},HAVE_LIBAIO)
+$(call export_if_file_exists,${LIBAIO_HDR},HAVE_LIBAIO)
 
 endif # end of _LIBAIO_MK
