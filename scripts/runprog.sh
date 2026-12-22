@@ -15,7 +15,12 @@ readonly TEST_LINUX_ROOT=$(realpath ${WHERE_AM_I}/../)
 readonly prog_name=runprog
 readonly STARTUP_TIMESTAMP="$(date '+%Y/%m/%d %H:%M:%S')"
 declare RECORD_FILE=${TEST_LINUX_ROOT}/runprog.cmd.log
-declare RECORD_FILE_USER=$(stat -c '%U' ${RECORD_FILE})
+declare RECORD_FILE_USER
+if [[ -f ${RECORD_FILE} ]]; then
+	RECORD_FILE_USER=$(stat -c '%U' ${RECORD_FILE})
+else
+	RECORD_FILE_USER=$(whoami)
+fi
 declare LOG_FILE=runprog.log
 declare -a ENVS
 declare verbose=
