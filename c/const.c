@@ -4,8 +4,8 @@
 
 int main(void)
 {
-	const char __unused *s1 = "rongtao";
-	const char __unused *const s2 = "rongtao";
+	const char __unused *s1 = "hello";
+	const char __unused *const s2 = "world";
 
 	s1 = "hello";
 	/* Forbidden */

@@ -29,7 +29,7 @@ int main(void)
 	FUNC_CALL(test_print, 1, 2);
 
 	FUNC_CALL(printf, "hello\n");
-	FUNC_CALL(printf, "hello %s\n", "rongtao");
+	FUNC_CALL(printf, "hello %s\n", "world");
 
 	return 0;
 }

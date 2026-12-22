@@ -31,7 +31,7 @@ void *routine_task(void *arg)
 {
 	struct obstack *pobs = (struct obstack *)arg;
 
-	char *str1 = copystring(pobs, "rongtao");
+	char *str1 = copystring(pobs, "Rong Tao");
 	printf("str1 = %s\n", str1);
 	char *str2 = copystring(pobs, "HelloWorld");
 	printf("str2 = %s\n", str2);

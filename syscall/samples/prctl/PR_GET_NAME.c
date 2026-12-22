@@ -23,7 +23,7 @@ int get_name(char *buffer)
 int main(int argc, char *argv[])
 {
 	int ret;
-	const char *const setname = "rongtao";
+	const char *const setname = "[new name]";
 	char buffer[64];
 
 	ret = prctl(PR_SET_NAME, setname, 0, 0, 0);

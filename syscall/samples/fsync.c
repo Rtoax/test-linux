@@ -19,6 +19,6 @@ void write_journal_entry(char *entry)
 
 int main(void)
 {
-	write_journal_entry("rongtao");
+	write_journal_entry("Message");
 	return 0;
 }

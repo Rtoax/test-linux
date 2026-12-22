@@ -11,7 +11,7 @@ int http_get_response(char *buffer, int size, int rxed, char **msg_in)
 
 int main(void)
 {
-	char *msg = "rongtao";
+	char *msg = "message";
 	char buffer[1024] = "Hello. ";
 
 	http_get_response(buffer, 10, 10, &msg);
