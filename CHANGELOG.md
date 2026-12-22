@@ -25,6 +25,7 @@ and this project adheres to
 #### Scripts
 #### Tools
 #### Template
+- user.mk: define user-cflags and not append CFLAGS;
 - virt.mk: add `virt-cflags`;
 - add virt.mk;
 - define.mk: rename `check_file_and_def()` to `export_if_file_exists()`;

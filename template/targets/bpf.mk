@@ -15,6 +15,7 @@ include bpf/bpftool.mk
 include bpf/gcc.mk
 include bpf/helper.mk
 include cflags.mk
+include user.mk
 
 # CLANG arguments, FIXME: gcc is totally different.
 CFLAGS_BPF += -I.
@@ -26,7 +27,7 @@ CFLAGS_BPF += -mcpu=v3
 # FIXME: vmlinux.h use macro 'restrict'
 # TODO: linux selftests/bpf is -std=gnu11
 CFLAGS_BPF += -std=gnu89 -Drestrict=
-CFLAGS_BPF += -DCONFIG_UID=${CONFIG_UID}
+CFLAGS_BPF += ${user-cflags}
 CFLAGS_BPF += $(bpf-cflags)
 CFLAGS_BPF += ${bpf-helper-cflags}
 CFLAGS_BPF += -Wno-missing-declarations
