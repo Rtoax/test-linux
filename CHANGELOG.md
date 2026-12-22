@@ -12,6 +12,7 @@ and this project adheres to
 #### AI
 #### Breaking Changes
 #### Added
+- readelf: first commit;
 #### Changed
 #### Deprecated
 #### Documentation

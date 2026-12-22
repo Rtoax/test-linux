@@ -7,3 +7,4 @@ subdir-y += bfd
 subdir-y += gprof
 subdir-y += objdump
 subdir-y += opcode
+subdir-y += readelf
