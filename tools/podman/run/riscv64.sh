@@ -9,6 +9,7 @@ if [[ " ${ALL[@]} " =~ " ${NAME} " ]]; then
 	sudo podman exec -ti ${NAME} bash
 else
 	sudo podman run --rm -ti \
+		--tty \
 		-v /home/rongtao/Git:/root/Git \
 		--name ${NAME} \
 		--hostname rv64 \

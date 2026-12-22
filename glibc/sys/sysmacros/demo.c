@@ -79,8 +79,13 @@ int main(void)
 	printf("ChildStatus: pgid   = %d\n", child_status.pgid);
 	printf("ChildStatus: ctty   = %ld\n", child_status.ctty);
 
+	/**
+	 * TODO: major(child_status.ctty)=0 in podman container even pass --tty
+	 * to podman-run.
+	 */
 	if (major(child_status.ctty) != UNIX98_PTY_SLAVE_MAJOR) {
-		printf("Child is not connected to a pseudo-TTY. Unable to steal TTY.\n");
+		printf("Child is not connected to a pseudo-TTY. Unable to steal TTY, %d.\n",
+		       major(child_status.ctty));
 		return EINVAL;
 	}
 
