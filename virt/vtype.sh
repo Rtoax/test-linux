@@ -4,9 +4,15 @@
 # Display virtual type in stdin, empty if running on physical machine.
 #
 # Usage:
-#
 # ./vtype.sh
+#	Host:		[empty]
+#	Container:	podman
+#	VM:		kvm
+#
 # ./vtype.sh cflags
+#	Host:		-D__HOST__=1
+#	Container:	-D__PODMAN__=1 -D__container__=1
+#	VM:		-D__KVM__=1 -D__vm__=1
 #
 # Used by:
 # - template/virt.mk
@@ -40,14 +46,14 @@ done
 case ${display_format} in
 cflags)
 	if [[ -z ${virttype} ]]; then
-		virttype=none
+		virttype=host
 	fi
-	cflags="-DIS_VIRT_$(echo ${virttype} | tr 'a-z-' 'A-Z_')=1"
+	cflags="-D__$(echo ${virttype} | tr 'a-z-' 'A-Z_')__=1"
 	# TODO: add more container type
 	if [[ " podman docker " =~ " ${virttype} " ]]; then
-		cflags+=" -DIS_IN_CONTAINER=1"
+		cflags+=" -D__container__=1"
 	elif [[ " kvm " =~ " ${virttype} " ]]; then
-		cflags+=" -DIS_IN_VM=1"
+		cflags+=" -D__vm__=1"
 	fi
 	echo ${cflags}
 	;;
