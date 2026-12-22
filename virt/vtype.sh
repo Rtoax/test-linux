@@ -7,6 +7,9 @@
 #
 # ./vtype.sh
 # ./vtype.sh cflags
+#
+# Used by:
+# - template/virt.mk
 set -e
 
 declare virttype

@@ -24,6 +24,7 @@ and this project adheres to
 #### Scripts
 #### Tools
 #### Template
+- virt.mk: add `virt-cflags`;
 - add virt.mk;
 - define.mk: rename `check_file_and_def()` to `export_if_file_exists()`;
 - define.mk: rename `find_cmd_and_def()` to `detect_cmd()`;
