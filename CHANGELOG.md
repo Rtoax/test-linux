@@ -12,6 +12,7 @@ and this project adheres to
 #### AI
 #### Breaking Changes
 #### Added
+- `proc_helpers`: add `proc_stat()`;
 - readelf: first commit;
 #### Changed
 - virt: rename virttype.sh to vtype.sh;

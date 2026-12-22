@@ -3,6 +3,7 @@
 #pragma once
 #include <stdbool.h>
 #include <sys/types.h>
+#include <linux/major.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,6 +59,19 @@ struct proc_mountpoint {
 int proc_for_each_mount(void (*callback)(const struct proc_mountpoint *mnt,
 					 void *arg), void *arg);
 
+/* /proc/PID/stat */
+#define TASK_COMM_LENGTH 16
+struct __proc_stat {
+	pid_t pid;
+	char comm[TASK_COMM_LENGTH + 1];
+	char state;
+	pid_t ppid, sid, pgid;
+	dev_t ctty;
+};
+
+int proc_stat(pid_t pid, struct __proc_stat *out);
+
+/* Others */
 pid_t get_pid_from_proc_self(void);
 pid_t get_tid_from_proc_thread_self(void);
 

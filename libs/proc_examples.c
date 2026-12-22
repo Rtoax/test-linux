@@ -144,6 +144,21 @@ skip_call_vdso:
 		printf("tv_sec = %ld\n", tv.tv_sec);
 	}
 
+	/* test /proc/self/stat */
+	{
+		struct __proc_stat child_status;
+
+		proc_stat(getpid(), &child_status);
+
+		printf("ChildStatus: pid    = %d\n", child_status.pid);
+		printf("ChildStatus: comm   = %s\n", child_status.comm);
+		printf("ChildStatus: state  = %d\n", child_status.state);
+		printf("ChildStatus: ppid   = %d\n", child_status.ppid);
+		printf("ChildStatus: sid    = %d\n", child_status.sid);
+		printf("ChildStatus: pgid   = %d\n", child_status.pgid);
+		printf("ChildStatus: ctty   = %ld\n", child_status.ctty);
+	}
+
 	proc_pid_maps_display_2(stdout, "");
 	proc_pid_fds_display(getpid());
 

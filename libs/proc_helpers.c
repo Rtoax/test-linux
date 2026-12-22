@@ -6,6 +6,7 @@
  * system. For example, for the cgroup subsystem, cgroup parsing of
  * /proc/mounts and /proc/<pid>/cgroup will be done in cgroup_helpers.c.
  */
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,6 +18,7 @@
 #include <elf.h>
 #include <sys/mman.h>
 #include <sys/prctl.h>
+#include <sys/stat.h>
 #include "proc_helpers.h"
 
 #ifdef DEBUG
@@ -589,4 +591,52 @@ pid_t get_tid_from_proc_thread_self(void)
 	readlink("/proc/thread-self", target, sizeof(target));
 	sscanf(target, "%d", &tid);
 	return (pid_t)tid;
+}
+
+#define __assert_nonzero(expr)                                  \
+	({                                                      \
+		typeof(expr) __val = expr;                      \
+		if (__val == 0)                                 \
+			__die("Unexpected: %s == 0!\n", #expr); \
+		__val;                                          \
+	})
+
+static void __die(const char *fmt, ...)
+{
+	va_list ap;
+	va_start(ap, fmt);
+	vfprintf(stderr, fmt, ap);
+	va_end(ap);
+	fprintf(stderr, "\n");
+	exit(1);
+}
+
+int proc_stat(pid_t pid, struct __proc_stat *out)
+{
+	char buf[1024], stat_path[128];
+	int n, statfd;
+	unsigned dev;
+
+	snprintf(stat_path, sizeof stat_path, "/proc/%d/stat", pid);
+	statfd = open(stat_path, O_RDONLY);
+
+	lseek(statfd, 0, SEEK_SET);
+	if (read(statfd, buf, sizeof buf) < 0) {
+		close(statfd);
+		return __assert_nonzero(errno);
+	}
+	n = sscanf(buf, "%d (%16[^)]) %c %d %d %d %u", &out->pid, out->comm,
+		   &out->state, &out->ppid, &out->pgid, &out->sid, &dev);
+	if (n == EOF) {
+		close(statfd);
+		return __assert_nonzero(errno);
+	}
+	if (n != 7) {
+		close(statfd);
+		return EINVAL;
+	}
+	out->ctty = dev;
+
+	close(statfd);
+	return 0;
 }

@@ -4,6 +4,7 @@ libproc_helpers.0.1.0 {
 		proc_comm;
 		proc_pid_comm;
 		proc_pid_state;
+		proc_stat;
 		proc_state;
 		proc_maps_exec_base_addr;
 		proc_maps_exec_text_addr;
