@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
 		err(EXIT_FAILURE, "open");
 
 	for (;;) {
-#if defined(__aarch64__) || defined(__loongarch64)
+#if defined(__aarch64__) || defined(__loongarch64) || defined(__riscv)
 		nread = syscall(SYS_getdents64, fd, buf, BUF_SIZE);
 #else
 		nread = syscall(SYS_getdents, fd, buf, BUF_SIZE);
