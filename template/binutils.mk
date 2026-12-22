@@ -21,7 +21,7 @@ include version.mk
 
 binutils-cflags :=
 
-$(call find_cmd_and_def,ld.bfd)
+$(call detect_cmd,ld.bfd)
 
 ifeq ($(LD_BFD),)
   $(warning "Not found linker ld.bfd, install binutils first")

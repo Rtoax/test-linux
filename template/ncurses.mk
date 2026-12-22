@@ -13,7 +13,7 @@ _NCURSES_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,tput,ncurses)
+$(call detect_cmd,tput,ncurses)
 $(call check_file_and_def,/usr/include/ncurses.h,HAVE_NCURSES_H)
 
 # Warning: ncursesw must be in front of ncurses

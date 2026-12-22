@@ -15,7 +15,7 @@ include dir.mk
 include shell.mk
 include define.mk
 
-$(call find_cmd_and_def,numactl)
+$(call detect_cmd,numactl)
 
 LIBNUMA_HDR := /usr/include/numa.h
 LIBNUMAIF_HDR := /usr/include/numaif.h

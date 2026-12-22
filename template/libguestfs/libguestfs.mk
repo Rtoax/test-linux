@@ -15,8 +15,8 @@ _LIBGUESTFS_LIBGUESTFS_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,guestfish)
-$(call find_cmd_and_def,guestmount)
-$(call find_cmd_and_def,guestunmount)
+$(call detect_cmd,guestfish)
+$(call detect_cmd,guestmount)
+$(call detect_cmd,guestunmount)
 
 endif # end of _LIBGUESTFS_LIBGUESTFS_MK

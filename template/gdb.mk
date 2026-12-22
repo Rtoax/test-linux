@@ -14,7 +14,7 @@ _GDB_MK = 1
 include define.mk
 include version.mk
 
-$(call find_cmd_and_def,gdb)
+$(call detect_cmd,gdb)
 
 ifeq (${HAVE_GDB},y)
 

@@ -11,7 +11,7 @@ _LIBVIRT_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,virsh)
+$(call detect_cmd,virsh)
 
 ifeq ($(VIRSH),)
   $(warning "Not found libvirt, skipping")

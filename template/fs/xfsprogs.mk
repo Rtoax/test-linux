@@ -9,7 +9,7 @@ _FS_XFSPROGS_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,mkfs.xfs)
+$(call detect_cmd,mkfs.xfs)
 
 ifneq (${HAVE_MKFS_XFS},y)
   $(warning Not found mkfs.xfs, please install 'xfsprogs' first)

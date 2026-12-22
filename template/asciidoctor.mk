@@ -11,6 +11,6 @@ _ASCIIDOCTOR_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,asciidoctor)
+$(call detect_cmd,asciidoctor)
 
 endif # end of _ASCIIDOCTOR_MK

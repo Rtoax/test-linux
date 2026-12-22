@@ -13,7 +13,7 @@ _BPF_BPFTOOL_MK = 1
 include dir.mk
 include define.mk
 
-$(call find_cmd_and_def,bpftool)
+$(call detect_cmd,bpftool)
 
 ifeq ($(HAVE_BPFTOOL),n)
   $(warning "Not found bpftool, please install it first")

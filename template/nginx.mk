@@ -9,6 +9,6 @@ _NGINX_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,nginx)
+$(call detect_cmd,nginx)
 
 endif # end of _NGINX_MK

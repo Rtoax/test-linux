@@ -20,9 +20,9 @@ _CLANG_MK = 1
 include shell.mk
 include define.mk
 
-$(call find_cmd_and_def,clang)
-$(call find_cmd_and_def,clang++,clangxx)
-$(call find_cmd_and_def,clang-offload-bundler)
+$(call detect_cmd,clang)
+$(call detect_cmd,clang++,clangxx)
+$(call detect_cmd,clang-offload-bundler)
 
 CC ?= ${CLANG}
 CXX ?= ${CLANGXX}

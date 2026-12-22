@@ -10,6 +10,6 @@ _IPROUTE_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,ss)
+$(call detect_cmd,ss)
 
 endif # end of _IPROUTE_MK

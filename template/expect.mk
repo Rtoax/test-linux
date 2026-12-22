@@ -9,6 +9,6 @@ _EXPECT_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,expect)
+$(call detect_cmd,expect)
 
 endif # end of _EXPECT_MK

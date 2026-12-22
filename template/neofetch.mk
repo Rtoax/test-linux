@@ -9,6 +9,6 @@ _NEOFETCH_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,neofetch)
+$(call detect_cmd,neofetch)
 
 endif # end of _NEOFETCH_MK

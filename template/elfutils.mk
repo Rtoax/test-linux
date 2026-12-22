@@ -9,6 +9,6 @@ _ELFUTILS_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,eu-readelf)
+$(call detect_cmd,eu-readelf)
 
 endif # end of _ELFUTILS_MK

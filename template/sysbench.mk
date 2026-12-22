@@ -9,6 +9,6 @@ _SYSBENCH_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,sysbench)
+$(call detect_cmd,sysbench)
 
 endif # end of _SYSBENCH_MK

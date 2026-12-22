@@ -12,7 +12,7 @@ _VIM_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,vim)
-$(call find_cmd_and_def,xxd)
+$(call detect_cmd,vim)
+$(call detect_cmd,xxd)
 
 endif # end of _VIM_MK

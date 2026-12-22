@@ -10,7 +10,7 @@ _UTIL_LINUX_MK = 1
 include shell.mk
 include define.mk
 
-$(call find_cmd_and_def,numactl)
+$(call detect_cmd,numactl)
 
 LIBUUID_HDR := /usr/include/uuid/uuid.h
 

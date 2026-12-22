@@ -9,6 +9,6 @@ _APT_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,apt)
+$(call detect_cmd,apt)
 
 endif # end of _APT_MK

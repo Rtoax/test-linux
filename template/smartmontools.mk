@@ -9,7 +9,7 @@ _SMARTCTL_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,smartctl)
+$(call detect_cmd,smartctl)
 
 HAVE_SMARTMONTOOLS := ${HAVE_SMARTCTL}
 

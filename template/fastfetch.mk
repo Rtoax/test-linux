@@ -9,6 +9,6 @@ _FASTFETCH_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,fastfetch)
+$(call detect_cmd,fastfetch)
 
 endif # end of _FASTFETCH_MK

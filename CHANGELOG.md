@@ -23,6 +23,7 @@ and this project adheres to
 #### Scripts
 #### Tools
 #### Template
+- define.mk: rename `find_cmd_and_def()` to `detect_cmd()`;
 
 
 ## [v2.4.18] Wine 2026-12-21

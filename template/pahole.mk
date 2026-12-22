@@ -21,7 +21,7 @@ include define.mk
 include shell.mk
 include version.mk
 
-$(call find_cmd_and_def,pahole)
+$(call detect_cmd,pahole)
 
 ifneq ($(PAHOLE),)
 PAHOLE_VERSION := 0.0

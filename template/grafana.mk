@@ -11,7 +11,7 @@ _GRAFANA_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,grafana)
+$(call detect_cmd,grafana)
 
 # http://localhost:3000
 export GRAFANA_PORT := 3000

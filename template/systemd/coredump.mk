@@ -8,6 +8,6 @@ _SYSTEMD_COREDUMP_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,coredumpctl)
+$(call detect_cmd,coredumpctl)
 
 endif # end of _SYSTEMD_COREDUMP_MK

@@ -9,6 +9,6 @@ _DPKG_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,dpkg)
+$(call detect_cmd,dpkg)
 
 endif # end of _DPKG_MK

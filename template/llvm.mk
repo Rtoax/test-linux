@@ -29,11 +29,11 @@ include shell.mk
 include define.mk
 include clang.mk
 
-$(call find_cmd_and_def,llvm-config)
-$(call find_cmd_and_def,llvm-as)
-$(call find_cmd_and_def,llvm-dis)
-$(call find_cmd_and_def,llvm-objdump)
-$(call find_cmd_and_def,llc)
+$(call detect_cmd,llvm-config)
+$(call detect_cmd,llvm-as)
+$(call detect_cmd,llvm-dis)
+$(call detect_cmd,llvm-objdump)
+$(call detect_cmd,llc)
 
 ifeq (${LLVM_CONFIG},)
   $(warning "Not found llvm, maybe you should install llvm first")

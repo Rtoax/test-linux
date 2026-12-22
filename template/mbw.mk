@@ -11,6 +11,6 @@ _MBW_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,mbw)
+$(call detect_cmd,mbw)
 
 endif # end of _MBW_MK

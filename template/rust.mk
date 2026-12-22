@@ -11,6 +11,6 @@ _RUSTC_MK = 1
 include shell.mk
 include define.mk
 
-$(call find_cmd_and_def,rustc)
+$(call detect_cmd,rustc)
 
 endif # end of _RUSTC_MK

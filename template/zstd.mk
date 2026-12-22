@@ -13,7 +13,7 @@ _ZSTD_MK = 1
 include library.mk
 include define.mk
 
-$(call find_cmd_and_def,zstd)
+$(call detect_cmd,zstd)
 
 HAVE_LIBZSTD := $(call have_library,libzstd.so)
 

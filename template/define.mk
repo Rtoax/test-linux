@@ -3,7 +3,7 @@
 #
 # Functions:
 # - check_file_and_def()
-# - find_cmd_and_def()
+# - detect_cmd()
 #
 ifndef _DEFINE_MK
 _DEFINE_MK = 1
@@ -23,8 +23,8 @@ endef
 # Find command in env and define CMD=[/path/to/cmd] and HAVE_CMD=[y|n]
 # $1: command name, like qemu-nbd
 # $2: alias name, for example, if $1=clang++, $2 could be clangxx
-define ___find_cmd_and_def
-$(if ${DEBUG},$(info find_cmd_and_def,${1},${2}))
+define ___detect_cmd
+$(if ${DEBUG},$(info detect_cmd,${1},${2}))
 $(if ${2},$(eval __Cmd_${1} := $(call underscore_non_alnum,$(call toupper_shell,${2}))))
 $(eval __Cmd_${1} ?= $(call underscore_non_alnum,$(call toupper_shell,${1})))
 $(eval ${__Cmd_${1}} := $(shell which ${1} 2>/dev/null | grep -v ^alias))
@@ -35,8 +35,8 @@ $(if ${${__Cmd_${1}}}, \
 $(if ${DEBUG}, $(info __Cmd_${1} ${__Cmd_${1}} = ${${__Cmd_${1}}}))
 $(if ${DEBUG}, $(info HAVE_${__Cmd_${1}} = ${HAVE_${__Cmd_${1}}}))
 endef
-define find_cmd_and_def
-$(strip $(call ___find_cmd_and_def,${1},${2}))
+define detect_cmd
+$(strip $(call ___detect_cmd,${1},${2}))
 endef
 
 # Do some checks
@@ -50,13 +50,13 @@ ifdef TEST
     $(error "Never found HAVE_NONSENSE_H")
   endif
 
-  $(call find_cmd_and_def,ls)
+  $(call detect_cmd,ls)
   ifneq (${HAVE_LS},y)
-    $(error find_cmd_and_def ls failed)
+    $(error detect_cmd ls failed)
   endif
-  $(call find_cmd_and_def,abc++,abcxx)
+  $(call detect_cmd,abc++,abcxx)
   ifneq (${HAVE_ABCXX},n)
-    $(error find_cmd_and_def abcxx failed, )
+    $(error detect_cmd abcxx failed, )
   endif
 endif # end of TEST
 

@@ -9,6 +9,6 @@ _TMUX_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,tmux)
+$(call detect_cmd,tmux)
 
 endif # end of _TMUX_MK

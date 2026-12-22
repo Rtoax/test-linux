@@ -14,6 +14,6 @@ include define.mk
 FUSE_H := /usr/include/fuse.h
 
 $(call check_file_and_def,${FUSE_H},HAVE_LIBFUSE_H)
-$(call find_cmd_and_def,fusermount)
+$(call detect_cmd,fusermount)
 
 endif # end of _LIBFUSE_MK

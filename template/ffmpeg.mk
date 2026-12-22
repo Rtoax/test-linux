@@ -9,6 +9,6 @@ _FFMPEG_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,ffmpeg)
+$(call detect_cmd,ffmpeg)
 
 endif # end of _FFMPEG_MK

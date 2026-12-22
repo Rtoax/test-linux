@@ -9,6 +9,6 @@ _FLATPAK_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,flatpak)
+$(call detect_cmd,flatpak)
 
 endif # end of _FLATPAK_MK

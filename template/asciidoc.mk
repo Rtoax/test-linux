@@ -11,6 +11,6 @@ _ASCIIDOC_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,asciidoc)
+$(call detect_cmd,asciidoc)
 
 endif # end of _ASCIIDOC_MK

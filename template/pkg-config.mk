@@ -13,7 +13,7 @@ _PKG_CONFIG_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,pkg-config)
+$(call detect_cmd,pkg-config)
 
 ifeq (${HAVE_PKG_CONFIG},y)
   # $1: module, such as: json-c

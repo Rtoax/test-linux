@@ -10,6 +10,6 @@ _LATEXMK_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,latexmk)
+$(call detect_cmd,latexmk)
 
 endif # end of _LATEXMK_MK

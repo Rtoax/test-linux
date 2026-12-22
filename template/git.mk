@@ -23,7 +23,7 @@ include define.mk
 include version.mk
 include file.mk
 
-$(call find_cmd_and_def,git)
+$(call detect_cmd,git)
 
 GIT_LAST_TAG := $(shell ${GIT} describe --tags --abbrev=0)
 

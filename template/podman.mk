@@ -10,6 +10,6 @@ _PODMAN_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,podman)
+$(call detect_cmd,podman)
 
 endif

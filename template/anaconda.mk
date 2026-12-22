@@ -9,6 +9,6 @@ _ANACONDA_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,anaconda)
+$(call detect_cmd,anaconda)
 
 endif # end of _ANACONDA_MK

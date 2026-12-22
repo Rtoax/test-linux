@@ -25,8 +25,8 @@ include define.mk
 include shell.mk
 include version.mk
 
-$(call find_cmd_and_def,gcc)
-$(call find_cmd_and_def,g++,gxx)
+$(call detect_cmd,gcc)
+$(call detect_cmd,g++,gxx)
 
 CC ?= ${GCC}
 CXX ?= ${GXX}

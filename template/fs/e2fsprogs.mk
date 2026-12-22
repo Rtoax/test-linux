@@ -20,8 +20,8 @@ include define.mk
 EXT2FS_H := /usr/include/ext2fs/ext2fs.h
 
 $(call check_file_and_def,${EXT2FS_H},HAVE_EXT2FS_H)
-$(call find_cmd_and_def,mkfs.ext3)
-$(call find_cmd_and_def,mkfs.ext4)
+$(call detect_cmd,mkfs.ext3)
+$(call detect_cmd,mkfs.ext4)
 
 ifneq (${HAVE_MKFS_EXT4},y)
   $(warning Not found mkfs.ext4, please install 'e2fsprogs' first)

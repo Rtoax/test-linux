@@ -12,7 +12,7 @@ _RPM_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,rpm)
-$(call find_cmd_and_def,rpmbuild)
+$(call detect_cmd,rpm)
+$(call detect_cmd,rpmbuild)
 
 endif # end of _RPM_MK

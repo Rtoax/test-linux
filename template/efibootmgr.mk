@@ -10,6 +10,6 @@ _EFIBOOTMGR_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,efibootmgr)
+$(call detect_cmd,efibootmgr)
 
 endif

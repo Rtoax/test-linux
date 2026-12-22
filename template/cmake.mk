@@ -16,7 +16,7 @@ include dir.mk
 include file.mk
 include version.mk
 
-$(call find_cmd_and_def,cmake)
+$(call detect_cmd,cmake)
 
 cmake_mk_cachefile := ${TOPDIR}/template/.cmake.mk.cache
 cmake_mk_origfile := ${TOPDIR}/template/cmake.mk

@@ -9,6 +9,6 @@ _LORAX_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,lorax)
+$(call detect_cmd,lorax)
 
 endif # end of _LORAX_MK

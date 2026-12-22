@@ -9,6 +9,6 @@ _QEMU_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,qemu-nbd)
+$(call detect_cmd,qemu-nbd)
 
 endif

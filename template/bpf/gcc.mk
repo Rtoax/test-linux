@@ -17,9 +17,9 @@ _BPF_GCC_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,bpf-unknown-none-gcc,BPF_GCC)
+$(call detect_cmd,bpf-unknown-none-gcc,BPF_GCC)
 ifneq (${HAVE_BPF_GCC},y)
-  $(call find_cmd_and_def,bpf-gcc,BPF_GCC)
+  $(call detect_cmd,bpf-gcc,BPF_GCC)
 endif
 
 endif

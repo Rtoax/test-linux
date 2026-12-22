@@ -13,7 +13,7 @@ _PROMETHEUS_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,prometheus)
+$(call detect_cmd,prometheus)
 
 # http://localhost:9090
 export PROMETHEUS_PORT := 9090

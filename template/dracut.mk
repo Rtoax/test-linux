@@ -11,7 +11,7 @@ _DRACUT_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,dracut)
+$(call detect_cmd,dracut)
 
 ifneq (${DRACUT},)
 include dir.mk

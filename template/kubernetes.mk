@@ -11,7 +11,7 @@ _K8S_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,kubelet)
+$(call detect_cmd,kubelet)
 
 ifeq ($(wildcard ${KUBELET}),)
   HAVE_K8S := n

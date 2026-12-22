@@ -11,6 +11,6 @@ _LIBGUESTFS_GUESTFS_TOOLS_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,virt-df)
+$(call detect_cmd,virt-df)
 
 endif # end of _LIBGUESTFS_GUESTFS_TOOLS_MK

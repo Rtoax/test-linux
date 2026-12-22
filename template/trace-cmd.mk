@@ -10,7 +10,7 @@ _TRACE_CMD_MK = 1
 include shell.mk
 include define.mk
 
-$(call find_cmd_and_def,trace-cmd)
+$(call detect_cmd,trace-cmd)
 
 ifeq (${TRACE_CMD},)
   $(warning Not found trace-cmd, please install first)

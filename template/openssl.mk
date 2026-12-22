@@ -13,7 +13,7 @@ include define.mk
 include dir.mk
 include file.mk
 
-$(call find_cmd_and_def,openssl)
+$(call detect_cmd,openssl)
 
 openssl_mk_cachefile := ${TOPDIR}/template/.openssl.mk.cache
 openssl_mk_origfile := ${TOPDIR}/template/openssl.mk

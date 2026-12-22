@@ -17,7 +17,7 @@ _NDCTL_MK = 1
 include shell.mk
 include define.mk
 
-$(call find_cmd_and_def,ndctl)
+$(call detect_cmd,ndctl)
 
 ifeq (${NDCTL},)
   $(warning Not found ndctl, please install first)

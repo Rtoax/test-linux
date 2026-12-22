@@ -17,7 +17,7 @@ include dir.mk
 include shell.mk
 include define.mk
 
-$(call find_cmd_and_def,lspci)
+$(call detect_cmd,lspci)
 
 ifeq (${LSPCI},)
   $(warning Not found pciutils, please install first)

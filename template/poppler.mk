@@ -9,6 +9,6 @@ _POPPLER_MK = 1
 
 include define.mk
 
-$(call find_cmd_and_def,pdftoppm)
+$(call detect_cmd,pdftoppm)
 
 endif # end of _POPPLER_MK
