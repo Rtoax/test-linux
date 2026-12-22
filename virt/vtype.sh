@@ -1,7 +1,7 @@
 #!/bin/bash
 # WARNING: This script be called in git/hooks/prepare-commit-msg
 #
-# Display virtual type in stdin, 'none' if running on physical machine.
+# Display virtual type in stdin, empty if running on physical machine.
 set -e
 
 virttype=

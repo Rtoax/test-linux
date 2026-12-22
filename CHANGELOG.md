@@ -14,6 +14,7 @@ and this project adheres to
 #### Added
 - readelf: first commit;
 #### Changed
+- virt: rename virttype.sh to vtype.sh;
 #### Deprecated
 #### Documentation
 #### Fixed

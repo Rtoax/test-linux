@@ -274,7 +274,7 @@ uefi_ver() { add_ver "UEFI Spec $(${VERDIR}/uefi.sh)"; }
 
 arch_env() { add_env "Arch $(uname -m)"; }
 cpu_env() { add_env "CPU: $(${TOPDIR}/cpu/cpuname.sh)"; }
-virt_env() { add_env "$(${TOPDIR}/virt/virttype.sh)"; }
+virt_env() { add_env "$(${TOPDIR}/virt/vtype.sh)"; }
 
 # Check distribution of commit message
 readonly _distro="$(echo ${Distro} | awk '{print $1}' | tr '[:upper:]' '[:lower:]')"
