@@ -203,6 +203,7 @@ include vdso.mk
 include verbose.mk
 include version.mk
 include vim.mk
+include virt.mk
 include wayland.mk
 include wow.mk
 include xcena/device.mk
