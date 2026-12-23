@@ -25,6 +25,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- gettext: add xgettext subdir;
 - procps-ng: add pidof subdir;
 #### Template
 - gnu: add gettext.mk;
