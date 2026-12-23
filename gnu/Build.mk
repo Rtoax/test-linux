@@ -3,6 +3,7 @@ subdir-y := binutils
 subdir-y += findutils
 subdir-y += gcc
 subdir-y += gdb
+subdir-y += gettext
 subdir-y += glibc
 subdir-y += gnupg
 subdir-y += make

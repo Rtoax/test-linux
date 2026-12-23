@@ -12,6 +12,7 @@ and this project adheres to
 #### AI
 #### Breaking Changes
 #### Added
+- gnu: add gettext subdir;
 - `proc_helpers`: add `proc_stat()`;
 - readelf: first commit;
 #### Changed
@@ -26,6 +27,8 @@ and this project adheres to
 #### Tools
 - procps-ng: add pidof subdir;
 #### Template
+- gnu: add gettext.mk;
+- add gnu subdir and move gnu.mk to gnu/logo.mk;
 - user.mk: add `CONFIG_USER`;
 - user.mk: define user-cflags and not append CFLAGS;
 - virt.mk: add `virt-cflags`;

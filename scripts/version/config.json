@@ -1,5 +1,5 @@
 {
-	"version": "0.0.37",
+	"version": "0.0.38",
 	"common": {
 		"version": {
 			"length": [ 3 ],
@@ -263,6 +263,14 @@
 			"name": "GDisk",
 			"command": [ "sgdisk" ],
 			"keys": [ "gpt", "sgdisk" ]
+		},
+		"gettext": {
+			"name": "GNUGettext",
+			"version": {
+				"length": [ 2 ]
+			},
+			"extension": [ "po" ],
+			"keys": [ "gettext" ]
 		},
 		"glibc": {
 			"name": "GLibc",

@@ -83,7 +83,8 @@ include git.mk
 include glibc.mk
 include glib.mk
 include gnome.mk
-include gnu.mk
+include gnu/gettext.mk
+include gnu/logo.mk
 include grafana.mk
 include helpers.mk
 include intel/linux-sgx.mk

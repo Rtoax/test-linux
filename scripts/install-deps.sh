@@ -747,6 +747,7 @@ pkgs_container+=( skopeo )
 pkgs_container+=( systemd-container )
 
 pkgs_docs+=( asciidoc )
+pkgs_docs+=( gettext )
 pkgs_docs+=( latexmk )
 pkgs_docs+=( mkdocs )
 pkgs_docs+=( texlive )

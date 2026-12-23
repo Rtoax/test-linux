@@ -7,3 +7,4 @@ Abbrev
 - GNU: GNU is Not Unix ()
 - Opcode: Operation Code ()
 - PGP: Pretty Good Privacy (相当好的隐私)
+- PO: Portable Object (可移植目标) @gettext

@@ -25,9 +25,23 @@ statistic_file_changes() {
 	try_del=( $(git_file_status ${is_amend} | grep ^D | awk '{print $2}' || true) )
 	try_modify=( $(git_file_status ${is_amend} | grep ^M | awk '{print $2}' || true) )
 	try_rename=( $(git_file_status ${is_amend} | grep ^R | awk '{print $2}' || true) )
-	try_rename2=( $(git_file_status ${is_amend} | grep ^R | awk '{print $4}' || true) )
+	if [[ ${is_amend} ]]; then
+		# see:
+		# $ git show --name-status --pretty=format: -M 60920230f9e89967d36f88e57560b83b5ea30836
+		# ...
+		# R100    tools/static_key/s-keys-master/.gitignore       tools/static_key/s-keys/.gitignore
+		# ...
+		try_rename2=( $(git_file_status ${is_amend} | grep ^R | awk '{print $3}' || true) )
+	else
+		# see:
+		# $ git status --short
+		# R  XXXXX -> YYYYY
+		try_rename2=( $(git_file_status ${is_amend} | grep ^R | awk '{print $4}' || true) )
+	fi
 	if [[ ${#try_rename[@]} -ne ${#try_rename2[@]} ]]; then
 		echo >&2 "ERROR: git list rename files wrong"
+		echo >&2 "       From: '${try_rename[@]}'"
+		echo >&2 "       To:   '${try_rename2[@]}'"
 		git_file_status >&2
 		exit 1
 	fi
