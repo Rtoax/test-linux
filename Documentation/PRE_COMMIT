@@ -1,17 +1,20 @@
 #!/bin/bash
 # Copyright (C) 2026 Rong Tao. All rights reserved.
 #
-# Usage: [DF=1] PRE_COMMIT
+# Usage: [FORCE|DF=1] PRE_COMMIT
+# - FORCE/DF: Enable force mode
 set -e
 
 echo "$(uname -n) [git-hooks] pre-commit Documentation"
+
+[[ -z ${DF} ]] && DF=${FORCE}
 
 readonly DOC_ROOT=$(realpath $(dirname $(realpath $0)))
 
 source ${GIT_HOOKS_LIBRARY}
 
 fatal() {
-	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try DF=1 to force commit"
+	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try FORCE=1|DF=1 to force commit"
 	if [[ -z ${DF} ]]; then
 		exit 1
 	fi

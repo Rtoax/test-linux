@@ -1,10 +1,15 @@
 #!/bin/bash
 # Usage: [FLR/FORCE=1] [VLR=1|VERBOSE=1] ./linux-reference.sh
+# - FORCE/FLR: Enable force mode
+# - VERBOSE/VLR: Enable verbose mode
 set -e
 
 echo "$(uname -n) [linux-reference]"
 
 [[ -z ${FLR} ]] && FLR=${FORCE}
+[[ -z ${VLR} ]] && VLR=${VERBOSE}
+
+[[ ! -z "${VLR}" ]] && set -x
 
 readonly THISPATH=$(dirname $(realpath $0))
 
@@ -30,7 +35,7 @@ fi
 
 force_exit() {
 	if [[ -z ${FLR} ]]; then
-		echo >&2 "ERROR: set FLR=1/FORCE=1 to skip"
+		echo >&2 "ERROR: set env FLR=1/FORCE=1 to skip or VERBOSE=1/VLR=1 for detail"
 		exit 1
 	fi
 }
@@ -46,7 +51,7 @@ if ! grep --quiet "^- $(uname -r)$" ${DISTRO_DOC}; then
 fi
 
 # Show all
-[[ ${VLR}${VERBOSE} ]] && grep -E '^\* [0-9]+\.[0-9]+\.[0-9]+ \([^)]+\)$' ${README_DOC}
+[[ ${VLR} ]] && grep -E '^\* [0-9]+\.[0-9]+\.[0-9]+ \([^)]+\)$' ${README_DOC}
 
 if [[ -z "$(grep -E "^\* ${kver_short} \(.*${os_short}.*\)$" ${README_DOC})" ]]; then
 	oldline=$(grep -E "^\* ${kver_short} \([^)]+\)$" ${README_DOC} || :)

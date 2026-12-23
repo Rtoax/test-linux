@@ -1,17 +1,20 @@
 #!/bin/bash
 # Use to git/hooks pre-commit
 #
-# Usage: [PCV=1] [PCF=1] PRE_COMMIT
+# Usage: [VERBOSE|PCV=1] [FORCE|PCF=1] PRE_COMMIT
 set -e
 
 echo "$(uname -n) [git-hooks] pre-commit plotcake"
+
+[[ -z ${PCV} ]] && PCV=${VERBOSE}
+[[ -z ${PCF} ]] && PCF=${FORCE}
 
 readonly PLOTCAKE_ROOT=$(realpath $(dirname $(realpath $0)))
 
 source ${GIT_HOOKS_LIBRARY}
 
 fatal() {
-	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try PCF=1 to force commit"
+	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try FORCE=1|PCF=1 to force commit"
 	if [[ -z ${PCF} ]]; then
 		exit 1
 	fi

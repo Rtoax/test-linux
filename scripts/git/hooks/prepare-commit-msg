@@ -2,18 +2,19 @@
 # Copyright (C) 2025-2026 Rong Tao. All rights reserved.
 #
 # Usage:
-# $ [AV=1] [VCM=1] [FORCE/FCM=1] git commit ...
+# $ [AV=1] [VERBOSE|VCM=1] [FORCE/FCM=1] git commit ...
 # - AV: Match all versions
-# - VCM: Verbose mode of Commit Message
+# - VERBOSE/VCM: Verbose mode of Commit Message
 # - FORCE/FCM: Force mode of Commit Message
 set -e
+
+[[ -z ${FCM} ]] && FCM=${FORCE}
+[[ -z ${VCM} ]] && VCM=${VERBOSE}
 
 if [[ ${VCM} ]]; then
 	set -x
 	export PS4='+${BASH_SOURCE}:${LINENO}:${FUNCNAME[0]}: '
 fi
-
-[[ -z ${FCM} ]] && FCM=${FORCE}
 
 readonly COMMIT_MSG_FILE=$1
 readonly COMMIT_SOURCE=$2 # commit, merge, message
@@ -107,7 +108,7 @@ Environments=""
 KernelModules=""
 
 fatal() {
-	echo >&2 -e "\033[1;31mFATAL: "${@}", try FCM=1/FORCE=1 or VCM=1\033[m"
+	echo >&2 -e "\033[1;31mFATAL: "${@}", try FCM=1/FORCE=1 or VERBOSE=1/VCM=1\033[m"
 	if [[ -z ${FCM} ]]; then
 		exit 1
 	fi

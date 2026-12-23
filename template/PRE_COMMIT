@@ -2,9 +2,13 @@
 # Copyright (C) 2026 Rong Tao. All rights reserved.
 #
 # Usage: [TF=1] PRE_COMMIT
+# - FORCE|TF: Enalbe force mode
 set -e
 
 echo "$(uname -n) [git-hooks] pre-commit template"
+
+[[ -z ${TF} ]] && TF=${FORCE}
+
 readonly TEMPLATE_ROOT=$(realpath $(dirname $(realpath $0)))
 
 source ${GIT_HOOKS_LIBRARY}
@@ -12,8 +16,8 @@ source ${GIT_HOOKS_LIBRARY}
 readonly tests_mk=${TEMPLATE_ROOT}/tests.mk
 
 fatal() {
-	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try TF=1 to force commit"
-	if [[ -z ${DF} ]]; then
+	echo -e >&2 "\033[31mFATAL: ${@}\033[m, try FORCE=1|TF=1 to force commit"
+	if [[ -z ${TF} ]]; then
 		exit 1
 	fi
 }

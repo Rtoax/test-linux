@@ -4,14 +4,17 @@
 # Check code format with clang-format.
 #
 # Usage: [VCF=1] [FCF|FORCE=1] clang-format.sh
-# - FORCE/FCF: Force mode of Clang-Format
+# - FORCE/FCF: Enable force mode
+# - VERBOSE/VCF: Enable verbose mode
 #
 set -e
 
 echo "$(uname -n) [clang-format]"
 
 [[ -z ${FCF} ]] && FCF=${FORCE}
-[[ ! -z "${VCF}${VERBOSE}" ]] && set -x
+[[ -z ${VCF} ]] && VCF=${VERBOSE}
+
+[[ ! -z "${VCF}" ]] && set -x
 
 fatal() {
 	echo >&2 -en "\033[31m"
@@ -19,7 +22,7 @@ fatal() {
 	echo >&2 -en "\033[0m"
 
 	if [[ -z ${FCF} ]]; then
-		echo >&2 "WARNING: skip this error with env FCF=1 or FORCE=1"
+		echo >&2 "WARNING: skip this error with env FCF=1/FORCE=1, or VERBOSE=1/VCF=1 for detail"
 		exit 1
 	else
 		# exit immediatly

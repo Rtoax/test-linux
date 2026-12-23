@@ -2,9 +2,13 @@
 # Copyright (C) 2024-2026 Rong Tao. All rights reserved.
 #
 # Usage:
-# $ [VC=1] [{FORCE|FC}=1] [NM=n] [NA=n] [ND=n] [NR=n] git commit ...
-# - VC: Verbose mode of Commit
+# $ [VERBOSE|VC=1] [{FORCE|FC}=1] [NM=n] [NA=n] [ND=n] [NR=n] git commit ...
+# - VERBOSE/VC: Verbose mode of Commit
 # - FORCE/FC: Force Commit
+# - NM: Number of modify
+# - NA: Number of add
+# - ND: Number of delete
+# - NR: Number of rename
 set -e
 
 echo "$(uname -n) [git-hooks] pre-commit"
@@ -25,6 +29,7 @@ if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
 fi
 
 [[ -z ${FC} ]] && FC=${FORCE}
+[[ -z ${VC} ]] && VC=${VERBOSE}
 
 # Usage: $ NM=6 git commit -s
 [[ -z ${NM} ]] && NM=4
@@ -39,7 +44,7 @@ fi
 fatal() {
 	echo >&2 -e "\033[1;31mFATAL: ${@}\033[0m"
 	if [[ -z ${FC} ]]; then
-		echo >&2 -e "FATAL: Try FC=1/FORCE=1"
+		echo >&2 -e "FATAL: Try FC=1/FORCE=1, or VC=1/VERBOSE=1 for detail"
 		exit 1
 	fi
 }
