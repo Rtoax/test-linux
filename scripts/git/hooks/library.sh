@@ -1,11 +1,21 @@
 #!/bin/bash
 # Copyright (C) 2026 Rong Tao. All rights reserved.
+#
+# Usage:
+# [VERBOSE=1] source library.sh
+# - VERBOSE: Enable verbose mode
 
 export GIT_TOPDIR=$(git rev-parse --show-toplevel 2>/dev/null || :)
 export GIT_HOOKS_ROOT=$(dirname $(readlink -f ${BASH_SOURCE[0]}))
 export GIT_HOOKS_LIBRARY=${BASH_SOURCE[0]}
 
 declare -a try_add try_del try_modify try_rename try_rename2 try_all
+
+if [[ ${VERBOSE} ]]; then
+	echo >&2 "GIT_TOPDIR=${GIT_TOPDIR}"
+	echo >&2 "GIT_HOOKS_ROOT=${GIT_HOOKS_ROOT}"
+	echo >&2 "GIT_HOOKS_LIBRARY=${GIT_HOOKS_LIBRARY}"
+fi
 
 # $1: is amend commit
 git_file_status() {

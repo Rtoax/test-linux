@@ -3,6 +3,9 @@ set -e
 
 echo "$(uname -n) [git-hooks] pre-push"
 
+readonly TEST_LINUX_ROOT=$(realpath $(dirname $(realpath $0))/../../../)
+VERBOSE=${VERBOSE} source ${TEST_LINUX_ROOT}/scripts/git/hooks/library.sh
+
 readonly remote_name="$1"
 readonly remote_url="$2"
 

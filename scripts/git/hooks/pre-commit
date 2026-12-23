@@ -14,7 +14,7 @@ set -e
 echo "$(uname -n) [git-hooks] pre-commit"
 
 readonly TEST_LINUX_ROOT=$(realpath $(dirname $(realpath $0))/../../../)
-source ${TEST_LINUX_ROOT}/scripts/git/hooks/library.sh
+VERBOSE=${VERBOSE} source ${TEST_LINUX_ROOT}/scripts/git/hooks/library.sh
 
 # Match the max prefix of '--amend'
 if which ps >/dev/null 2>&1; then
@@ -28,6 +28,7 @@ if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
 	source ${GIT_TOPDIR}/.gitconfig.sh pre-commit
 fi
 
+# Parameters must set after .gitconfig.sh to avoid be overwrited.
 [[ -z ${FC} ]] && FC=${FORCE}
 [[ -z ${VC} ]] && VC=${VERBOSE}
 

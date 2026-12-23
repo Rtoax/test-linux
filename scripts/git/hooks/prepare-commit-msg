@@ -8,14 +8,6 @@
 # - FORCE/FCM: Force mode of Commit Message
 set -e
 
-[[ -z ${FCM} ]] && FCM=${FORCE}
-[[ -z ${VCM} ]] && VCM=${VERBOSE}
-
-if [[ ${VCM} ]]; then
-	set -x
-	export PS4='+${BASH_SOURCE}:${LINENO}:${FUNCNAME[0]}: '
-fi
-
 readonly COMMIT_MSG_FILE=$1
 readonly COMMIT_SOURCE=$2 # commit, merge, message
 readonly COMMIT_SHA1=$3 # HEAD, sha1
@@ -44,10 +36,19 @@ declare is_commit_amend
 readonly Linux=$(uname -r)
 readonly Distro="$(${VERDIR}/distro.sh)"
 
-source ${MY_DIRECTORY}/library.sh
+VERBOSE=${VERBOSE} source ${MY_DIRECTORY}/library.sh
 
 if [[ -f ${GIT_TOPDIR}/.gitconfig.sh ]]; then
 	source ${GIT_TOPDIR}/.gitconfig.sh prepare-commit-msg
+fi
+
+# Parameters must set after .gitconfig.sh to avoid be overwrited.
+[[ -z ${FCM} ]] && FCM=${FORCE}
+[[ -z ${VCM} ]] && VCM=${VERBOSE}
+
+if [[ ${VCM} ]]; then
+	set -x
+	export PS4='+${BASH_SOURCE}:${LINENO}:${FUNCNAME[0]}: '
 fi
 
 # Remove old Env first.
