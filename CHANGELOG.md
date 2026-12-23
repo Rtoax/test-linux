@@ -24,6 +24,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- procps-ng: add pidof subdir;
 #### Template
 - user.mk: add `CONFIG_USER`;
 - user.mk: define user-cflags and not append CFLAGS;
