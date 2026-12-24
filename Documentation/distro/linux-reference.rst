@@ -97,7 +97,7 @@ Distrobutions Linux Kernel
 * 6.6.0 (cclinuxV5,kylinV11,openEuler24.03)
 * 6.5.0 (ubuntu24.04)
 * 6.1.0 (debian12)
-* 5.15.131 (cclinux21.08.5,cclinux22.09.2)
+* 5.15.131 (cclinux21.08.2,cclinux21.08.5,cclinux22.09.2)
 * 5.15.0 (ubuntu22.04)
 * 5.14.21 (opensuse-leap15.5)
 * 5.14.0 (almalinux9.7,almalinux9.8,almalinux9.9,centos9,rocky9.2,rocky9.9)
