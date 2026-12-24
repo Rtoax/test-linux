@@ -65,5 +65,7 @@ int main(void)
 	display();
 	printf("%s\n", __stringify(OS_VERSION_ID));
 	printf("%s\n", __stringify(OS_MACRO(OS_ID)));
+	printf("%s\n", __stringify(__os_major__));
+	printf("%s\n", __stringify(__os_minor__));
 	return 0;
 }

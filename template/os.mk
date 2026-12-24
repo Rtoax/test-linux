@@ -24,7 +24,7 @@
 #   OS_CFLAGS+=-DOS_VERSION_ID=${OS_VERSION_ID}
 #   OS_CFLAGS+=-D__${OS_ID}__=1
 #   OS_CFLAGS+=-D__os_major__=[43|24]
-#   OS_CFLAGS+=-D__os_minor__=[|04]
+#   OS_CFLAGS+=-D__os_minor__=[|4]
 #
 # Functions:
 # - is_os_any_of(fedora[ debian ...])=[y|n]
@@ -53,7 +53,8 @@ endif
 DEBIAN_VERSION_FULL := $(call get_distr_info, '^DEBIAN_VERSION_FULL=')
 
 __os_major__ := $(shell echo ${OS_VERSION_ID} | awk -F '.' '{print $$1}')
-__os_minor__ := $(shell echo ${OS_VERSION_ID} | awk -F '.' '{print $$2}')
+# "sed 's/^0*//'" to remove '0' from '08', like 24.04
+__os_minor__ := $(shell echo ${OS_VERSION_ID} | awk -F '.' '{print $$2}' | sed 's/^0*//')
 ifeq (${__os_minor__},)
   ifneq (${DEBIAN_VERSION_FULL},)
     __os_minor__ := $(shell echo ${DEBIAN_VERSION_FULL} | awk -F '.' '{print $$2}')
