@@ -64,10 +64,3 @@ LDFLAGS_latency-got-llc := libcall0.so
 CFLAGS_latency-a-llc := -DONLY_TEST_ONE_LLC_LINESIZE=1
 
 CFLAGS_main-a-ctors += -DCALL_FUNC_IN_OBJ=1
-
-# FIXME: HygonGenuine not support x86-64
-ifneq ($(CPU_VENDOR_ID),HygonGenuine)
-  CFLAGS += -march=native
-else
-  $(warning CPU Vendor ID: ${CPU_VENDOR_ID})
-endif
