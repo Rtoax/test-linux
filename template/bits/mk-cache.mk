@@ -15,7 +15,7 @@ include shell.mk
 # $2: orignal file (optional)
 define __mkcache_generate
 $(shell rm -f ${1} && echo > ${1})
-$(shell sed -i "1i# Generated in $$(date '+%Y/%m/%d %H:%M:%S')" ${1})
+$(shell sed -i "1i# Generated in $$(date '+%Y/%m/%d %H:%M:%S') on Host:$$(uname -n) with CPU:$$(uname -m)" ${1})
 $(if ${2}, \
   $(shell sed -i "1i# Origin file ${2}" ${1}) \
 )

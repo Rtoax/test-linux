@@ -157,17 +157,33 @@ fi
 if [[ "${try_all[@]}" ]]; then
 	for dir in $(dirname ${try_all[@]} | sort -u)
 	do
-		pc=${dir}/PRE_COMMIT
-		if [[ ! -f ${pc} ]]; then
-			continue
-		fi
+		# We need to iterate through all the PRE_COMMIT in the parent
+		# directory.
+		while true
+		do
+			pc=${dir}/PRE_COMMIT
 
-		if ! test -x ${pc}; then
-			fatal "'${pc}' do not have x permssion"
-		fi
-		GIT_HOOKS_ROOT=${GIT_HOOKS_ROOT} \
-		GIT_HOOKS_LIBRARY=${GIT_HOOKS_LIBRARY} \
-		${pc}
+			if [[ ! -f ${pc} ]]; then
+				dir=$(dirname ${dir})
+				if [[ ${dir} == . ]]; then
+					break
+				fi
+				continue
+			fi
+
+			if ! test -x ${pc}; then
+				fatal "'${pc}' do not have x permssion"
+			fi
+
+			GIT_HOOKS_ROOT=${GIT_HOOKS_ROOT} \
+				GIT_HOOKS_LIBRARY=${GIT_HOOKS_LIBRARY} \
+				${pc}
+
+			dir=$(dirname ${dir})
+			if [[ ${dir} == . ]]; then
+				break
+			fi
+		done
 	done
 fi
 
