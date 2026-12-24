@@ -105,5 +105,5 @@ Distrobutions Linux Kernel
 * 5.4.241 (opencloudos8.10)
 * 5.4.119 (tencentos3.1)
 * 4.19.90 (kylinV10)
-* 4.18.0 (cclinux21.08.2,centos8)
+* 4.18.0 (cclinux21.08.2,cclinux8,centos8)
 * 3.10.0 (centos7)
