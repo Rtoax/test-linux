@@ -72,7 +72,7 @@ static struct mem map_file_ro, map_file_rw, map_file_rw_cow, map_anon_ro,
 static unsigned long vaddr = 0;
 static int verbose = false;
 static int force = false;
-static const char *const version = "v1.0.1";
+static const char *const version = "v1.0.2";
 
 static const char argp_prog_doc[] =
 	"USAGE: [-b <NUMA>] [-v|--verbose] [-f|--force]\n";
@@ -516,7 +516,7 @@ int main(int argc, char *argv[])
 
 	printf("Run on CPU %d, NUMA %d\n", run_on_cpu, cpu_numa);
 
-#define TEST_MAP_FILE	"/usr/bin/ls"
+#define TEST_MAP_FILE "/usr/bin/clear"
 	map_file_or_anon(TEST_MAP_FILE, 1, 0, &map_file_ro);
 	map_file_or_anon(TEST_MAP_FILE, 0, 0, &map_file_rw);
 	map_file_or_anon(TEST_MAP_FILE, 0, 1, &map_file_rw_cow);

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-readelf --syms --wide /usr/bin/ls \
+readelf --syms --wide /usr/bin/clear \
 	| awk '
 	{
 		if (index($8, "get") == 1) {

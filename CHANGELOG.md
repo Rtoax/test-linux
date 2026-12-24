@@ -28,6 +28,7 @@ and this project adheres to
 - gettext: add xgettext subdir;
 - procps-ng: add pidof subdir;
 #### Template
+- add coreutils.mk;
 - gnu: add gettext.mk;
 - add gnu subdir and move gnu.mk to gnu/logo.mk;
 - user.mk: add `CONFIG_USER`;

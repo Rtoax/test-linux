@@ -56,6 +56,7 @@ include compiler/openmp.mk
 include compiler/sanitizer.mk
 include compiler/std.mk
 include compiler/types.mk
+include coreutils.mk
 include cpu.mk
 include cross-compile.mk
 include cxl.mk

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-readelf --syms --wide /usr/bin/ls \
+readelf --syms --wide /usr/bin/clear \
 	| awk '
 	{
 		if (match($8, "get")) {

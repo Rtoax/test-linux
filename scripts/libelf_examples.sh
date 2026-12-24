@@ -3,7 +3,7 @@ set -e
 
 . libelf.sh
 
-readonly ELF=/usr/bin/ls
+readonly ELF=/usr/bin/clear
 readonly ELF_LIBC64=$(ldconfig -p | grep libc.so.6 | grep 64 | awk '{print $NF}')
 
 test_section_info() {

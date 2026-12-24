@@ -1,3 +1,8 @@
+include coreutils.mk
+
+# AlmaLinux Kitten 10 (Lion Cub) riscv64 /usr/bin/ls is script with shebang
+# #!/usr/bin/coreutils
+subdir-${HAVE_CMD_COREUTILS} += coreutils
 subdir-y += dd
 subdir-y += mkfifo
 subdir-y += nl

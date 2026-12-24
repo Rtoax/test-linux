@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-readelf --syms --wide /usr/bin/ls \
+readelf --syms --wide /usr/bin/clear \
 	| awk -v type=FUNC '
 	{
 		if ($4 == type) {
