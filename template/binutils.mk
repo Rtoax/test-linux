@@ -4,6 +4,10 @@
 # Definitions:
 # - LD_BFD=[/usr/bin/ld.bfd]
 # - HAVE_LD_BFD=[y|n]
+#
+# - LD_GOLD=[/usr/bin/ld.gold]
+# - HAVE_LD_GOLD=[y|n]
+#
 # - BINUTILS_VERSION=
 # - BINUTILS_MAJOR=
 # - BINUTILS_MINOR=
@@ -21,7 +25,8 @@ include version.mk
 
 binutils-cflags :=
 
-$(call detect_cmd,ld.bfd)
+$(call detect_cmd,ld.bfd) # default linker
+$(call detect_cmd,ld.gold)
 
 ifeq ($(LD_BFD),)
   $(warning "Not found linker ld.bfd, install binutils first")

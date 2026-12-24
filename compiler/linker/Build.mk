@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0
+include binutils.mk
+
 LD_LLD := $(shell which lld 2>/dev/null)
 LD_MOLD := $(shell which mold 2>/dev/null)
 
@@ -7,7 +9,7 @@ subdir-y += LD_PRELOAD
 
 target-y += attribute
 target-y += bfd
-target-y += gold
+target-${HAVE_LD_GOLD} += gold
 ifneq ($(wildcard $(LD_LLD)),)
   target-y += lld
 else
