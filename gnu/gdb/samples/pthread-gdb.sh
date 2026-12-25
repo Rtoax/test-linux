@@ -2,12 +2,9 @@
 set -x
 
 make pthread-gdb
-pid=$(pidof pthread-gdb)
-if [[ -z "$pid" ]]; then
-	./pthread-gdb &
-	sleep 1
-	pid=$(pidof pthread-gdb)
-fi
+./pthread-gdb &
+pid=$!
+sleep 1
 tids=( $(ls /proc/$pid/task/) )
 child_tid=${tids[1]}
 parent_tid=${tids[0]}
