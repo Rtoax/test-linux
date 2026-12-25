@@ -6,11 +6,6 @@ set -e
 
 echo "$(uname -n) [linux-reference]"
 
-[[ -z ${FLR} ]] && FLR=${FORCE}
-[[ -z ${VLR} ]] && VLR=${VERBOSE}
-
-[[ ! -z "${VLR}" ]] && set -x
-
 readonly THISPATH=$(dirname $(realpath $0))
 
 readonly kver_short=$(${THISPATH}/../version/kversion.sh short)
@@ -32,6 +27,10 @@ fi
 if [[ -f ${THISPATH}/../../.gitconfig.sh ]]; then
 	. ${THISPATH}/../../.gitconfig.sh
 fi
+# Note: MUST after .gitconfig.sh
+[[ -z ${FLR} ]] && FLR=${FORCE}
+[[ -z ${VLR} ]] && VLR=${VERBOSE}
+[[ ! -z "${VLR}" ]] && set -x
 
 force_exit() {
 	if [[ -z ${FLR} ]]; then
