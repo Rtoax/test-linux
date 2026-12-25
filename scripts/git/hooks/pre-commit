@@ -159,6 +159,12 @@ if [[ "${try_all[@]}" ]]; then
 	do
 		# We need to iterate through all the PRE_COMMIT in the parent
 		# directory.
+		# TODO: execute PRE_COMMIT duplicate, such as:
+		# changed files:
+		#   a/b/c
+		#   a/x
+		# and a/PRE_COMMIT exist, then, a/PRE_COMMIT will be executed
+		# twice.
 		while true
 		do
 			pc=${dir}/PRE_COMMIT
