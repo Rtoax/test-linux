@@ -11,6 +11,12 @@ _BITS_CPU_FEATURE_MK = 1
 include arch.mk
 include string.mk
 
+# If cpu-feature-cflags had not been initialized with := before, so it is in
+# an "undefined" state. In Make, for undefined or recursively expanded
+# variables, += behaves the same as =: the right-hand side is not expanded
+# immediately, but is stored as literal text.
+cpu-feature-cflags :=
+
 # $1: cpu feature, like avx512f
 define ___define_cpufeature
   ifeq ($(shell lscpu | grep -wo ${1} >/dev/null && echo y),y)
