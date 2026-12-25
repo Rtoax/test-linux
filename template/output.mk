@@ -8,7 +8,8 @@
 ifndef _OUTPUT_MK
 _OUTPUT_MK = 1
 
-OUTPUT := .output/
+# Must use ?=, because we could set OUTPUT outside
+OUTPUT ?= .output/
 
 # $1: input words, like: a b c /d
 # output: ${OUTPUT}a ${OUTPUT}b ${OUTPUT}c /d
@@ -38,7 +39,7 @@ ifdef TEST
   ifneq ($(call append_output_prefix,/a b /c),/a ${OUTPUT}b /c)
     $(error append_output_prefix /a ${OUTPUT}b /c failed)
   endif
-  
+
   ifneq ($(call strip_output_prefix,${OUTPUT}a ${OUTPUT}b c),a b c)
     $(error strip_output_prefix ${OUTPUT}a ${OUTPUT}b c failed)
   endif
