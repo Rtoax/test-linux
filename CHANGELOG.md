@@ -25,9 +25,11 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- add dos2unix;
 - gettext: add xgettext subdir;
 - procps-ng: add pidof subdir;
 #### Template
+- binutils.mk: add `HAVE_LD_GOLD`;
 - add coreutils.mk;
 - gnu: add gettext.mk;
 - add gnu subdir and move gnu.mk to gnu/logo.mk;
@@ -730,7 +732,6 @@ and this project adheres to
 - fmtlib: first commit, https://github.com/fmtlib/fmt;
 - zlib: add uncompress.c samples;
 #### Template
-- binutils.mk: add `HAVE_LD_GOLD`;
 - compiler/check.mk: add `compiler_support_option()`, `compiler_support_option_link()`;
 - compiler/m32.mk: remove `feature-m32`;
 - compiler/check.mk: remove `check_compiler_option()`, and `check_compiler_option_noS()`;

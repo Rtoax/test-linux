@@ -33,6 +33,7 @@ subdir-y += crash
 subdir-y += criu
 subdir-y += design-patterns
 subdir-y += dialog
+subdir-y += dos2unix
 subdir-y += elfutils
 subdir-y += ethtool
 subdir-y += evtest
