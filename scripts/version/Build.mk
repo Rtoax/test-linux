@@ -4,8 +4,7 @@ include helpers.mk
 
 target-${HAVE_JSON_C} += config
 
-prog-y += version.sh version.sh.1 version.sh.2 version.sh.3 version.sh.4
-prog-y += version.sh.5 version.sh.6
+prog-y += version_examples.sh
 prog-y += linux.sh
 prog-y += linux.sh.1 linux.sh.2 linux.sh.3 linux.sh.4
 prog-y += linux.sh.5 linux.sh.6 linux.sh.7 linux.sh.8
@@ -27,14 +26,6 @@ $(foreach software, binutils bpftool bpftrace cmake dracut gcc libbpf make \
 			numactl openssl pahole redis, \
   $(eval $(call test_mmp,${software})) \
 )
-
-PROG_ARGS_version.sh := --name ALL
-PROG_ARGS_version.sh.1 := --name ALL --check -E -K
-PROG_ARGS_version.sh.2 := --name util-linux --check -L -K V
-PROG_ARGS_version.sh.3 := --name bpftrace --check -L -K -E -V
-PROG_ARGS_version.sh.4 := --name bpftrace
-PROG_ARGS_version.sh.5 := --k2n sphinx --k2n bcc
-PROG_ARGS_version.sh.6 := --e2n bt --e2n c
 
 PROG_ARGS_distro.sh.1 := short
 
