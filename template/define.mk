@@ -4,7 +4,7 @@
 # Functions:
 # - export_if_file_exists()
 # - detect_cmd()
-# - check_cmd()=[y|n]
+# - cmd_exists()=[y|n]
 #
 ifndef _DEFINE_MK
 _DEFINE_MK = 1
@@ -44,12 +44,11 @@ endef
 # $1: command name, like qemu-nbd
 #
 # return y or n
-define ___check_cmd
+define ___cmd_exists
 __Cmd_${1} := $(shell which ${1} 2>/dev/null | grep -v ^alias)
-$$(if $${__Cmd_${1}}, $$(shell echo y), $$(shell echo n))
 endef
-define check_cmd
-$(strip $(eval $(call ___check_cmd,${1})))
+define cmd_exists
+$(strip $(eval $(call ___cmd_exists,${1}))$(if ${__Cmd_${1}},y,n))
 endef
 
 # Do some checks
@@ -72,11 +71,11 @@ ifdef TEST
     $(error detect_cmd abcxx failed, )
   endif
 
-  ifneq ($(call check_cmd,ls),y)
-    $(error check_cmd: failed, not found ls)
+  ifneq ($(call cmd_exists,ls),y)
+    $(error cmd_exists: failed, not found ls)
   endif
-  ifneq ($(call check_cmd,nonsense),n)
-    $(error check_cmd failed)
+  ifneq ($(call cmd_exists,nonsense),n)
+    $(error cmd_exists failed)
   endif
 endif # end of TEST
 

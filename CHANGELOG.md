@@ -29,6 +29,7 @@ and this project adheres to
 - gettext: add xgettext subdir;
 - procps-ng: add pidof subdir;
 #### Template
+- define.mk: add `cmd_exists()`;
 - binutils.mk: add `HAVE_LD_GOLD`;
 - add coreutils.mk;
 - gnu: add gettext.mk;
