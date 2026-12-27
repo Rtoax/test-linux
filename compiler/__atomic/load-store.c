@@ -74,6 +74,7 @@ void *task2(void *arg)
 
 int main(void)
 {
+	int err = 0;
 	size_t count = 0;
 	pthread_t tasks[2];
 
@@ -94,9 +95,13 @@ int main(void)
 
 		if (count % 1000 == 0)
 			fprintf(stderr, "Test count %ld\n", count);
+		if (count >= 1000000) {
+			err = -1;
+			break;
+		}
 	}
 
 	fprintf(stderr, "Total test count %ld\n", count);
 
-	return 0;
+	return err;
 }
