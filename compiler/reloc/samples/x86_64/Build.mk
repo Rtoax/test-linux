@@ -23,7 +23,7 @@ obj-s-o += R_X86_64_PLTOFF64.s.o
 
 prep-y := $(patsubst %,${OUTPUT}%, ${obj-o} ${obj-s-o})
 
-prog-y := R_X86_64_64.sh
+prog-y += R_X86_64_64.sh
 prog-y += R_X86_64_PC32.sh
 
 PROG_ARGS_R_X86_64_64.sh := ${OUTPUT}

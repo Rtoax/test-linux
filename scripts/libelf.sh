@@ -52,7 +52,7 @@ elf_name2sec() {
 		}' | grep -o [0-9]*)
 
 	if [[ -z ${value} ]]; then
-		echo >&2 "ERROR: not found section '${name}' in ${elf}"
+		echo >&2 "ERROR: not found section '${name}' in '${elf}'"
 		exit 1
 	else
 		echo -n ${value}
