@@ -8,7 +8,7 @@
  *
  * USAGE: sigsnoop.bt
  *
- * Copyright (C) 2024 CESTC, Co.
+ * Copyright (C) 2024 Rong Tao.
  */
 #ifndef BPFTRACE_HAVE_BTF
 #include <linux/sched.h>
