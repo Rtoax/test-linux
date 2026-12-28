@@ -20,3 +20,4 @@ Links
 -----
 
 - https://git.almalinux.org/rpms
+- https://repo.almalinux.org/almalinux

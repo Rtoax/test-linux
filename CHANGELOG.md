@@ -26,6 +26,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- lorax: add livemedia-creator from ostools;
 - ostree: add ostree-build.sh from ostools;
 - rpm-ostree: add compose from ostools;
 - add dos2unix;
