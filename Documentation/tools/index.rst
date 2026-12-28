@@ -23,6 +23,7 @@ User Space
    flamegraph
    fontconfig
    git/index
+   ignition
    kbd
    libcap-ng
    libguestfs

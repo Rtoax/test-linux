@@ -20,6 +20,7 @@ and this project adheres to
 - virt: rename virttype.sh to vtype.sh;
 #### Deprecated
 #### Documentation
+- add ignition.rst;
 - add ascend.rst;
 - add rpm-ostree.rst from ostools;
 #### Fixed
@@ -28,6 +29,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- add ignition;
 - lorax: add livemedia-creator from ostools;
 - ostree: add ostree-build.sh from ostools;
 - rpm-ostree: add compose from ostools;
