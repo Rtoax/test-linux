@@ -20,6 +20,7 @@ and this project adheres to
 - virt: rename virttype.sh to vtype.sh;
 #### Deprecated
 #### Documentation
+- add ascend.rst;
 - add rpm-ostree.rst from ostools;
 #### Fixed
 #### Linux Kernel
