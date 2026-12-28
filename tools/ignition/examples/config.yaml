@@ -1,0 +1,62 @@
+version: "3.3.0"
+variant: fcos
+passwd:
+  users:
+    - name: core
+      gecos: Rong Tao
+      groups:
+        - wheel
+      password_hash: $6$NfK/kSq1fVYgZM1Z$Is1mopsJHqWda.nRnFyp2ykiJzc3DlwjvcBIhc7LJ2Y1135V0uAoD8Hy25yNYwO6LnkX08ux8iJU5q7/T3fF1/
+      ssh_authorized_keys:
+        - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC4P8w3cgdZ4vu+BZjD0EtN5G2YO08LorPD0O/CfNTqTudypy9H9uzZ1rGAOehMy3zTQRBw6y5Fbtk6EgekMu/4UAQEqeBypEl6+KaK6R3Ml2W54uFlmTMXlrXczR2tnbnFHCREsmXeXPbztoNMrGukerYrGgiazzw5QwM0fBPfQYzsaR4LQu55zZFnmV6CFqyr5Pi2uFqe8Ob+JuDxu0LEemu1NoLl18ZVwAGFmGVnxJGpjF17YjyQ8fKEOV85elj+RtTRGE38rtO3MDVsxKXitxNE4iZm4zcBhGKk2YSDGHswY2+ATmqWHQPDz0RW/WizKPBErdePSSltZp9p4PEIizhMawl4HedRYR+jBU5aPdjCET0cwxBO/Dtk7944tsL+EOXOh8FzJiMOQihEVEuIXW/IhDRbKaBIuP/uBIZLsSepkFqxI1hOGnJTlE9upaItkXcRVweKwWlWVkeQTiCvD1SAs33CrUUQg/8kiXHFENqehXdpSh8FGmyFwmSb6bk= core@loaclhost fcos_key
+    - name: rongtao
+      gecos: Rong Tao
+      groups:
+        - wheel
+      password_hash: $6$NfK/kSq1fVYgZM1Z$Is1mopsJHqWda.nRnFyp2ykiJzc3DlwjvcBIhc7LJ2Y1135V0uAoD8Hy25yNYwO6LnkX08ux8iJU5q7/T3fF1/
+      ssh_authorized_keys:
+        - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC4P8w3cgdZ4vu+BZjD0EtN5G2YO08LorPD0O/CfNTqTudypy9H9uzZ1rGAOehMy3zTQRBw6y5Fbtk6EgekMu/4UAQEqeBypEl6+KaK6R3Ml2W54uFlmTMXlrXczR2tnbnFHCREsmXeXPbztoNMrGukerYrGgiazzw5QwM0fBPfQYzsaR4LQu55zZFnmV6CFqyr5Pi2uFqe8Ob+JuDxu0LEemu1NoLl18ZVwAGFmGVnxJGpjF17YjyQ8fKEOV85elj+RtTRGE38rtO3MDVsxKXitxNE4iZm4zcBhGKk2YSDGHswY2+ATmqWHQPDz0RW/WizKPBErdePSSltZp9p4PEIizhMawl4HedRYR+jBU5aPdjCET0cwxBO/Dtk7944tsL+EOXOh8FzJiMOQihEVEuIXW/IhDRbKaBIuP/uBIZLsSepkFqxI1hOGnJTlE9upaItkXcRVweKwWlWVkeQTiCvD1SAs33CrUUQg/8kiXHFENqehXdpSh8FGmyFwmSb6bk= rongtao@loaclhost fcos_key
+storage:
+  files:
+    - path: /etc/NetworkManager/system-connections/enp1s0.nmconnection
+      overwrite: true
+      mode: 0600
+      contents:
+        inline: |
+          [connection]
+          id=enp1s0
+          type=ethernet
+          interface-name=enp1s0
+          [ipv4]
+          address1=192.168.124.61/25,192.168.124.1
+          dns=8.8.8.8;
+          dns-search=
+          may-fail=false
+          method=manual
+    - path: /etc/hostname
+      overwrite: true
+      mode: 0644
+      contents:
+        inline: |
+          ostools-test-ign
+systemd:
+  units:
+    - name: example1.service
+      enabled: true
+      contents: |-
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/bin/echo Hello World
+
+        [Install]
+        WantedBy=multi-user.target
+    - name: example2.service
+      enabled: true
+      contents: |-
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/bin/echo Hello World
+
+        [Install]
+        WantedBy=multi-user.target
+

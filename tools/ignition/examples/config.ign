@@ -1,0 +1,67 @@
+{
+  "ignition": {
+    "version": "3.3.0"
+  },
+  "passwd": {
+    "users": [
+      {
+        "gecos": "Rong Tao",
+        "groups": [
+          "wheel"
+        ],
+        "name": "core",
+        "passwordHash": "$6$NfK/kSq1fVYgZM1Z$Is1mopsJHqWda.nRnFyp2ykiJzc3DlwjvcBIhc7LJ2Y1135V0uAoD8Hy25yNYwO6LnkX08ux8iJU5q7/T3fF1/",
+        "sshAuthorizedKeys": [
+          "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC4P8w3cgdZ4vu+BZjD0EtN5G2YO08LorPD0O/CfNTqTudypy9H9uzZ1rGAOehMy3zTQRBw6y5Fbtk6EgekMu/4UAQEqeBypEl6+KaK6R3Ml2W54uFlmTMXlrXczR2tnbnFHCREsmXeXPbztoNMrGukerYrGgiazzw5QwM0fBPfQYzsaR4LQu55zZFnmV6CFqyr5Pi2uFqe8Ob+JuDxu0LEemu1NoLl18ZVwAGFmGVnxJGpjF17YjyQ8fKEOV85elj+RtTRGE38rtO3MDVsxKXitxNE4iZm4zcBhGKk2YSDGHswY2+ATmqWHQPDz0RW/WizKPBErdePSSltZp9p4PEIizhMawl4HedRYR+jBU5aPdjCET0cwxBO/Dtk7944tsL+EOXOh8FzJiMOQihEVEuIXW/IhDRbKaBIuP/uBIZLsSepkFqxI1hOGnJTlE9upaItkXcRVweKwWlWVkeQTiCvD1SAs33CrUUQg/8kiXHFENqehXdpSh8FGmyFwmSb6bk= core@loaclhost fcos_key"
+        ]
+      },
+      {
+        "gecos": "Rong Tao",
+        "groups": [
+          "wheel"
+        ],
+        "name": "rongtao",
+        "passwordHash": "$6$NfK/kSq1fVYgZM1Z$Is1mopsJHqWda.nRnFyp2ykiJzc3DlwjvcBIhc7LJ2Y1135V0uAoD8Hy25yNYwO6LnkX08ux8iJU5q7/T3fF1/",
+        "sshAuthorizedKeys": [
+          "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC4P8w3cgdZ4vu+BZjD0EtN5G2YO08LorPD0O/CfNTqTudypy9H9uzZ1rGAOehMy3zTQRBw6y5Fbtk6EgekMu/4UAQEqeBypEl6+KaK6R3Ml2W54uFlmTMXlrXczR2tnbnFHCREsmXeXPbztoNMrGukerYrGgiazzw5QwM0fBPfQYzsaR4LQu55zZFnmV6CFqyr5Pi2uFqe8Ob+JuDxu0LEemu1NoLl18ZVwAGFmGVnxJGpjF17YjyQ8fKEOV85elj+RtTRGE38rtO3MDVsxKXitxNE4iZm4zcBhGKk2YSDGHswY2+ATmqWHQPDz0RW/WizKPBErdePSSltZp9p4PEIizhMawl4HedRYR+jBU5aPdjCET0cwxBO/Dtk7944tsL+EOXOh8FzJiMOQihEVEuIXW/IhDRbKaBIuP/uBIZLsSepkFqxI1hOGnJTlE9upaItkXcRVweKwWlWVkeQTiCvD1SAs33CrUUQg/8kiXHFENqehXdpSh8FGmyFwmSb6bk= rongtao@loaclhost fcos_key"
+        ]
+      }
+    ]
+  },
+  "storage": {
+    "files": [
+      {
+        "overwrite": true,
+        "path": "/etc/NetworkManager/system-connections/enp1s0.nmconnection",
+        "contents": {
+          "compression": "gzip",
+          "source": "data:;base64,H4sIAAAAAAAC/0yKUcqDMBAG3/csv/m7YsVS9iTiw5J8YsCsIUkL3r60UCjzNMPM/jCDb/GwhWIQWOZ6oXZmCNqGYmgUraGs6tGZJnyfOebnsJCGUFArC996x+PkuB/cyP/99e+3MAWrMrkP97d0FVr8JpT07FaNu6y6V1BC244gSe2hO70CAAD//0I8iBGhAAAA"
+        },
+        "mode": 384
+      },
+      {
+        "overwrite": true,
+        "path": "/etc/hostname",
+        "contents": {
+          "compression": "",
+          "source": "data:,ostools-test-ign%0A"
+        },
+        "mode": 420
+      }
+    ]
+  },
+  "systemd": {
+    "units": [
+      {
+        "contents": "[Service]\nType=oneshot\nExecStart=/usr/bin/echo Hello World\n\n[Install]\nWantedBy=multi-user.target",
+        "enabled": true,
+        "name": "example1.service"
+      },
+      {
+        "contents": "[Service]\nType=oneshot\nExecStart=/usr/bin/echo Hello World\n\n[Install]\nWantedBy=multi-user.target",
+        "enabled": true,
+        "name": "example2.service"
+      }
+    ]
+  }
+}

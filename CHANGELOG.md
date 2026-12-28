@@ -29,6 +29,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- ignition: add examples from ostools;
 - add ignition;
 - lorax: add livemedia-creator from ostools;
 - ostree: add ostree-build.sh from ostools;

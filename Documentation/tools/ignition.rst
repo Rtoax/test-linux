@@ -1,6 +1,24 @@
 ignition
 ========
 
+Ignition 是 Fedora CoreOS 和 RHEL CoreOS 在 initramfs 期间用来操作磁盘的实用程序。这包括对磁盘进行分区、格式化分区、写入文件（常规文件、systemd 单元等）和配置用户。
+
+和 cloudinit, kickstart 功能相似, 一个示例来自 fedora-coreos-config: overlay.d/05core/usr/lib/dracut/modules.d/40ignition-conf/00-core.ign.
+
+
+Ignition 在 OpenShift 容器平台集群的 RHCOS 机器上的步骤
+-------------------------------------------------------
+
+1. 机器获取到 ignition 配置文件：控制平面机器从bootstrap 机器上获取配置文件，工作机器从控制平面机器获取这个ignition配置文件；
+2. Ignition创建磁盘分区，文件系统，文件夹和链接。它支持 RAID 数组，但是不支持 LVM 卷；
+3. Ignition挂载 intiramfs 中的根文件系统到 /sysroot；
+4. Ignition配置所有定义的文件系统，并且在启动阶段挂载他们；
+5. Ignition运行systemd临时文件，来填入 /var 中需要的文件；
+6. Ignition运行Ignition配置文件，创建用户，systemd的unit文件和其他配置文件；
+7. Ignition卸载所有 intiramfs 中的永久的系统；
+8. Ignition开启 init 进程
+
+
 Boot Arguments Params
 ---------------------
 
@@ -80,4 +98,4 @@ Boot Arguments Params
 Links
 -----
 
-- https://coreos.github.io/ignition/
+- https://coreos.github.io/ignition
