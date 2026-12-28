@@ -1,0 +1,6 @@
+# https://coreos.github.io/rpm-ostree/treefile/
+arch-include:
+  x86_64: bootloader-x86_64.yaml
+  s390x:
+    - bootloader-s390x.yaml
+    - tweaks-s390x.yaml

@@ -1,0 +1,2 @@
+1. 执行 `ostree.sh` 创建 OSTree 归档仓库
+2. 执行 `compose.sh`

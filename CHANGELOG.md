@@ -26,6 +26,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- rpm-ostree: add compose from ostools;
 - add dos2unix;
 - gettext: add xgettext subdir;
 - procps-ng: add pidof subdir;

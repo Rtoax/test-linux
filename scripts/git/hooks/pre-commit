@@ -193,4 +193,13 @@ if [[ "${try_all[@]}" ]]; then
 	done
 fi
 
+for f in README.md abbrev.md history.md
+do
+	# no need try_rename[] here.
+	if [[ " ${try_modify[@]} " =~ "${f}" ]] ||
+	   [[ " ${try_add[@]} " =~ "${f}" ]]; then
+		fatal "Don't modify/add ${f}, please move it to Documentation!"
+	fi
+done
+
 exit 0
