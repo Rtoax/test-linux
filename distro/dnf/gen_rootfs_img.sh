@@ -39,7 +39,7 @@ function create_rootfs_dir()
 	cat <<-END >>$BaseOS_REPO
 	[$BaseOS_NAME]
 	name=Test BaseOS
-	baseurl=http://yum.cestc.cn/repo/centos/22.09.2/BaseOS/$ARCH/os/
+	baseurl=http://yum.xxxx.cn/repo/centos/22.09.2/BaseOS/$ARCH/os/
 	gpgcheck=0
 	enabled=0
 	END
@@ -47,7 +47,7 @@ function create_rootfs_dir()
 	cat <<-END >>$AppStream_REPO
 	[$AppStream_NAME]
 	name=Test AppStream
-	baseurl=http://yum.cestc.cn/repo/centos/22.09.2/AppStream/$ARCH/os/
+	baseurl=http://yum.xxxx.cn/repo/centos/22.09.2/AppStream/$ARCH/os/
 	gpgcheck=0
 	enabled=0
 	END
