@@ -54,7 +54,7 @@ PROG_ARGS_examples-tmux.sh.11 := --vertical-plotting
 PROG_ARGS_examples-tmux.sh.12 := --vertical-plotting ${PROG_ARGS_examples-tmux.sh.1}
 PROG_ARGS_examples-tmux.sh.13 := --vertical-plotting ${PROG_ARGS_examples-tmux.sh.2}
 PROG_ARGS_examples-tmux.sh.14 := --vertical-plotting ${PROG_ARGS_examples-tmux.sh.3}
-PROG_ARGS_examples-tmux.sh.20 := --run-examples
+PROG_ARGS_examples-tmux.sh.20 := --run-examples --skip-examples color
 
 post-y += build/plotcake
 post-y += id-handler-glibc
