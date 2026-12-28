@@ -41,6 +41,7 @@ User Space
    psmisc
    redis
    restful
+   rpm-ostree
    samba
    smartmontools
    sunfish
