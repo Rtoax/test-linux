@@ -12,6 +12,7 @@ and this project adheres to
 #### AI
 #### Breaking Changes
 #### Added
+- add edge directory;
 - gnu: add gettext subdir;
 - `proc_helpers`: add `proc_stat()`;
 - readelf: first commit;
