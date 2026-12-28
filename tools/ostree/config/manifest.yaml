@@ -1,0 +1,10 @@
+ref: edgeos/${basearch}/coreos/test
+include: manifests/coreos.yaml
+
+releasever: "0.0.1"
+
+rojig:
+  license: MIT
+  name: edgeos
+  summary: EdgeOS test
+

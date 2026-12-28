@@ -1,0 +1,147 @@
+OSTree
+======
+
+
+# ostree-build.sh
+
+如何制作一个 OSTree 仓库并更新 CoreOS/CeaOS?
+
+1. 下载安装 OSTools 并构建 CeaOS，生成`CeaOS-xxxx.ociarchive`。(略)
+2. 构建 OSTree 仓库:
+
+因为 CeaOS 使用 COSA 容器构建，COSA 内部的 ostree 命令的特定版本应保持一致，所以我们进入 COSA 容器制作更新/升级 CeaOS 的 OSTree 仓库。
+
+
+```bash
+# 进入 COSA 容器
+#  这将当前目录挂载为容器内的工作目录，所以，
+#  请保证 *.ociarchive 文件和 ostree-build.sh 在当前目录可访问
+$ ostools cosa --shell
+
+# 进入 COSA 后命令提示符前文出现变化，表示成功进入 COSA 容器
+[coreos-assembler]$
+
+# 可查看帮助信息
+[coreos-assembler]$ ./ostools/ostree/ostree-build.sh ostree ociarchive2ostree -h
+
+
+   --oci-archive      specify ociarchive file, default: test.ociarchive
+   --ref              specify reference, default: ceaos/aarch64/coreos/stable
+   --ostree           specify ostree directory&name, default: ostree
+
+   -h, --help         show this help information
+
+# 构建 OSTree 仓库
+#  如果报错空间不足，请执行 rm -rf /var/tmp/oci* 清理临时文件
+#  其中 --oci-archive 指定 COSA 构建出的 ociarchive 文件
+#       --ref 指定一个 reference，这和在 CeaOS 系统内部用 rpm-ostree status 看到的是相同的
+#       --ostree 指定 OSTree 的根目录名称
+#  x86_64 也以相同的方式制作
+[coreos-assembler]$ sudo ./ostools/ostree/ostree-build.sh ostree ociarchive2ostree \
+		--oci-archive aarch64/CeaOS-22.09.2.20230201.dev.0-ostree.aarch64.ociarchive \
+		--ref ceaos/aarch64/coreos/stable \
+		--ostree ceaos-ostree-repo
+   Processed: 2.01GiB
+Imported: ceaos/aarch64/coreos/stable => 884f6d12bf3a35411d0962f945babde1d77e054547718afa7ef88c2390922143
+2688 metadata, 19172 content objects imported; 2.1 GB content written
+
+# 届时，用于更新/升级 CeaOS 的 OSTree 的仓库就制作好了，当然，还需要一个 http 服务。
+```
+
+3. 更新/升级 CeaOS/CoreOS
+
+```bash
+# 登陆 CeaOS/CoreOS (略)
+
+# 更新/创建远端 OSTree 仓库地址
+$ sudo ostree remote add my-ostree http://ADDRESS/path/to/ceaos-ostree-repo/ --no-gpg-verify
+
+# 变基即可更新，这其实是选择另一个分支
+$ sudo rpm-ostree rebase -m my-ostree -b ceaos/aarch64/coreos/stable
+
+# 后续可直接执行 upgrade 命令更新
+$ sudo rpm-ostree upgrade
+```
+
+也可以手动更新操作系统
+
+```bash
+$ sudo rpm-ostree upgrade --check
+$ sudo rpm-ostree upgrade --preview
+$ sudo rpm-ostree upgrade --download-only
+$ sudo rpm-ostree upgrade --reboot
+
+# 查看状态
+$ rpm-ostree status
+
+# 查看差异
+$ rpm-ostree db diff [COMMIT1] [COMMIT2]
+```
+
+
+4. 版本回滚
+
+```bash
+$ sudo rpm-ostree rollback
+```
+
+
+5. 切换版本
+
+```bash
+$ sudo rpm-ostree deploy -r 32.20200923.3.0
+```
+
+
+# 软件安装
+
+## 基本安装卸载
+
+在ostree的版本之上，可以安装一层软件包层，则一层通常可以安装额外的内核驱动等
+
+```bash
+$ sudo rpm-ostree install <pkg>
+$ sudo rpm-ostree uninstall <pkg>
+
+# 不需要重启的安装(如安装 cmake)
+$ sudo rpm-ostree install --apply-live <pkg>
+
+# 如果和现存文件冲突，如替换一个内核模块
+$ sudo rpm-ostree install --force-replacefiles <pkg>
+
+# 替换一个已经安装的RPM包
+$ sudo rpm-ostree override replace <pkg-already-installed>
+```
+
+
+# Modularity
+
+> 能不整就别整了
+> ref: https://coreos.github.io/rpm-ostree/administrator-handbook/
+
+
+# Using overrides and usroverlay
+
+比如说要替换一个测试版本的 podman
+
+```bash
+# 使用web
+$ sudo rpm-ostree override replace https://kojipkgs.fedoraproject.org//packages/podman/3.3.1/1.fc34/x86_64/podman-3.3.1-1.fc34.x86_64.rpm
+
+# 下载后本地操作
+$ curl https://rpmfind.net/linux/fedora/linux/updates/testing/38/Everything/x86_64/Packages/p/podman-4.5.1-1.fc38.x86_64.rpm --output podman.rpm
+$ sudo rpm-ostree override replace ./podman.rpm
+```
+
+
+# Links
+
+* [OSTree Overview](https://ostreedev.github.io/ostree/introduction/)
+* [Anatomy of an OSTree repo](https://ostreedev.github.io/ostree/repo/)
+* [Deployment](https://ostreedev.github.io/ostree/deployment/)
+* [Atomic Upgrades](https://ostreedev.github.io/ostree/atomic-upgrades/)
+* [Adapting existing mainstream distributions](https://ostreedev.github.io/ostree/adapting-existing/)
+* [OSTree data formats](https://ostreedev.github.io/ostree/formats/)
+* [Writing a buildsystem and managing repositories](https://ostreedev.github.io/ostree/buildsystem-and-repos/)
+* [Managing content in OSTree repositories](https://ostreedev.github.io/ostree/repository-management/)
+* [Related Projects](https://ostreedev.github.io/ostree/related-projects/)

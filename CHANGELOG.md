@@ -26,6 +26,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- ostree: add ostree-build.sh from ostools;
 - rpm-ostree: add compose from ostools;
 - add dos2unix;
 - gettext: add xgettext subdir;
