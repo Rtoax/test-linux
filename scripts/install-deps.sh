@@ -1003,6 +1003,9 @@ dnf_add_packages()
 	pkgs_ai+=( python3-torch )
 	pkgs_ai+=( python3-torchvision )
 
+	pkgs_cloud+=( butane )
+	pkgs_cloud+=( ignition )
+
 	pkgs_rdma+=( libibverbs )
 	pkgs_rdma+=( libibverbs-utils )
 	pkgs_rdma+=( rdma-core-devel )
