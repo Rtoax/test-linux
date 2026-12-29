@@ -54,6 +54,7 @@ scripts_install()
 	ln -s ${SCRIPTS_DIR}/loadavg.sh /usr/bin/loadavg
 	ln -s ${SCRIPTS_DIR}/patchset.sh /usr/bin/patchset
 	ln -s ${SCRIPTS_DIR}/findelf.sh /usr/bin/findelf
+	ln -s ${SCRIPTS_DIR}/findtl.sh /usr/bin/findtl
 	ln -s ${TEMPLATE_DIR}/make_tl.sh /usr/bin/make_tl
 	ln -s ${SCRIPTS_DIR}/termplot.sh /usr/bin/termplot
 	ln -s ${SCRIPTS_DIR}/kconfig_compare.sh /usr/bin/kconfig_compare
@@ -83,6 +84,7 @@ scripts_uninstall()
 		/usr/bin/patchset \
 		/usr/bin/loadavg \
 		/usr/bin/findelf \
+		/usr/bin/findtl \
 		/usr/bin/make_tl \
 		/usr/bin/termplot \
 		/usr/bin/kconfig_compare \
