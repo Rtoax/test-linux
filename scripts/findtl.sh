@@ -1,4 +1,8 @@
 #!/bin/bash
+# The repository path for `test-linux` is determined entirely by my personal
+# preference; I set it this way simply for my own convenience, as other
+# repositories rely on certain features found within `test-linux`. Of course,
+# you are free to change the path in `findtl.sh` however you like.
 set -e
 
 readonly GIT_TOPDIR=$(git rev-parse --show-toplevel 2>/dev/null || :)
