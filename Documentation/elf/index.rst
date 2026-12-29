@@ -1,3 +1,4 @@
+====================================
 ELF (Executable and Linkable Format)
 ====================================
 
@@ -24,3 +25,4 @@ Links
 - PDF: `System V Application Binary Interface AMD64 Architecture Processor Supplement <https://refspecs.linuxbase.org/elf/x86_64-abi-0.98.pdf>`_
 - https://github.com/NixOS/patchelf
 - IDA: https://my.hex-rays.com/dashboard/download-center/
+- checksec.sh: http://www.trapkit.de/tools/checksec.html, http://www.trapkit.de/tools/checksec_changes.txt
