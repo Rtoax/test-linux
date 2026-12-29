@@ -1,5 +1,5 @@
 {
-	"version": "0.0.38",
+	"version": "0.0.39",
 	"common": {
 		"version": {
 			"length": [ 3 ],
@@ -15,7 +15,7 @@
 		},
 		"tags": [ "base", "boot", "bpf", "development", "document",
 			"networking", "software-management", "hardware",
-			"storage"
+			"storage", "bench"
 		]
 	},
 	"software": {
@@ -226,6 +226,14 @@
 		"flatpak": {
 			"name": "Flatpak",
 			"keys": [ "flatpak" ]
+		},
+		"fio": {
+			"name": "fio",
+			"version": {
+				"length": [ 2 ]
+			},
+			"keys": [ "fio" ],
+			"tags": [ "bench", "storage" ]
 		},
 		"findutils": {
 			"name": "Findutils",

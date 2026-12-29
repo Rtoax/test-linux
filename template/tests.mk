@@ -73,6 +73,7 @@ include fastfetch.mk
 include ffmpeg.mk
 include fftw.mk
 include file.mk
+include fio.mk
 include firmware/linux-firmware.mk
 include flatpak.mk
 include fs/e2fsprogs.mk

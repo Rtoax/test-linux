@@ -15,6 +15,7 @@ include tmux.mk
 include vim.mk
 include fs/xfsprogs.mk
 include zstd.mk
+include fio.mk
 
 subdir-y += acpica-tools
 subdir-${HAVE_ASCIIDOC} += asciidoc
@@ -40,6 +41,7 @@ subdir-y += evtest
 subdir-y += expect
 subdir-${HAVE_FASTFETCH} += fastfetch
 subdir-${HAVE_FFMPEG} += ffmpeg
+subdir-${HAVE_FIO} += fio
 subdir-y += fmtlib
 subdir-y += fontconfig
 subdir-y += fstabd

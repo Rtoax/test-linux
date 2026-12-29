@@ -12,6 +12,7 @@ and this project adheres to
 #### AI
 #### Breaking Changes
 #### Added
+- fio: first commit;
 - add edge directory;
 - gnu: add gettext subdir;
 - `proc_helpers`: add `proc_stat()`;
@@ -30,6 +31,7 @@ and this project adheres to
 #### Security
 #### Scripts
 #### Tools
+- add fio;
 - add flamegraph directory;
 - stress-ng: first commit;
 - ignition: add examples from ostools;
