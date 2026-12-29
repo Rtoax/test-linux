@@ -20,6 +20,7 @@ and this project adheres to
 - virt: rename virttype.sh to vtype.sh;
 #### Deprecated
 #### Documentation
+- coreos: add rhcos.rst from ostools;
 - add ignition.rst;
 - add ascend.rst;
 - add rpm-ostree.rst from ostools;
