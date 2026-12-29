@@ -2,19 +2,23 @@
 # link: https://github.com/brendangregg/FlameGraph
 set -e
 
-FLAMEGRAPH_ROOT=${HOME}/Git/brendangregg/FlameGraph/
+if [[ -e /usr/bin/flamegraph.pl ]]; then
+	FLAMEGRAPH_ROOT=/usr/bin
+else
+	FLAMEGRAPH_ROOT=${HOME}/Git/brendangregg/FlameGraph
+fi
 
 perf_pid_record()
 {
 	local pid=$1
 	local sec=$2
 	echo "Ctrl-C to terminate recor, then generate svg file..."
-	sudo perf record -F 99 -p $pid -g -- sleep $sec
+	sudo perf record -F 99 -a -p $pid -g -- sleep $sec
+	sudo perf script > out.perf
 }
 
 flamegraph_gen_svg()
 {
-	sudo perf script > out.perf
 	$FLAMEGRAPH_ROOT/stackcollapse-perf.pl out.perf > out.stack
 	$FLAMEGRAPH_ROOT/flamegraph.pl out.stack > out.svg
 

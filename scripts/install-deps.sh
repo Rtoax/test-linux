@@ -918,6 +918,14 @@ dnf_add_packages()
 
 		pkgs_bench+=( memtest86+ )
 	fi
+	if [[ $(is_os_any_of fedora) ]]; then
+		pkgs_bench+=( flamegraph )
+		pkgs_bench+=( flamegraph-demos )
+		pkgs_bench+=( flamegraph-stackcollapse )
+		pkgs_bench+=( flamegraph-stackcollapse-perf )
+		pkgs_bench+=( flamegraph-stackcollapse-php )
+	fi
+
 	pkgs_base+=( acpica-tools )
 	pkgs_base+=( bcc )
 	pkgs_base+=( binutils-devel )
