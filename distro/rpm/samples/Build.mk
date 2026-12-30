@@ -1,4 +1,8 @@
+prog-y += license.sh
+prog-y += summary.sh
 prog-y += url.sh
 prog-y += verify.sh
 
+PROG_ARGS_license.sh := kernel
+PROG_ARGS_summary.sh := kernel
 PROG_ARGS_url.sh := kernel
