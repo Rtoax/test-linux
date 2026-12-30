@@ -178,6 +178,7 @@ include sqlite.mk
 include string.mk
 include success.mk
 include sudo.mk
+include supermin.mk
 include sysbench.mk
 include systemd/coredump.mk
 include systemd/udev.mk

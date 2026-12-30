@@ -16,6 +16,7 @@ include vim.mk
 include fs/xfsprogs.mk
 include zstd.mk
 include fio.mk
+include supermin.mk
 
 subdir-y += acpica-tools
 subdir-${HAVE_ASCIIDOC} += asciidoc
@@ -99,6 +100,7 @@ subdir-${HAVE_SMARTMONTOOLS} += smartmontools
 subdir-y += sqlite
 subdir-y += static_key
 subdir-y += sudo
+subdir-${HAVE_SUPERMIN} += supermin
 subdir-${HAVE_SYSBENCH} += sysbench
 subdir-y += sysstat
 subdir-y += tcpdump

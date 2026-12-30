@@ -32,6 +32,8 @@ and this project adheres to
 #### Scripts
 - add findtl.sh to display test-linux root;
 #### Tools
+- add container directory;
+- add supermin;
 - add fio;
 - add flamegraph directory;
 - stress-ng: first commit;
@@ -44,6 +46,7 @@ and this project adheres to
 - gettext: add xgettext subdir;
 - procps-ng: add pidof subdir;
 #### Template
+- add supermin.mk;
 - define.mk: add `cmd_exists()`;
 - binutils.mk: add `HAVE_LD_GOLD`;
 - add coreutils.mk;
