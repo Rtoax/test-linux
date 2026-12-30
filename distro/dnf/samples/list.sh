@@ -10,6 +10,15 @@ list_installed() {
 	}'
 }
 
-pkg_installed=( $(list_installed) )
+list_available() {
+	sudo dnf list --available | awk '{
+		if ($1!="Last" && $1!="Available")
+			print $1" "
+	}'
+}
 
-echo ${pkg_installed[@]}
+pkg_installed=( $(list_installed) )
+pkg_avail=( $(list_available) )
+
+echo Installed: ${pkg_installed[@]}
+echo Avail: ${pkg_avail[@]}
