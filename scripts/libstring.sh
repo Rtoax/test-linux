@@ -1,4 +1,7 @@
 #!/bin/bash
+# SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
+# Copyright (C) 2026 Rong Tao. All rights reserved.
+
 if [[ -z ${KiB} ]]; then
 	readonly KiB=1024
 	readonly MiB=$((KiB * 1024))
@@ -6,7 +9,7 @@ if [[ -z ${KiB} ]]; then
 fi
 
 if [[ -z ${LIBSTRING_ROOT} ]]; then
-	readonly LIBSTRING_VERSION="v0.0.1"
+	readonly LIBSTRING_VERSION="v0.0.2"
 	readonly LIBSTRING_ROOT=$(dirname $(readlink -f ${BASH_SOURCE[0]}))
 fi
 
@@ -69,7 +72,8 @@ sizechkalign() {
 	local s_align=$(size2bytes ${align})
 
 	if [[ ${s_align} -eq 0 ]]; then
-		error "sizechkalign(): division by 0 in ${align}"
+		error "sizechkalign(): division by 0 in '${align}' for '${input}'"
+		return
 	fi
 
 	local mod_remainder=$((s_input % s_align))

@@ -12,7 +12,7 @@ subdir-y += rootfs
 subdir-y += version
 
 prog-y += code-count.sh
-prog-y += moonlight.sh
+prog-y += findtl.sh
 prog-y += gotoxy.sh
 prog-y += libcpu_examples.sh
 prog-y += libcxl_examples.sh
@@ -30,6 +30,7 @@ prog-y += libstring_examples.sh
 prog-y += libtime_examples.sh
 prog-y += libuuid_examples.sh
 prog-y += libyes_examples.sh
+prog-y += moonlight.sh
 prog-y += termplot_examples.sh
 prog-y += kconfig_compare.sh
 prog-y += kcompile.sh kcompile.sh.1
