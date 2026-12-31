@@ -17,6 +17,7 @@ CXL Product
    h3platform
    intel
    marvell
+   microchip
    micron
    montage-tech
    samsung
