@@ -27,6 +27,7 @@ prog-y += libos_examples.sh
 prog-y += libpcie_examples.sh
 prog-y += libqemu_examples.sh
 prog-y += libqemu-cxl_examples.sh
+prog-y += libserver_examples.sh
 prog-y += libso-multiver_examples.sh
 prog-y += libstring_examples.sh
 prog-y += libtime_examples.sh

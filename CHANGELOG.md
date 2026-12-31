@@ -34,6 +34,7 @@ and this project adheres to
 #### Removed
 #### Security
 #### Scripts
+- add libserver.sh;
 - libcpu.sh: add `get_cpu_vendor_module_name()`;
 - libstring.sh: add `__normalize_string()`;
 - add libhist.sh from bench-linux (ostools);
