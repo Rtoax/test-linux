@@ -34,6 +34,7 @@ and this project adheres to
 #### Removed
 #### Security
 #### Scripts
+- add libhist.sh from bench-linux (ostools);
 - liblog.sh: add abort();
 - add findtl.sh to display test-linux root;
 #### Tools
