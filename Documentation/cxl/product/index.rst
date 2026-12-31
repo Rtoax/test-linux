@@ -12,6 +12,7 @@ CXL Product
    :maxdepth: 1
 
    amd
+   asteralabs
    gigabyte
    h3platform
    intel

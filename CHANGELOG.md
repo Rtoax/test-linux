@@ -21,6 +21,7 @@ and this project adheres to
 - virt: rename virttype.sh to vtype.sh;
 #### Deprecated
 #### Documentation
+- cxl: add asteralabs.rst;
 - cxl: add skhynix.rst and micron.rst;
 - coreos: add rhcos.rst from ostools;
 - add ignition.rst;
