@@ -1,5 +1,5 @@
 {
-	"version": "0.0.40",
+	"version": "0.0.41",
 	"common": {
 		"version": {
 			"length": [ 3 ],
@@ -15,7 +15,7 @@
 		},
 		"tags": [ "base", "boot", "bpf", "development", "document",
 			"networking", "software-management", "hardware",
-			"storage", "bench"
+			"storage", "bench", "performance"
 		]
 	},
 	"software": {
@@ -699,6 +699,11 @@
 				"length": [ 2 ]
 			},
 			"keys": [ "libbpf", "pahole" ]
+		},
+		"perf": {
+			"name": "Perf",
+			"keys": [ "perf" ],
+			"tags": [ "performance" ]
 		},
 		"pciutils": {
 			"name": "PCIUtils",
