@@ -4,6 +4,7 @@
 #
 # TODO: use plotcake instead
 #
+# referenced by bench-linux.
 set -e
 
 readonly LIBHIST_VERSION="v0.0.1"
