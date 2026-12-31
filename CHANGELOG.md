@@ -21,6 +21,7 @@ and this project adheres to
 - virt: rename virttype.sh to vtype.sh;
 #### Deprecated
 #### Documentation
+- images: add logo-penguin.svg as test-linux logo;
 - cxl: add microchip.rst;
 - cxl: add asteralabs.rst;
 - cxl: add skhynix.rst and micron.rst;

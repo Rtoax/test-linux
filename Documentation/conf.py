@@ -16,10 +16,10 @@ project = 'The Test Linux Documentation'
 copyright = 'Copyright (C) 2022-2026 Rong Tao'
 copyright = copyright.split(maxsplit=1)[1]
 author = 'Rong Tao'
-version = release = '0.1.295'
+version = release = '0.1.296'
 
-html_favicon = "images/tux.svg"
-html_logo = "images/tux.svg"
+html_favicon = "images/logo-penguin.svg"
+html_logo = "images/logo-penguin.svg"
 # Theme: alabaster, sphinx_rtd_theme, sphinx_rtd_dark_mode
 html_theme = "sphinx_rtd_theme"
 
