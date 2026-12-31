@@ -4,7 +4,7 @@ Linux Kernel Reference
 Distrobutions Linux Kernel
 --------------------------
 
-* 7.3.11 (fedora45)
+* 7.3.11 (fedora44,fedora45)
 * 7.3.10 (fedora45)
 * 7.3.8 (fedora45)
 * 7.3.7 (fedora45)
