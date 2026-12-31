@@ -72,3 +72,15 @@ if [[ $(sizesum 0 1 2 3) != 6B ]] ||
    [[ $(sizesum 1GiB 2MB 3K 4B) != $((${GiB} + 2 * MiB + 3 * KiB + 4))B ]]; then
 	error "test sizesum() failed"
 fi
+
+if [[ $(__normalize_string "a____b") != "a_b" ]] ||
+   [[ $(__normalize_string "a__b ") != "a_b" ]] ||
+   [[ $(__normalize_string "a__b!@#") != "a_b" ]] ||
+   [[ $(__normalize_string "a__b___") != "a_b" ]] ||
+   [[ $(__normalize_string "___a__b") != "a_b" ]] ||
+   [[ $(__normalize_string "!@#a__b") != "a_b" ]] ||
+   [[ $(__normalize_string "a!@#b") != "a_b" ]] ||
+   [[ $(__normalize_string "a@0!@#b") != "a_0_b" ]] ||
+   [[ $(__normalize_string "____") != "" ]]; then
+	error "test __normalize_string() failed"
+fi

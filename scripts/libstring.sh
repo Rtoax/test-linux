@@ -131,3 +131,10 @@ sizesum() {
 
 	echo ${sumB:+${sumB}B}
 }
+
+# This function will remove chinese
+__normalize_string() {
+	# '.': for 1.10GHz
+	# '+': for Phytium_2000+
+	echo "${@}" | sed -E 's/[^A-Za-z0-9_.:+-]+/_/g' | sed -E 's/_+/_/g' | sed 's/_$//g' | sed 's/^_//g'
+}

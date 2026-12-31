@@ -34,6 +34,8 @@ and this project adheres to
 #### Removed
 #### Security
 #### Scripts
+- libcpu.sh: add `get_cpu_vendor_module_name()`;
+- libstring.sh: add `__normalize_string()`;
 - add libhist.sh from bench-linux (ostools);
 - liblog.sh: add abort();
 - add findtl.sh to display test-linux root;
