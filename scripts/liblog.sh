@@ -26,6 +26,13 @@ error() {
 	return 1
 }
 
+abort() {
+	echo -e >&2 "${RED}Aborting: ${@}${RST}"
+	local PGID=$(ps -o pgid= $$ | tr -d ' ')
+	kill -SIGABRT -${PGID}
+	exit 1
+}
+
 warning() {
 	echo -e >&2 "${PURPLE}WARNING: ${@}${RST}"
 }
