@@ -1,5 +1,5 @@
-XCENA CXL
-=========
+XCENA
+=====
 
 The World’s First CXL 3.2 Computational Memory.
 
