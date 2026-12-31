@@ -1,5 +1,5 @@
-Xconn CXL
-=========
+Xconn
+=====
 
 Xconn CXL 2.0 Switch
 --------------------

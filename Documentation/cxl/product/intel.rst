@@ -1,5 +1,5 @@
-Intel CXL
-=========
+Intel
+=====
 
 Intel CPU support CXL
 ---------------------

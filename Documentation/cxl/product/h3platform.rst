@@ -1,5 +1,7 @@
-H3 CXL Memory Pooling Solution
-==============================
+H3Platform
+==========
+
+CXL Memory Pooling Solution.
 
 Falcon C5022
 ------------
