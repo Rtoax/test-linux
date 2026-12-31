@@ -7,7 +7,10 @@ declare -a fstypes
 grub_probe=$(which grub2-probe 2>/dev/null || :)
 [[ -z ${grub_probe} ]] && grub_probe=$(which grub-probe 2>/dev/null || :)
 
-devices=( $(sudo ${grub_probe} --target=device /) )
+devices=(
+	$(sudo ${grub_probe} --target=device /boot/efi)
+	$(sudo ${grub_probe} --target=device /)
+)
 
 for dev in ${devices[@]}
 do
