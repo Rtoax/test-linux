@@ -45,7 +45,7 @@ readonly common_major=$(${JQ} -r '.common.version.format.major' ${CONFIG})
 readonly common_minor=$(${JQ} -r '.common.version.format.minor' ${CONFIG})
 readonly common_patch=$(${JQ} -r '.common.version.format.patch' ${CONFIG})
 
-readonly softwares=( $(${JQ} -r '.software' ${CONFIG}  | ${JQ} -r 'keys[]') )
+readonly all_softwares=( $(${JQ} -r '.software' ${CONFIG}  | ${JQ} -r 'keys[]') )
 
 getswname() {
 	local sw=$1
@@ -229,7 +229,7 @@ check_one() {
 
 check_all() {
 	local sw
-	for sw in ${softwares[@]}
+	for sw in ${all_softwares[@]}
 	do
 		check_one ${sw}
 	done
@@ -392,7 +392,7 @@ while true; do
 	-n|--name)
 		shift
 		name=$1
-		if ! [[ " ${softwares[@]} ALL " =~ " ${name} " ]]; then
+		if ! [[ " ${all_softwares[@]} ALL " =~ " ${name} " ]]; then
 			error "unknown name ${name}, see --list"
 		fi
 		shift
@@ -445,13 +445,13 @@ while true; do
 done
 
 if [[ ${show_list} ]]; then
-	echo "${softwares[@]}"
+	echo "${all_softwares[@]}"
 fi
 
 if [[ ${show_keys} ]]; then
 	# Show all keys if name is ALL or empty
 	if [[ ${name} == ALL ]] || [[ -z ${name} ]]; then
-		for sw in ${softwares[@]}
+		for sw in ${all_softwares[@]}
 		do
 			key_one ${sw}
 		done | tr ' ' '\n' | sort -u
@@ -475,7 +475,7 @@ fi
 
 if [[ ${show_exts} ]]; then
 	if [[ ${name} == ALL ]] || [[ -z ${name} ]]; then
-		for sw in ${softwares[@]}
+		for sw in ${all_softwares[@]}
 		do
 			extension_one ${sw}
 		done | tr ' ' '\n' | sort -u
@@ -506,7 +506,7 @@ fi
 if [[ ${name} ]] &&
    [[ -z "${show_list}${show_keys}${show_exts}${show_version}${check}${version_parser_args}" ]]; then
 	if [[ ${name} == ALL ]]; then
-		for sw in ${softwares[@]}
+		for sw in ${all_softwares[@]}
 		do
 			getswname ${sw}
 		done
