@@ -1,5 +1,5 @@
-Samsung CXL
-===========
+Samsung 三星
+============
 
 Samsung CXL Memory Module (CMM)
 -------------------------------

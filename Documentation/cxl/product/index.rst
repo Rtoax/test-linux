@@ -16,7 +16,9 @@ CXL Product
    h3platform
    intel
    marvell
+   micron
    montage-tech
    samsung
+   skhynix
    xcena
    xconn

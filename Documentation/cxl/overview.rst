@@ -111,6 +111,36 @@ CXL Type 1/2/3
 CXL 标准对比
 ------------
 
+.. list-table::
+   :header-rows: 1
+
+   * - Spec
+     - Release Time
+     - PCIe
+     - Speed
+     - Key Features
+   * - CXL 1.0/1.1
+     - 2019/2020
+     - PCIe 5.0
+     - 32 GT/s
+     - 基本一致性内存连接
+   * - CXL 2.0
+     - 2022
+     - PCIe 5.0
+     - 32 GT/s
+     - 交换、内存池、多设备
+   * - CXL 3.0/3.1
+     - 2023/2024
+     - PCIe 6.0
+     - 64 GT/s
+     - 结构支持、点对点、4,096 节点
+   * - CXL 4.0
+     - 2025-11
+     - PCIe 7.0
+     - 128 GT/s
+     - 捆绑端口、多机架、增强 RAS
+
+
 CXL 4.0 相比 CXL 3.0 新增特性支持
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -191,3 +221,4 @@ Others
 - https://www.lazystones.com/project/559625
 - For CI testing of CXL emulation work and other things I might want to do in the future. https://gitlab.com/jic23/qemu
 - CXL，最强科普！ https://fpga.eetrend.com/content/2024/100583618.html
+- `CXL 4.0 基础设施规划指南：AI 规模化内存池 <https://introl.com/zh/blog/cxl-4-0-infrastructure-planning-guide-ai-memory-pooling-2025#1>`_
