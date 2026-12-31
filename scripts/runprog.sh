@@ -292,6 +292,9 @@ if [[ ${REAL_RET} -ne ${EXPECT_RET} ]]; then
 	fi
 else
 	if [[ ${RECORD_FILE} ]]; then
-		echo -e "[${STARTUP_TIMESTAMP}] Run '\033[32m${WHOLE_CMD}\033[m' success in ${PWD}, ${costlogmsg}" >> ${RECORD_FILE}
+		if [[ ${REAL_RET} -ne 0 ]]; then
+			ret_msg=", return ${REAL_RET}"
+		fi
+		echo -e "[${STARTUP_TIMESTAMP}] Run '\033[32m${WHOLE_CMD}\033[m' success in ${PWD}, ${costlogmsg}${ret_msg}" >> ${RECORD_FILE}
 	fi
 fi
