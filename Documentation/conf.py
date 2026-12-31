@@ -16,7 +16,7 @@ project = 'The Test Linux Documentation'
 copyright = 'Copyright (C) 2022-2026 Rong Tao'
 copyright = copyright.split(maxsplit=1)[1]
 author = 'Rong Tao'
-version = release = '0.1.296'
+version = release = '0.1.297'
 
 html_favicon = "images/logo-penguin.svg"
 html_logo = "images/logo-penguin.svg"
