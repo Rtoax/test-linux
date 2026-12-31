@@ -28,7 +28,7 @@ Samsung CXL Type3 CMM-D
 
    * - Product
      - MD310
-     - MD220
+     - `MD220 <https://semiconductor.samsung.com/cxl-memory/cmm-d/md220/>`_
    * - CXL
      - CXL 3.2
      - CXL 2.0
@@ -52,5 +52,6 @@ Samsung CXL Type3 CMM-D
 Links
 -----
 
-- https://semiconductor.samsung.com/cxl-memory/cmm-d/
+- https://semiconductor.samsung.com/cxl-memory/cmm-d
+- https://semiconductor.samsung.com/cxl-memory/cmm-d/md220/
 - Samsung：CXL 内存扩展更新: https://cloud.tencent.cn/developer/article/2495622
