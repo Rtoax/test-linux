@@ -1,8 +1,8 @@
-Marvell CXL
-===========
+Marvell
+=======
 
-Marvell Structera A
--------------------
+Structera A CXL near-memory accelerators
+----------------------------------------
 
 2024 年，Marvell 在其分析师日活动中推出了具备革命性创新意义的 Structera A 内存扩展控制器。
 
@@ -15,8 +15,38 @@ Marvell Structera A
 - 绿色与高效：通过支持升级后的 DDR4 DIMM，Structera A 在延长硬件生命周期的同时，减少了重复制造对碳排放的影响。
 
 
+Structera A 2504
+~~~~~~~~~~~~~~~~
+
+CXL 2.0 DDR5 4-channel accelerator with 16 Arm Neoverse V2 cores and up to 6400 MT/s data rate (P/N: MV-SLA25041-A0-HF350AA-C000).
+
+
+Structera X CXL memory-expansion controllers
+--------------------------------------------
+
+Structera X 2504
+~~~~~~~~~~~~~~~~
+
+CXL 2.0 DDR5 4-channel expander with up to 6400 MT/s data rate and 1x16 or 2x8-port controller configuration (P/N: MV-SLX25041-A0-HF350AA-C000).
+
+Structera X 2404
+~~~~~~~~~~~~~~~~
+
+CXL 2.0 DDR4 4-channel expander with up to 3200/1600 MT/s (2DPC/3DPC) data rates (P/N: MV-SLX24041-A0-HF340AA-C000).
+
+
+Structera S CXL switches
+------------------------
+
+Structera S 20256
+~~~~~~~~~~~~~~~~~
+
+CXL 2.0 switch with up to 2 TB/s switching capacity and configurable 16-port and 32-port options (P/N: XC50256_3).
+
+
 Links
 -----
 
+- https://www.marvell.com/products/cxl.html
 - https://www.eet-china.com/mp/a370020.html
 - https://www.marvell.com/products/data-center-switches.html
